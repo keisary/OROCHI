@@ -44,8 +44,8 @@ RESULTS_PATH = ROOT / "approaches/a5_monde/results/a5_results.json"
 
 # seuils de survie COMMON
 THRESHOLDS = {"sharpe_min": 0.8, "t_min": 2.0, "dsr_min": 0.95, "max_dd_max": 0.25,
-              "sharpe_x2_min": 0.8, "tsmom_30_sharpe": 0.800324372725874,
-              "random_5_5_sharpe": -0.8800543425384699}
+              "sharpe_x2_min": 0.8, "tsmom_30_sharpe": 0.7405292566712054,
+              "random_5_5_sharpe": -0.23901247778106963}
 
 TRIAL_SPECS = [
     {

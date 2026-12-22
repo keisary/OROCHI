@@ -52,7 +52,7 @@ conditionné par régime passe tous les critères et est retenu par la règle pr
 
 Références recalculées sur l'échantillon tronqué ≤ 2026-05-31 (hors essais) :
 `tsmom_30` Sharpe 0.741 (t 1.77, maxDD 0.491, turnover 0.182, ×2 0.676) ; `carry_7` 0.248 ;
-`random_5_5` −0.880.
+`random_5_5` −0.239.
 
 Apport de l'augmentation : négatif dans les deux paires — E03 < E02 (−0.090 Sharpe) et
 E06 < E05 (−0.249 Sharpe). Aucun seuil COMMON n'est atteint par un modèle augmenté
@@ -77,7 +77,7 @@ espérance négative de carry.
 
 ## Verdict : NO-GO
 Règle : GO ssi (E03 > E02 ou E06 > E05) ET Sharpe augmenté ≥ 0.80, t ≥ 2, DSR ≥ 0.95,
-maxDD < 0.25, Sharpe ×2 ≥ 0.80, bat `tsmom_30` (référence max(0.80, 0.741) = 0.80) et
+maxDD < 0.25, Sharpe ×2 ≥ 0.80, bat `tsmom_30` (référence S0 dev 0.741 / t 1.77) et
 `random_5_5`. Conditions échouées (E03 et E06) : `augmente_bat_reel`, `sharpe_ge_0.8`,
 `t_ge_2`, `dsr_ge_0.95`, `max_dd_lt_0.25`, `sharpe_x2_ge_0.8`, `bat_tsmom_30`.
 Seule `bat_random_5_5` passe. `n_trials = 6` (A5-E01…E06).
