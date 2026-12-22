@@ -1,0 +1,114 @@
+{
+ "last_hash": "884908a9578cdd4c483d281afbb6df2d08732465adae49d28455e779ea13bc4d",
+ "entries": [
+  {
+   "id": "A8-E01",
+   "hypothese": "Continuation order-flow rapide : un fort desequilibre taker-buy / CVD / prix>VWAP sur 4h-1j predit une surperformance le lendemain. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "imb_4h, imb_1d, cvd_z, close_vwap_4h (z cross-sectionnels winsorises +-3, composite equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, quantile_weights(frac=0.2), lissage=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_fast",
+   "prev_hash": "GENESIS",
+   "hash": "90c6a9f8302f5cd1619567c5336d19db9be523c7bff536c19772b3c6e3e1b841"
+  },
+  {
+   "id": "A8-E02",
+   "hypothese": "Reversal order-flow rapide : les extremes de taker-buy/CVD 4h-1j sont des epuisements et sous-performent le lendemain (signe inverse de E01). Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "-imb_4h, -imb_1d, -cvd_z, -close_vwap_4h",
+   "modele": "regle cross-sectionnelle top/bottom 20%, quantile_weights(frac=0.2), lissage=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_fast",
+   "prev_hash": "90c6a9f8302f5cd1619567c5336d19db9be523c7bff536c19772b3c6e3e1b841",
+   "hash": "7b839d6594143042d5073394182b363ce706a53d6d8bdc9558d71a512609e599"
+  },
+  {
+   "id": "A8-E03",
+   "hypothese": "Continuation order-flow lent brut : CVD cumule 3j, imbalance 3j et position vs VWAP journaliere predisent le jour suivant, portefeuille retourne chaque jour. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "cvd3_z, imb_3d, close_vwap_1d (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, quantile_weights(frac=0.2), lissage=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_slow",
+   "prev_hash": "7b839d6594143042d5073394182b363ce706a53d6d8bdc9558d71a512609e599",
+   "hash": "15637efc25dfed9db9402b0d4672b614cb7975fa944c78259d1fc8240ead9bdd"
+  },
+  {
+   "id": "A8-E04",
+   "hypothese": "PRIMAIRE — Continuation order-flow lent avec lissage : le flux acheteur cumule sur 3 jours (CVD 3j, imbalance 3j) et le momentum 4h persistent et predisent la surperformance du lendemain ; la moyenne glissante 10j des poids cibles reduit le turnover sous le seuil de couts. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "cvd3_z, imb_3d, mom_4h (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, lissage moyenne glissante 10 jours des poids, |w|=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_slow",
+   "primaire": true,
+   "prev_hash": "15637efc25dfed9db9402b0d4672b614cb7975fa944c78259d1fc8240ead9bdd",
+   "hash": "042f70514ced44b8afd22206f6540e35710d0e27466a33f8d0d59c96b36210a1"
+  },
+  {
+   "id": "A8-E05",
+   "hypothese": "Continuation order-flow lent + VWAP, lisse 10j : CVD 3j, imbalance 3j et cloture au-dessus du VWAP journalier, portefeuille lisse pour reduire le turnover. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "cvd3_z, imb_3d, close_vwap_1d (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, lissage moyenne glissante 10 jours",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_slow",
+   "prev_hash": "042f70514ced44b8afd22206f6540e35710d0e27466a33f8d0d59c96b36210a1",
+   "hash": "c79675839df0599d655e8ba86d1eadfbb733c28f3ef88ec54a0a044c9a36c1d9"
+  },
+  {
+   "id": "A8-E06",
+   "hypothese": "Flux contrarien lent : les perps avec imbalance taker-buy 3j/1j/4h fort sous-performent le lendemain (signe inverse), portefeuille lisse 10j. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "-imb_3d, -imb_1d, -imb_4h (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, lissage moyenne glissante 10 jours",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "flow_slow",
+   "prev_hash": "c79675839df0599d655e8ba86d1eadfbb733c28f3ef88ec54a0a044c9a36c1d9",
+   "hash": "2b0ad76516d1bbd4f080fa40b44083e40aed6aa4f5f229cae335c8e4a3622df3"
+  },
+  {
+   "id": "A8-E07",
+   "hypothese": "Reversal d'activite : volume quote, nombre de trades et volatilite realisee anormalement hauts (z 30j) signalent une surreaction et sous-performent le lendemain. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "-qvol_z, -trades_z, -rv_z (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, quantile_weights(frac=0.2), lissage=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "activity",
+   "prev_hash": "2b0ad76516d1bbd4f080fa40b44083e40aed6aa4f5f229cae335c8e4a3622df3",
+   "hash": "98fb7a2fdf7d3dd6c39235dd6c114bd56fdcd4f0b6f1c1c3c69efab66c567577"
+  },
+  {
+   "id": "A8-E08",
+   "hypothese": "Reversal de range : range 4h/1j eleve et imbalance 1h ont un pouvoir predictif negatif cross-sectionnel sur le rendement du lendemain. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "-range_4h, -range_1d, -imb_12b (composite z equipondere)",
+   "modele": "regle cross-sectionnelle top/bottom 20%, quantile_weights(frac=0.2), lissage=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "range",
+   "prev_hash": "98fb7a2fdf7d3dd6c39235dd6c114bd56fdcd4f0b6f1c1c3c69efab66c567577",
+   "hash": "72f9aefee5398dc112a84a10aeb2526ebfda14100c7760b400d86bd88eca99a2"
+  },
+  {
+   "id": "A8-E09",
+   "hypothese": "Modele ML cross-sectionnel : LightGBM sur les 21 features order-flow (cible rendement next-day demeané, entraine par fold walk-forward purge) capture des interactions non lineaires. Univers top 50 par quote_volume median 30j (regle S0) restreint aux 30 perps USDT-M avec klines 5m ; poids long top / short bottom 20% (6/6), |w|=1 net 0, rebalancement quotidien a la cloture ; couts taker 5 bps + slippage 1 bp sur turnover, funding 1d ; walk-forward purge train 365 / test 90 / embargo 7 sur 2023-06-01 -> 2026-05-31 ; OOS = union des fenetres test ; hold-out >= 2026-06-01 jamais lu.",
+   "features": "les 21 features intraday 5m (imb_*, cvd*_z, qvol_z, trades_z, avg_trade_z, range_*, close_vwap_*, mom_*, rv_z, ret_1d)",
+   "modele": "LightGBM regression par fold (365j train, 90j test, embargo 7j), top/bottom 20%, lissage 5j",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:22:56Z",
+   "famille": "ml",
+   "prev_hash": "72f9aefee5398dc112a84a10aeb2526ebfda14100c7760b400d86bd88eca99a2",
+   "hash": "884908a9578cdd4c483d281afbb6df2d08732465adae49d28455e779ea13bc4d"
+  }
+ ]
+}
