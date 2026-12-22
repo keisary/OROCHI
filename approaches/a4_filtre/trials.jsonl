@@ -1,0 +1,31 @@
+{
+ "last_hash": "bd5b6de779b257a4126ad9b172734c4073de12789907b73023bf45cf36519eb4",
+ "entries": [
+  {
+   "features": "side,vol_20,ret_5,ret_30,funding_z(taker=funding7j z-cs),taker_ratio,dist_sma20,age,z_qvol30,dispersion,beta_btc",
+   "modele": "LGBMClassifier(n_estimators=200,lr=0.05,num_leaves=15,min_child_samples=100,subsample=0.8,colsample=0.8,reg_lambda=5,seed=42) par fold walk-forward",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "tsmom_30 signe; label triple-barriere H=14j k=1.5 sigma=vol20*sqrt(14) chemin high/low, meme-barre=0; purge labels t+H<test_start; train365/test90/embargo7; top50 quote_vol median 30j; couts 5+1bps, funding; dev<=2026-05-31, hold-out interdit",
+   "date_utc": "2026-12-22T02:02:25Z",
+   "id": "A4-E01",
+   "hypothese": "H1: filtrer tsmom_30 par p(win)>0.55 (meta triple-barriere) et tailler ~(p-0.55) augmente le Sharpe net OOS vs tsmom_30 (0.80)",
+   "seuil_proba": 0.55,
+   "prev_hash": "GENESIS",
+   "hash": "8e39732c29b549f7d3a94a6989fa35ad7f4e668b33b6c163dc636a68b32d6248"
+  },
+  {
+   "features": "side,vol_20,ret_5,ret_30,funding_z(taker=funding7j z-cs),taker_ratio,dist_sma20,age,z_qvol30,dispersion,beta_btc",
+   "modele": "LGBMClassifier(n_estimators=200,lr=0.05,num_leaves=15,min_child_samples=100,subsample=0.8,colsample=0.8,reg_lambda=5,seed=42) par fold walk-forward",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "tsmom_30 signe; label triple-barriere H=14j k=1.5 sigma=vol20*sqrt(14) chemin high/low, meme-barre=0; purge labels t+H<test_start; train365/test90/embargo7; top50 quote_vol median 30j; couts 5+1bps, funding; dev<=2026-05-31, hold-out interdit",
+   "date_utc": "2026-12-22T02:02:25Z",
+   "id": "A4-E02",
+   "hypothese": "H1 variante: seuil p(win)>0.60 (selection plus stricte) ameliore le Sharpe net OOS vs tsmom_30 (0.80)",
+   "seuil_proba": 0.6,
+   "prev_hash": "8e39732c29b549f7d3a94a6989fa35ad7f4e668b33b6c163dc636a68b32d6248",
+   "hash": "bd5b6de779b257a4126ad9b172734c4073de12789907b73023bf45cf36519eb4"
+  }
+ ]
+}
