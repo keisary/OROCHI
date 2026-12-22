@@ -4,18 +4,19 @@ Branches d'approche : `approach/aN` ; worktrees : `.worktrees/aN` (créés depui
 Briefs : `docs/briefs/COMMON.md` + `docs/briefs/A1.md` … `A9.md`.
 L'orchestrateur est le seul à écrire sur `main`.
 
-| Approche | Branche | Worktree | Builder | Reviewer | Statut | Verdict | Merge |
+| Approche | Branche | Worktree | Builder (subagent) | Reviewer | Statut | Verdict | Merge |
 |---|---|---|---|---|---|---|---|
-| A1 Le Classeur | approach/a1_classeur | .worktrees/a1_classeur | — | — | todo | — | — |
-| A2 Le Porteur | approach/a2_porteur | .worktrees/a2_porteur | — | — | todo | — | — |
-| A3 Le Trend | approach/a3_trend | .worktrees/a3_trend | — | — | todo | — | — |
-| A4 Le Filtre | approach/a4_filtre | .worktrees/a4_filtre | — | — | todo | — | — |
-| A5 Le Monde | approach/a5_monde | .worktrees/a5_monde | — | — | todo | — | — |
-| A6 Le Joueur | approach/a6_joueur | .worktrees/a6_joueur | — | — | todo | — | — |
-| A7 Le Réseau | approach/a7_reseau | .worktrees/a7_reseau | — | — | todo | — | — |
-| A8 L'Œil | approach/a8_oeil | .worktrees/a8_oeil | — | — | todo | — | — |
-| A9 Le Lecteur | approach/a9_lecteur | .worktrees/a9_lecteur | — | — | todo | — | — |
+| A1 Le Classeur | approach/a1_classeur | .worktrees/a1_classeur | sa-0-7ae17d3b (deleg_33ee601c) | — | build | — | — |
+| A2 Le Porteur | approach/a2_porteur | .worktrees/a2_porteur | sa-1-66dd447a (deleg_33ee601c) | — | build | — | — |
+| A3 Le Trend | approach/a3_trend | .worktrees/a3_trend | sa-2-79352234 (deleg_33ee601c) | — | build | — | — |
+| A4 Le Filtre | approach/a4_filtre | .worktrees/a4_filtre | sa-0-b7d8b69b (deleg_5b13e731) | — | build | — | — |
+| A5 Le Monde | approach/a5_monde | .worktrees/a5_monde | sa-1-70c23011 (deleg_5b13e731) | — | build | — | — |
+| A6 Le Joueur | approach/a6_joueur | .worktrees/a6_joueur | sa-2-35477e37 (deleg_5b13e731) | — | build | — | — |
+| A7 Le Réseau | approach/a7_reseau | .worktrees/a7_reseau | sa-0-551fccec (deleg_d2855060) | — | build | — | — |
+| A8 L'Œil | approach/a8_oeil | .worktrees/a8_oeil | sa-1-43c31c46 (deleg_d2855060) | — | build | — | — |
+| A9 Le Lecteur | approach/a9_lecteur | .worktrees/a9_lecteur | sa-2-b431fb57 (deleg_d2855060) | — | build | — | — |
 
 ## Journal
 
 - 2026-12-22 01:50 UTC — Phase 1 terminée (46 tests verts, S0 baselines publié) ; 9 worktrees créés ; briefs écrits ; lancement des builders.
+- 2026-12-22 02:00 UTC — fix `.gitignore` (`/data/` seulement) : `socle/data/*.py` était ignoré et non commité ; worktrees fast-forward sur main. 9 builders lancés (3 délégations : A1–A3, A4–A6, A7–A9).
