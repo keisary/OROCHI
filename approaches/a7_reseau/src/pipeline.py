@@ -126,7 +126,8 @@ def evaluate_trial(cfg: dict, data: dict, n_trials: int,
 def reference_tsmom_30(data: dict, n_trials: int) -> dict:
     """Référence tsmom_30 (règle S0) évaluée sur exactement le même OOS tronqué."""
     closes = data["closes"]
-    panel = closes.reset_index().melt(id_vars="ts", var_name="symbol", value_name="close")
+    panel = closes.rename_axis("ts").reset_index().melt(
+        id_vars="ts", var_name="symbol", value_name="close")
     panel = panel.dropna(subset=["close"])
     w = tsmom(panel, 30)
     w = w.reindex(index=closes.index, columns=closes.columns).fillna(0.0)

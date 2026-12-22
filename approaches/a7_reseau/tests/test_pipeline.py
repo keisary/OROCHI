@@ -76,6 +76,18 @@ def _fake_metrics(**kw):
     return base
 
 
+def test_reference_tsmom_30_runs_on_synthetic_data():
+    from approaches.a7_reseau.src.panel import build_dataset
+    from approaches.a7_reseau.src.pipeline import reference_tsmom_30
+    from approaches.a7_reseau.tests.helpers import make_synthetic_panel
+    panel, dates = make_synthetic_panel(n_days=130, n_symbols=12, seed=11)
+    data = build_dataset(panel, dates, top=6, min_history=30, max_nodes=6,
+                         corr_window=10, corr_min_periods=5)
+    ref = reference_tsmom_30(data, n_trials=1)
+    for k in ("sharpe", "t_stat", "dsr", "max_drawdown", "turnover"):
+        assert np.isfinite(ref[k])
+
+
 def test_verdict_requires_all_thresholds_and_gcn_gt_mlp():
     primary = {"metrics_x1": _fake_metrics(), "metrics_x2": _fake_metrics(sharpe=0.85)}
     mlp = {"metrics_x1": _fake_metrics(sharpe=0.70), "metrics_x2": _fake_metrics()}
