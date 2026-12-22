@@ -1,0 +1,41 @@
+{
+ "total_n_trials": 37,
+ "approaches": [
+  {
+   "approach": "a1_classeur",
+   "n_trials": 4,
+   "chain_ok": true,
+   "last_hash": "c1c1ccc8b7863f2fbc3d2e890d5b79a72bf4cb89b55454fd9e57edd626264a72"
+  },
+  {
+   "approach": "a2_porteur",
+   "n_trials": 14,
+   "chain_ok": true,
+   "last_hash": "5e69166c16853c88f656329715814eb9470e5e70d4f21f0a16e3201220115db7"
+  },
+  {
+   "approach": "a3_trend",
+   "n_trials": 2,
+   "chain_ok": true,
+   "last_hash": "b2bc8c11cc27a906c10b3abde779e4af39408036ee6e3520c7a2155880e56a52"
+  },
+  {
+   "approach": "a7_reseau",
+   "n_trials": 4,
+   "chain_ok": true,
+   "last_hash": "3e322c1c0417053ea36a75f7e895a142f27b52ee370f55d422ce48e7576efa60"
+  },
+  {
+   "approach": "a8_oeil",
+   "n_trials": 9,
+   "chain_ok": true,
+   "last_hash": "884908a9578cdd4c483d281afbb6df2d08732465adae49d28455e779ea13bc4d"
+  },
+  {
+   "approach": "a9_lecteur",
+   "n_trials": 4,
+   "chain_ok": true,
+   "last_hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46"
+  }
+ ]
+}
