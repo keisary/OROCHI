@@ -7,7 +7,7 @@ L'orchestrateur est le seul à écrire sur `main`.
 | Approche | Branche | Worktree | Builder (subagent) | Reviewer | Statut | Verdict | Merge |
 |---|---|---|---|---|---|---|---|
 | A1 Le Classeur | approach/a1_classeur | .worktrees/a1_classeur | sa-0-7ae17d3b (deleg_33ee601c) | sa-0-cec534bb (deleg_f0d883a5) | fix-review | NO-GO builder : E03 Sharpe 0.992 / t 2.37 / DSR 0.912 / DD 0.519 / x2 0.468 (n=4) | — |
-| A2 Le Porteur | approach/a2_porteur | .worktrees/a2_porteur | sa-1-66dd447a (deleg_33ee601c) | sa-1-ae4c74ec (deleg_f0d883a5) | fix-review | NO-GO builder : E08 Sharpe 1.068 / t 2.55 / DSR 0.788 / DD 0.520 / x2 0.860 (n=14, PBO 0.238) | — |
+| A2 Le Porteur | approach/a2_porteur | — (supprimé) | sa-1-66dd447a (deleg_33ee601c) | sa-1-ae4c74ec (deleg_f0d883a5) | merged | NO-GO (E08 Sharpe 1.068 / t 2.55 / DSR 0.788 / DD 0.520 / x2 0.860 ; n=14, PBO 0.238) ; review concordant 0 bloquant, fix S0 dev appliqué | d93dc97 |
 | A3 Le Trend | approach/a3_trend | — (supprimé) | sa-2-79352234 (deleg_33ee601c) | sa-2-6adc1649 (deleg_f0d883a5) | merged | NO-GO (E01 Sharpe 0.548 / t 1.31 / DSR 0.788 / DD 0.453 ; n=2) ; review concordant 0 bloquant | 1ae47a2 |
 | A4 Le Filtre | approach/a4_filtre | .worktrees/a4_filtre | sa-0-b7d8b69b (deleg_5b13e731) | — | build | — | — |
 | A5 Le Monde | approach/a5_monde | .worktrees/a5_monde | sa-1-70c23011 (deleg_5b13e731) | — | build | — | — |
@@ -24,3 +24,4 @@ L'orchestrateur est le seul à écrire sur `main`.
 - 2026-12-22 02:25 UTC — A1/A2/A3 builders terminés (3 NO-GO sur seuils : DSR et maxDD) ; reviewers lancés (deleg_f0d883a5).
 - 2026-12-22 02:35 UTC — A7/A8/A9 builders terminés (3 NO-GO ; A8 a téléchargé 9,45 M barres 5m dans data/intraday_a8/) ; reviewers lancés (deleg_b545ca9a).
 - 2026-12-22 02:50 UTC — Revues A1/A2/A3 rendues : 0 bloquant, concordantes NO-GO. A3 recommandée « merge » → mergée (`1ae47a2`), worktree supprimé. A1/A2 : 1 majeur chacune (S0 du worktree périmé, hold-out inclus) → builders relancés pour corriger (rebase sur main + refs S0 dev, sans réentraînement).
+- 2026-12-22 02:57 UTC — A2 fix-review livré (rebase main, refs S0 dev, tableaux, autocorr, run relancé, 20 tests) → mergée (`d93dc97`), worktree supprimé.
