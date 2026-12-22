@@ -26,6 +26,7 @@ THRESHOLDS = {
 TRIALS: list[dict] = [
     {
         "id": "A1-E01", "name": "lgbm_h1_decile", "role": "primary",
+        "model": "lgbm", "h": 1, "weight_mode": "decile",
         "hypothese": "LightGBM cross-sectionnel (momentum+vol+volume+funding+age+beta) "
                      "predit le rang du rendement 1 jour et bat tsmom_30 en OOS net.",
         "features": "ret_1/3/7/14/30/60/90, vol_7/30, range, log_qv, qv_z30, "
@@ -38,6 +39,7 @@ TRIALS: list[dict] = [
     },
     {
         "id": "A1-E02", "name": "lgbm_h7_decile", "role": "secondary",
+        "model": "lgbm", "h": 7, "weight_mode": "decile",
         "hypothese": "Label 7 jours (moins bruite, overlap gere par embargo 7) ameliore le Sharpe OOS.",
         "features": "identiques A1-E01 (20 features causales)",
         "modele": "LightGBM regressor (memes hyperparametres que A1-E01)",
@@ -47,6 +49,7 @@ TRIALS: list[dict] = [
     },
     {
         "id": "A1-E03", "name": "mlp_h7_decile", "role": "secondary",
+        "model": "mlp", "h": 7, "weight_mode": "decile",
         "hypothese": "Un MLP (64-32) capte les non-linearites mieux que LightGBM sur label 7 jours.",
         "features": "identiques A1-E01 (20 features causales, imputation mediane + standardisation train)",
         "modele": "sklearn MLPRegressor (64,32), alpha 1e-3, max_iter 150, seed 42",
@@ -56,6 +59,7 @@ TRIALS: list[dict] = [
     },
     {
         "id": "A1-E04", "name": "lgbm_h7_score", "role": "secondary",
+        "model": "lgbm", "h": 7, "weight_mode": "score",
         "hypothese": "Poids proportionnels au score (au lieu des deciles) reduisent le turnover "
                      "et ameliorent le Sharpe net.",
         "features": "identiques A1-E01 (20 features causales)",
