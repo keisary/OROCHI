@@ -1,0 +1,29 @@
+{
+ "last_hash": "b2bc8c11cc27a906c10b3abde779e4af39408036ee6e3520c7a2155880e56a52",
+ "entries": [
+  {
+   "id": "A3-E01",
+   "hypothese": "Un LSTM (hidden 32, 1 couche) lisant 60 j de features causales par perp et entraine par perte Sharpe nette differentiable (+ penalite turnover) sur 365 j produit des poids long-short market-neutral qui battent tsmom_30 (Sharpe net OOS >= 0.8) sur l OOS de developpement (dates <= 2026-05-31).",
+   "features": "ret1_z (ret 1j borne +-50%, z transverse par date), vol20_z (log vol 20j, z transverse), vol_z (log1p quote_volume, z temporel 30j), fund_z (funding journalier, z temporel 30j), taker_z (taker_buy_base/volume, z temporel 20j); fenetre 60j; normalisation causale uniquement",
+   "modele": "LSTM(5->32, 1 couche, dropout 0.1) -> Linear(32->1) -> tanh centre transverse / |w|1=1; loss = -Sharpe_annualise(net) + 0.0005*mean|dw|; couts 6 bps; Adam lr=1e-3 wd=1e-5, 80 epochs full-batch, grad clip 1.0; un modele par fold walk-forward 365/90/7; seed 42+k; panel tronque <= 2026-05-31",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "holdout": "EXCLU: panel tronque a ts <= 2026-05-31 UTC; aucun chiffre > 2026-05-31",
+   "date_utc": "2026-12-22T02:02:27Z",
+   "prev_hash": "GENESIS",
+   "hash": "03cf661922270075e1d949f7d0fcce7ae948243c4f38b7c7cdfb32105d88b86a"
+  },
+  {
+   "id": "A3-E02",
+   "hypothese": "E01 (Sharp OOS dev 0.548, turnover 0.539/j) perd ~0.475 de Sharpe en couts (pente stress x1->x2). En entrainant avec un cout effectif de 66 bps par unite de turnover (11x le cout juge, i.e. penalite forte de turnover) et 50 epochs au lieu de 80, le LSTM doit preferer un signal plus lent et atteindre Sharpe net OOS >= 0.8.",
+   "features": "identiques E01 (ret1_z, vol20_z, vol_z, fund_z, taker_z; fenetre 60j; causal)",
+   "modele": "LSTM(5->32, 1 couche, dropout 0.1) -> Linear -> poids tanh centres |w|1=1; loss = -Sharpe_annualise(net) avec cost_rate entrainement 0.0066 par unite de turnover + funding, turnover_penalty 0.0; Adam lr=1e-3 wd=1e-5, 50 epochs full-batch, grad clip 1.0; walk-forward 365/90/7; seed 42+k; panel tronque <= 2026-05-31",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "holdout": "EXCLU: panel tronque a ts <= 2026-05-31 UTC; aucun chiffre > 2026-05-31",
+   "date_utc": "2026-12-22T02:07:40Z",
+   "prev_hash": "03cf661922270075e1d949f7d0fcce7ae948243c4f38b7c7cdfb32105d88b86a",
+   "hash": "b2bc8c11cc27a906c10b3abde779e4af39408036ee6e3520c7a2155880e56a52"
+  }
+ ]
+}
