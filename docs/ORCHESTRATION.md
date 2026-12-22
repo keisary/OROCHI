@@ -6,9 +6,9 @@ L'orchestrateur est le seul à écrire sur `main`.
 
 | Approche | Branche | Worktree | Builder (subagent) | Reviewer | Statut | Verdict | Merge |
 |---|---|---|---|---|---|---|---|
-| A1 Le Classeur | approach/a1_classeur | .worktrees/a1_classeur | sa-0-7ae17d3b (deleg_33ee601c) | — | build | — | — |
-| A2 Le Porteur | approach/a2_porteur | .worktrees/a2_porteur | sa-1-66dd447a (deleg_33ee601c) | — | build | — | — |
-| A3 Le Trend | approach/a3_trend | .worktrees/a3_trend | sa-2-79352234 (deleg_33ee601c) | — | build | — | — |
+| A1 Le Classeur | approach/a1_classeur | .worktrees/a1_classeur | sa-0-7ae17d3b (deleg_33ee601c) | sa-0-cec534bb (deleg_f0d883a5) | review | NO-GO builder : E03 Sharpe 0.992 / t 2.37 / DSR 0.912 / DD 0.519 / x2 0.468 (n=4) | — |
+| A2 Le Porteur | approach/a2_porteur | .worktrees/a2_porteur | sa-1-66dd447a (deleg_33ee601c) | sa-1-ae4c74ec (deleg_f0d883a5) | review | NO-GO builder : E08 Sharpe 1.068 / t 2.55 / DSR 0.788 / DD 0.520 / x2 0.860 (n=14, PBO 0.238) | — |
+| A3 Le Trend | approach/a3_trend | .worktrees/a3_trend | sa-2-79352234 (deleg_33ee601c) | sa-2-6adc1649 (deleg_f0d883a5) | review | NO-GO builder : E01 Sharpe 0.548 / t 1.31 / DSR 0.788 / DD 0.453 / x2 0.073 (n=2) | — |
 | A4 Le Filtre | approach/a4_filtre | .worktrees/a4_filtre | sa-0-b7d8b69b (deleg_5b13e731) | — | build | — | — |
 | A5 Le Monde | approach/a5_monde | .worktrees/a5_monde | sa-1-70c23011 (deleg_5b13e731) | — | build | — | — |
 | A6 Le Joueur | approach/a6_joueur | .worktrees/a6_joueur | sa-2-35477e37 (deleg_5b13e731) | — | build | — | — |
@@ -21,3 +21,4 @@ L'orchestrateur est le seul à écrire sur `main`.
 - 2026-12-22 01:50 UTC — Phase 1 terminée (46 tests verts, S0 baselines publié) ; 9 worktrees créés ; briefs écrits ; lancement des builders.
 - 2026-12-22 02:00 UTC — fix `.gitignore` (`/data/` seulement) : `socle/data/*.py` était ignoré et non commité ; worktrees fast-forward sur main. 9 builders lancés (3 délégations : A1–A3, A4–A6, A7–A9).
 - 2026-12-22 02:05 UTC — CORRECTIF hold-out : S0 recalculé DEV ONLY (`--dev-end 2026-05-31`, 2086 j) → tsmom_30 Sharpe 0.74 / t 1.77 ; `steer` envoyé aux 9 builders (tronquer le panel à ts ≤ 2026-05-31) ; COMMON.md mis à jour ; `docs/universe_seed.md` ajouté.
+- 2026-12-22 02:25 UTC — A1/A2/A3 builders terminés (3 NO-GO sur seuils : DSR et maxDD) ; reviewers lancés (deleg_f0d883a5).
