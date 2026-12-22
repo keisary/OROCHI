@@ -1,0 +1,156 @@
+{
+ "approach": "A9",
+ "verdict": "NO-GO",
+ "n_trials": 4,
+ "sharpe_oos": 0.443232,
+ "t": 1.0596,
+ "dsr": 0.502967,
+ "max_dd": 0.830096,
+ "sharpe_x2": 0.432344,
+ "turnover": 0.030254,
+ "notes": "Primaire A9-E01 (régime FNG z>0 long-only top-50) ; meilleur essai A9-E01 (Sharpe 0.443) ; n_trials=4 ; OOS développement 2086 j (2020-09-14..2026-05-31) ; hold-out 2026-06-01..2026-12-21 non lu ; sentiment historique = Fear & Greed (proxy global, pas d'actif-spécifique) ; GDELT/RSS récents non évaluables (couvrent le hold-out).",
+ "primary_trial": "A9-E01",
+ "trials": {
+  "A9-E01": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.443232,
+   "t": 1.0596,
+   "dsr": 0.502967,
+   "max_dd": 0.830096,
+   "total_return": 0.599272,
+   "turnover": 0.030254,
+   "sharpe_x2": 0.432344,
+   "t_x2": 1.033572
+  },
+  "A9-E02": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.299931,
+   "t": 0.717021,
+   "dsr": 0.368716,
+   "max_dd": 0.950101,
+   "total_return": -0.50887,
+   "turnover": 0.058973,
+   "sharpe_x2": 0.285244,
+   "t_x2": 0.681911
+  },
+  "A9-E03": {
+   "n_periods": 2086.0,
+   "sharpe_oos": -0.679447,
+   "t": -1.624301,
+   "dsr": 0.00383,
+   "max_dd": 0.97066,
+   "total_return": -0.952072,
+   "turnover": 0.113788,
+   "sharpe_x2": -0.724327,
+   "t_x2": -1.73159
+  },
+  "A9-E04": {
+   "n_periods": 2086.0,
+   "sharpe_oos": -0.527028,
+   "t": -1.259923,
+   "dsr": 0.01009,
+   "max_dd": 0.976916,
+   "total_return": -0.969355,
+   "turnover": 0.128489,
+   "sharpe_x2": -0.567756,
+   "t_x2": -1.357289
+  }
+ },
+ "baselines_dev_reference": {
+  "equal_weight": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.307765,
+   "t": 0.73575,
+   "dsr": 0.376324,
+   "max_dd": 0.948082,
+   "total_return": -0.508815,
+   "turnover": 0.024843,
+   "sharpe_x2": 0.301586,
+   "t_x2": 0.720977
+  },
+  "tsmom_30": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.740529,
+   "t": 1.770325,
+   "dsr": 0.762702,
+   "max_dd": 0.491007,
+   "total_return": 3.553642,
+   "turnover": 0.181709,
+   "sharpe_x2": 0.675925,
+   "t_x2": 1.615881
+  },
+  "tsmom_90": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.227676,
+   "t": 0.544286,
+   "dsr": 0.306143,
+   "max_dd": 0.875177,
+   "total_return": -0.265743,
+   "turnover": 0.110878,
+   "sharpe_x2": 0.188656,
+   "t_x2": 0.451004
+  },
+  "reversal_5": {
+   "n_periods": 2086.0,
+   "sharpe_oos": -0.159127,
+   "t": -0.380412,
+   "dsr": 0.076189,
+   "max_dd": 0.887959,
+   "total_return": -0.842957,
+   "turnover": 0.447077,
+   "sharpe_x2": -0.307311,
+   "t_x2": -0.734665
+  },
+  "carry_7": {
+   "n_periods": 2086.0,
+   "sharpe_oos": 0.248255,
+   "t": 0.593483,
+   "dsr": 0.324418,
+   "max_dd": 0.996711,
+   "total_return": -0.609491,
+   "turnover": 0.219089,
+   "sharpe_x2": 0.189037,
+   "t_x2": 0.451917
+  },
+  "random_5_5": {
+   "n_periods": 2086.0,
+   "sharpe_oos": -0.239012,
+   "t": -0.571388,
+   "dsr": 0.05085,
+   "max_dd": 0.989116,
+   "total_return": -0.962479,
+   "turnover": 1.285452,
+   "sharpe_x2": -0.575301,
+   "t_x2": -1.375326
+  }
+ },
+ "meta": {
+  "store": "D:/OROCHI/data",
+  "fng_csv": "approaches/a9_lecteur/data/fng_history.csv",
+  "cutoff": "2026-05-31",
+  "first_date": "2019-09-08",
+  "last_date": "2026-05-31",
+  "n_dates": 2458,
+  "oos_days": 2086,
+  "oos_start": "2020-09-14",
+  "oos_end": "2026-05-31",
+  "universe": {
+   "top": 50,
+   "min_history": 30,
+   "lookback": 30
+  },
+  "protocol": {
+   "train": 365,
+   "test": 90,
+   "embargo": 7
+  },
+  "cost": {
+   "taker_bps": 5.0,
+   "slippage_bps": 1.0
+  },
+  "fng_coverage": 1.0,
+  "holdout_untouched": "panel tronqué <= 2026-05-31 (hold-out 2026-06-01..2026-12-21 non lu)",
+  "fng_source": "alternative.me Fear & Greed, 2018-02-01..2026-05-31 (cache local)",
+  "other_sources": "GDELT DOC (~3 mois) / RSS / CoinGecko trending : pas d'historique développement"
+ }
+}

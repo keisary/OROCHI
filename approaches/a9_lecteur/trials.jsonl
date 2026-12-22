@@ -1,0 +1,53 @@
+{
+ "last_hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46",
+ "entries": [
+  {
+   "id": "A9-E01",
+   "role": "primary",
+   "hypothese": "Un sentiment global (Fear & Greed) lissé 7 j et normalisé sur 365 j positif (z>0) précède un régime risk-on : panier long-only top-50 éligible bat equal_weight et tsmom_30 en OOS développement.",
+   "features": "FNG brut 0-100 -> score (v-50)/50 ; moyenne glissante 7 j ; z-score rolling 365 j (min 180) ; décalage strict 1 jour (valeur horodatée < date de barre)",
+   "modele": "règle régime long-only : poids +1/N sur les top-50 éligibles si z>0, cash sinon ; renormalisation |w|=1 ; aucun réentraînement",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:11:57Z",
+   "prev_hash": "GENESIS",
+   "hash": "1336fafd647b866484e1b14951e659a93636e46a71b3ec540fac38e5cd000147"
+  },
+  {
+   "id": "A9-E02",
+   "role": "secondary",
+   "hypothese": "Le même z-score de sentiment signe le marché : long quand z>0, short quand z<0, améliore le Sharpe net par rapport au long-only.",
+   "features": "identiques A9-E01 (FNG lissé 7 j, z-score 365 j, lag 1 j)",
+   "modele": "règle régime long/short : +1/N si z>0, -1/N si z<0, cash sinon",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:11:57Z",
+   "prev_hash": "1336fafd647b866484e1b14951e659a93636e46a71b3ec540fac38e5cd000147",
+   "hash": "9cd9dec96372762efb853c93f8240410404ee87255378bf695cfabeb706e5e46"
+  },
+  {
+   "id": "A9-E03",
+   "role": "secondary",
+   "hypothese": "Lecture contrarienne classique du Fear & Greed brut : achat en peur extrême (<25), vente en avidité extrême (>75), bat le long-only.",
+   "features": "niveau brut FNG (0-100), décalage strict 1 jour",
+   "modele": "règle contrarienne : +1/N si FNG<25, -1/N si FNG>75, cash sinon",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:11:57Z",
+   "prev_hash": "9cd9dec96372762efb853c93f8240410404ee87255378bf695cfabeb706e5e46",
+   "hash": "763ed625d1717aac21e406bf12915cda4630f84e1a25fcc9c4865b88439b5f34"
+  },
+  {
+   "id": "A9-E04",
+   "role": "secondary",
+   "hypothese": "Un modèle logistique walk-forward sur les features FNG (niveau, lissé, z, delta 7 j) prédit le signe du rendement du panier top-50 et produit un timing long/short supérieur aux règles fixes.",
+   "features": "fng_score, fng_smooth, fng_z, fng_delta7 (lag 1 j)",
+   "modele": "LogisticRegression (StandardScaler, alpha=1, lbfgs), entraînement par fold train 365 / embargo 7 / test 90, labels = signe rendement panier t->t+1, seuils p>=0.55 long / p<=0.45 short, sinon cash",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:11:57Z",
+   "prev_hash": "763ed625d1717aac21e406bf12915cda4630f84e1a25fcc9c4865b88439b5f34",
+   "hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46"
+  }
+ ]
+}
