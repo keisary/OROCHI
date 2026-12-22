@@ -12,9 +12,9 @@ L'orchestrateur est le seul à écrire sur `main`.
 | A4 Le Filtre | approach/a4_filtre | .worktrees/a4_filtre | sa-0-b7d8b69b (deleg_5b13e731) | — | build | — | — |
 | A5 Le Monde | approach/a5_monde | .worktrees/a5_monde | sa-1-70c23011 (deleg_5b13e731) | — | build | — | — |
 | A6 Le Joueur | approach/a6_joueur | .worktrees/a6_joueur | sa-2-35477e37 (deleg_5b13e731) | — | build | — | — |
-| A7 Le Réseau | approach/a7_reseau | .worktrees/a7_reseau | sa-0-551fccec (deleg_d2855060) | — | build | — | — |
-| A8 L'Œil | approach/a8_oeil | .worktrees/a8_oeil | sa-1-43c31c46 (deleg_d2855060) | — | build | — | — |
-| A9 Le Lecteur | approach/a9_lecteur | .worktrees/a9_lecteur | sa-2-b431fb57 (deleg_d2855060) | — | build | — | — |
+| A7 Le Réseau | approach/a7_reseau | .worktrees/a7_reseau | sa-0-551fccec (deleg_d2855060) | sa-0-298abbf4 (deleg_b545ca9a) | review | NO-GO builder : E01 Sharpe −0.600 / t −1.43 / DSR 0.002 (n=4) ; GCN ≤ MLP | — |
+| A8 L'Œil | approach/a8_oeil | .worktrees/a8_oeil | sa-1-43c31c46 (deleg_d2855060) | sa-1-ffdabb64 (deleg_b545ca9a) | review | NO-GO builder : E04 Sharpe 0.166 / t 0.23 / DSR 0.099 / DD 0.183 / x2 −0.108 (n=9) | — |
+| A9 Le Lecteur | approach/a9_lecteur | .worktrees/a9_lecteur | sa-2-b431fb57 (deleg_d2855060) | sa-2-ae79abcf (deleg_b545ca9a) | review | NO-GO builder (exploratoire) : E01 Sharpe 0.443 / t 1.06 / DSR 0.503 (n=4) ; seul FNG disponible hors hold-out | — |
 
 ## Journal
 
@@ -22,3 +22,4 @@ L'orchestrateur est le seul à écrire sur `main`.
 - 2026-12-22 02:00 UTC — fix `.gitignore` (`/data/` seulement) : `socle/data/*.py` était ignoré et non commité ; worktrees fast-forward sur main. 9 builders lancés (3 délégations : A1–A3, A4–A6, A7–A9).
 - 2026-12-22 02:05 UTC — CORRECTIF hold-out : S0 recalculé DEV ONLY (`--dev-end 2026-05-31`, 2086 j) → tsmom_30 Sharpe 0.74 / t 1.77 ; `steer` envoyé aux 9 builders (tronquer le panel à ts ≤ 2026-05-31) ; COMMON.md mis à jour ; `docs/universe_seed.md` ajouté.
 - 2026-12-22 02:25 UTC — A1/A2/A3 builders terminés (3 NO-GO sur seuils : DSR et maxDD) ; reviewers lancés (deleg_f0d883a5).
+- 2026-12-22 02:35 UTC — A7/A8/A9 builders terminés (3 NO-GO ; A8 a téléchargé 9,45 M barres 5m dans data/intraday_a8/) ; reviewers lancés (deleg_b545ca9a).
