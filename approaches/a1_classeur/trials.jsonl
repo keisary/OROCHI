@@ -1,0 +1,57 @@
+{
+ "last_hash": "c1c1ccc8b7863f2fbc3d2e890d5b79a72bf4cb89b55454fd9e57edd626264a72",
+ "entries": [
+  {
+   "id": "A1-E01",
+   "hypothese": "LightGBM cross-sectionnel (momentum+vol+volume+funding+age+beta) predit le rang du rendement 1 jour et bat tsmom_30 en OOS net.",
+   "features": "ret_1/3/7/14/30/60/90, vol_7/30, range, log_qv, qv_z30, taker_buy_ratio, log_trades, fund_mean_7/30, fund_z_7, fund_prev, age, beta_btc (20)",
+   "modele": "LightGBM regressor (300 arbres, lr 0.03, leaves 15, min_child 100, subsample 0.8, colsample 0.8, lambda 1) sur rang cross-sectionnel par date",
+   "label": "fwd_ret_1, rang pct cross-sectionnel par date (univers eligible)",
+   "poids": "long top decile / short bottom decile, |w|=1, dollar-neutre",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:01:27Z",
+   "prev_hash": "GENESIS",
+   "hash": "dbf57364a7d2125a9baea4e72e6fd974e2c6d528ba65645fd8443cf3e1f851e4"
+  },
+  {
+   "id": "A1-E02",
+   "hypothese": "Label 7 jours (moins bruite, overlap gere par embargo 7) ameliore le Sharpe OOS.",
+   "features": "identiques A1-E01 (20 features causales)",
+   "modele": "LightGBM regressor (memes hyperparametres que A1-E01)",
+   "label": "fwd_ret_7, rang pct cross-sectionnel par date (univers eligible)",
+   "poids": "long top decile / short bottom decile, |w|=1, dollar-neutre",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:01:27Z",
+   "prev_hash": "dbf57364a7d2125a9baea4e72e6fd974e2c6d528ba65645fd8443cf3e1f851e4",
+   "hash": "770ac6c26a018292e7b5a524fbc60eb62e921e3d96d01f15888aa6df1c0ad3f6"
+  },
+  {
+   "id": "A1-E03",
+   "hypothese": "Un MLP (64-32) capte les non-linearites mieux que LightGBM sur label 7 jours.",
+   "features": "identiques A1-E01 (20 features causales, imputation mediane + standardisation train)",
+   "modele": "sklearn MLPRegressor (64,32), alpha 1e-3, max_iter 150, seed 42",
+   "label": "fwd_ret_7, rang pct cross-sectionnel par date (univers eligible)",
+   "poids": "long top decile / short bottom decile, |w|=1, dollar-neutre",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:01:27Z",
+   "prev_hash": "770ac6c26a018292e7b5a524fbc60eb62e921e3d96d01f15888aa6df1c0ad3f6",
+   "hash": "768766b48ecfd90473ef68b97942c5c92885e77055903423746ab30b8d5da4de"
+  },
+  {
+   "id": "A1-E04",
+   "hypothese": "Poids proportionnels au score (au lieu des deciles) reduisent le turnover et ameliorent le Sharpe net.",
+   "features": "identiques A1-E01 (20 features causales)",
+   "modele": "LightGBM regressor (memes hyperparametres que A1-E01), label 7 jours",
+   "label": "fwd_ret_7, rang pct cross-sectionnel par date (univers eligible)",
+   "poids": "w proportionnel au score demean par date, |w|=1, dollar-neutre",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:01:28Z",
+   "prev_hash": "768766b48ecfd90473ef68b97942c5c92885e77055903423746ab30b8d5da4de",
+   "hash": "c1c1ccc8b7863f2fbc3d2e890d5b79a72bf4cb89b55454fd9e57edd626264a72"
+  }
+ ]
+}
