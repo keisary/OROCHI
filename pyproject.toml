@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "-q --import-mode=importlib"
+addopts = "-q --import-mode=importlib -m 'not network'"
 markers = [
     "network: tests qui touchent le reseau (deselectionnes par defaut avec -m 'not network')",
     "data: tests qui lisent des donnees locales volumineuses",
