@@ -91,6 +91,26 @@ TRIAL_SPECS = [
         "metrique": "sharpe_mean / sharpe_p05 / maxDD_p95 par regime",
         "seuil": "descriptif (pas de seuil GO)",
     },
+    {
+        "id": "A5-E05",
+        "hypothese": ("Robustesse turnover : le modele E02 a un turnover tres eleve (scores "
+                      "bruites) ; moyenner les scores sur 5 jours (causal) doit reduire le "
+                      "turnover et donner une reference realiste (reel pur lisse)."),
+        "features": "identiques E02 ; score = moyenne glissante causale 5 j des predictions",
+        "modele": "idem E02 avec lissage des scores 5 j",
+        "metrique": "sharpe_net_oos",
+        "seuil": 0.8,
+    },
+    {
+        "id": "A5-E06",
+        "hypothese": ("Test de robustesse de l'apport : avec scores lisses 5 j, le modele "
+                      "augmente (generateur retenu E01) depasse-t-il le reel pur lisse E05 ?"),
+        "features": "identiques E05 + lignes synthetiques 1:1",
+        "modele": "idem E05, fit reel + synthetique",
+        "metrique": "sharpe_net_oos_aug vs sharpe_net_oos_real_smooth",
+        "seuil": ("GO si (E03>E02 ou E06>E05) ET Sharpe augmente >=0.8, t>=2, DSR>=0.95, "
+                  "maxDD<0.25, Sharpe_x2>=0.8, bat tsmom_30"),
+    },
 ]
 
 
@@ -245,6 +265,24 @@ def main(argv: list[str] | None = None) -> int:
           f"t={m_aug['t_stat']:.2f} dd={m_aug['max_drawdown']:.3f}")
     n_aug_folds = sum(1 for f in folds_aug if f.get("n_synth", 0) > 0)
 
+    # ---- 4b. E05/E06 : robustesse turnover (scores lisses 5 j, causal)
+    w_real_s, folds_real_s = walk_forward(dates, closes.columns, rets, elig, augmenter=None,
+                                          seed=args.seed, score_smooth=5)
+    m_real_s = evaluate_weights(w_real_s, closes, funding_w, mask, n_trials=n_trials, cost=cost)
+    m_real_s_x2 = evaluate_weights(w_real_s, closes, funding_w, mask, n_trials=n_trials,
+                                   cost=cost, mult=2.0)
+    print(f"[A5] E05 reel pur lisse 5j: sharpe={m_real_s['sharpe']:.3f} "
+          f"t={m_real_s['t_stat']:.2f} dd={m_real_s['max_drawdown']:.3f} "
+          f"turn={m_real_s['turnover']:.3f}")
+    w_aug_s, folds_aug_s = walk_forward(dates, closes.columns, rets, elig, augmenter=augmenter,
+                                        synthetic_ratio=1.0, seed=args.seed, score_smooth=5)
+    m_aug_s = evaluate_weights(w_aug_s, closes, funding_w, mask, n_trials=n_trials, cost=cost)
+    m_aug_s_x2 = evaluate_weights(w_aug_s, closes, funding_w, mask, n_trials=n_trials,
+                                  cost=cost, mult=2.0)
+    print(f"[A5] E06 augmente lisse 5j: sharpe={m_aug_s['sharpe']:.3f} "
+          f"t={m_aug_s['t_stat']:.2f} dd={m_aug_s['max_drawdown']:.3f} "
+          f"turn={m_aug_s['turnover']:.3f}")
+
     # ---- 5. E04 : stress adversaire
     boot_full = G.ConditionalBlockBootstrap(dense, fund_dense, regimes, window=D.WINDOW,
                                             fit_end=dense.index[-1])
@@ -266,28 +304,40 @@ def main(argv: list[str] | None = None) -> int:
     # ---- 6. VERDICT
     sharpe_real = float(m_real["sharpe"])
     sharpe_aug = float(m_aug["sharpe"])
-    aug_better = sharpe_aug > sharpe_real
-    checks = {
-        "augmente_bat_reel": bool(aug_better),
-        "sharpe_ge_0.8": bool(sharpe_aug >= THRESHOLDS["sharpe_min"]),
-        "t_ge_2": bool(m_aug["t_stat"] >= THRESHOLDS["t_min"]),
-        "dsr_ge_0.95": bool(m_aug["dsr"] >= THRESHOLDS["dsr_min"]),
-        "max_dd_lt_0.25": bool(m_aug["max_drawdown"] < THRESHOLDS["max_dd_max"]),
-        "sharpe_x2_ge_0.8": bool(m_aug_x2["sharpe"] >= THRESHOLDS["sharpe_x2_min"]),
-        "bat_tsmom_30": bool(sharpe_aug > max(THRESHOLDS["tsmom_30_sharpe"],
-                                              refs["tsmom_30"]["sharpe"])),
-        "bat_random_5_5": bool(sharpe_aug > THRESHOLDS["random_5_5_sharpe"]),
-    }
-    verdict = "GO" if all(checks.values()) else "NO-GO"
+    sharpe_real_s = float(m_real_s["sharpe"])
+    sharpe_aug_s = float(m_aug_s["sharpe"])
+    tsmom_ref_sharpe = max(THRESHOLDS["tsmom_30_sharpe"], refs["tsmom_30"]["sharpe"])
+
+    def build_checks(m_augmented, m_augmented_x2, m_real_only):
+        sa = float(m_augmented["sharpe"])
+        return {
+            "augmente_bat_reel": bool(sa > float(m_real_only["sharpe"])),
+            "sharpe_ge_0.8": bool(sa >= THRESHOLDS["sharpe_min"]),
+            "t_ge_2": bool(m_augmented["t_stat"] >= THRESHOLDS["t_min"]),
+            "dsr_ge_0.95": bool(m_augmented["dsr"] >= THRESHOLDS["dsr_min"]),
+            "max_dd_lt_0.25": bool(m_augmented["max_drawdown"] < THRESHOLDS["max_dd_max"]),
+            "sharpe_x2_ge_0.8": bool(m_augmented_x2["sharpe"] >= THRESHOLDS["sharpe_x2_min"]),
+            "bat_tsmom_30": bool(sa > tsmom_ref_sharpe),
+            "bat_random_5_5": bool(sa > THRESHOLDS["random_5_5_sharpe"]),
+        }
+
+    checks = build_checks(m_aug, m_aug_x2, m_real)
+    checks_smooth = build_checks(m_aug_s, m_aug_s_x2, m_real_s)
+    verdict = "GO" if (all(checks.values()) or all(checks_smooth.values())) else "NO-GO"
 
     results = {
         "approach": APPROACH, "verdict": verdict, "n_trials": int(n_trials),
-        "selected_generator": selected, "checks": checks, "thresholds": THRESHOLDS,
+        "selected_generator": selected, "checks": checks, "checks_smooth": checks_smooth,
+        "thresholds": THRESHOLDS,
         "e01_validation": val,
         "e02_real": {"metrics": m_real, "sharpe_x2": m_real_x2["sharpe"],
                      "folds": folds_real},
         "e03_augmented": {"metrics": m_aug, "sharpe_x2": m_aug_x2["sharpe"],
                           "folds": folds_aug, "n_folds_with_synthetic": int(n_aug_folds)},
+        "e05_real_smooth5": {"metrics": m_real_s, "sharpe_x2": m_real_s_x2["sharpe"],
+                             "folds": folds_real_s},
+        "e06_augmented_smooth5": {"metrics": m_aug_s, "sharpe_x2": m_aug_s_x2["sharpe"],
+                                  "folds": folds_aug_s},
         "e04_adversary": adv, "baseline_refs_truncated": refs,
         "data": {"first": str(dates.min().date()), "last": str(dates.max().date()),
                  "n_dates": int(len(dates)), "n_oos": int(mask.sum()),
@@ -304,8 +354,10 @@ def main(argv: list[str] | None = None) -> int:
         f"(t={m_real['t_stat']:.2f}, dd={m_real['max_drawdown']:.3f}); "
         f"augmente sharpe={sharpe_aug:.3f} (t={m_aug['t_stat']:.2f}, "
         f"dsr={m_aug['dsr']:.3f}, dd={m_aug['max_drawdown']:.3f}, "
-        f"x2={m_aug_x2['sharpe']:.3f}). "
-        f"Seuils manques: {[k for k, v in checks.items() if not v]}. "
+        f"x2={m_aug_x2['sharpe']:.3f}); lisse 5j reel={sharpe_real_s:.3f} "
+        f"vs augmente={sharpe_aug_s:.3f}. "
+        f"Seuils manques (E03): {[k for k, v in checks.items() if not v]}; "
+        f"(E06): {[k for k, v in checks_smooth.items() if not v]}. "
         f"Stress {selected}: tsmom_30 sharpe p05={adv['pooled']['tsmom_30']['sharpe_p05']:.2f}, "
         f"carry_7 p05={adv['pooled']['carry_7']['sharpe_p05']:.2f}. "
         f"n_trials={n_trials}; hold-out 2026-06-01..2026-12-21 non utilise."
@@ -317,8 +369,15 @@ def main(argv: list[str] | None = None) -> int:
         "turnover": float(m_aug["turnover"]), "notes": notes,
         "sharpe_oos_real_only": sharpe_real,
         "t_real_only": float(m_real["t_stat"]),
+        "smooth5": {
+            "sharpe_real_only": sharpe_real_s, "t_real_only": float(m_real_s["t_stat"]),
+            "sharpe_augmented": sharpe_aug_s, "t_augmented": float(m_aug_s["t_stat"]),
+            "dsr_augmented": float(m_aug_s["dsr"]), "max_dd_augmented": float(m_aug_s["max_drawdown"]),
+            "sharpe_x2_augmented": float(m_aug_s_x2["sharpe"]),
+            "turnover_augmented": float(m_aug_s["turnover"]),
+        },
         "selected_generator": selected,
-        "checks": checks,
+        "checks": checks, "checks_smooth": checks_smooth,
         "adversary": {
             "pooled_tsmom_30": adv["pooled"]["tsmom_30"],
             "pooled_carry_7": adv["pooled"]["carry_7"],

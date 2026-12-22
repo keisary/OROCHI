@@ -61,11 +61,14 @@ def oos_mask(n: int, train: int = 365, test: int = 90, embargo: int = 7) -> np.n
 def walk_forward(weights_index: pd.DatetimeIndex, columns, rets: pd.DataFrame,
                  eligible: pd.DataFrame, augmenter=None, synthetic_ratio: float = 1.0,
                  train: int = 365, test: int = 90, embargo: int = 7,
-                 seed: int = 0, min_rows: int = 200) -> tuple[pd.DataFrame, list[dict]]:
+                 seed: int = 0, min_rows: int = 200,
+                 score_smooth: int = 1) -> tuple[pd.DataFrame, list[dict]]:
     """Genere les poids OOS par walk-forward purge.
 
     ``augmenter(train_dates, seed)`` retourne un DataFrame synthetique (meme schema que
     build_dataset) ou None ; il ne doit utiliser que les donnees <= derniere date train.
+    ``score_smooth`` > 1 : moyenne glissante causale des scores sur les jours de test
+    precedents (reduit le turnover sans look-ahead).
     """
     dates = pd.DatetimeIndex(weights_index)
     weights = pd.DataFrame(0.0, index=dates, columns=columns)
@@ -96,6 +99,8 @@ def walk_forward(weights_index: pd.DatetimeIndex, columns, rets: pd.DataFrame,
         tmp["score"] = pred
         sc = tmp.pivot_table(index="date", columns="symbol", values="score", aggfunc="last")
         sc = sc.reindex(index=test_dates)
+        if int(score_smooth) > 1:
+            sc = sc.rolling(int(score_smooth), min_periods=1).mean()
         w = scores_to_weights(sc).reindex(columns=columns).fillna(0.0)
         weights.loc[test_dates, w.columns] = w.to_numpy()
         folds.append({"fold": k, "n_train": int(len(tr_df)), "n_synth": int(n_syn),

@@ -1,0 +1,10 @@
+[A5] trials pre-enregistres ajoutes: ['A5-E01', 'A5-E02', 'A5-E03', 'A5-E04'] ; n_trials=4
+[A5] panel 2019-09-08 -> 2026-05-31 ; 2458 dates ; dense (2037, 30) ; regimes {-1: 138, 0: 624, 1: 495, 2: 349, 3: 431}
+[A5] E01 selection=bootstrap ; ddpm passed=False (tstr_ic=-0.0168 vs trtr=0.0236) ; bootstrap tstr_ic=0.0083
+[A5] E02 reel pur: sharpe=0.158 t=0.38 dd=0.787
+[A5] E03 augmente (bootstrap): sharpe=0.068 t=0.16 dd=0.817
+[A5] E04 stress bootstrap: tsmom p05=-3.05 carry p05=-2.09
+[A5] verdict=NO-GO checks={'augmente_bat_reel': False, 'sharpe_ge_0.8': False, 't_ge_2': False, 'dsr_ge_0.95': False, 'max_dd_lt_0.25': False, 'sharpe_x2_ge_0.8': False, 'bat_tsmom_30': False, 'bat_random_5_5': True}
+[A5] -> D:\OROCHI\.worktrees\a5_monde\reports\A5.json
+[A5] -> D:\OROCHI\.worktrees\a5_monde\approaches\a5_monde\results\a5_results.json
+EXIT=0

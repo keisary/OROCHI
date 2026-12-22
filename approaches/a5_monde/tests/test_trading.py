@@ -83,6 +83,27 @@ def test_walk_forward_weights_only_in_test_windows():
     assert m["turnover"] >= 0.0
 
 
+def test_walk_forward_score_smoothing_is_causal_and_reduces_turnover():
+    panel = _panel()
+    closes = D.pivot(panel, "close")
+    rets = D.returns_wide(closes)
+    elig = D.eligibility(panel).reindex(index=rets.index, columns=closes.columns).fillna(False)
+    w1, _ = walk_forward(rets.index, closes.columns, rets, elig, seed=0, score_smooth=1)
+    w5, _ = walk_forward(rets.index, closes.columns, rets, elig, seed=0, score_smooth=5)
+    mask = oos_mask(len(rets.index))
+    turn1 = w1.loc[mask].diff().abs().sum(axis=1).iloc[1:].mean()
+    turn5 = w5.loc[mask].diff().abs().sum(axis=1).iloc[1:].mean()
+    assert turn5 < turn1
+    assert np.allclose(w5.to_numpy()[~mask], 0.0)
+    # causalite : modifier les rendements apres la premiere fenetre test <= 462 ne
+    # change pas les poids lisses de cette fenetre
+    first_test = rets.index[372:462]
+    rets2 = rets.copy()
+    rets2.loc[rets2.index >= rets.index[462]] *= -2.0
+    w5b, _ = walk_forward(rets2.index, closes.columns, rets2, elig, seed=0, score_smooth=5)
+    pd.testing.assert_frame_equal(w5.loc[first_test], w5b.loc[first_test])
+
+
 def test_walk_forward_no_lookahead_when_tampering_future_returns():
     panel = _panel()
     closes = D.pivot(panel, "close")

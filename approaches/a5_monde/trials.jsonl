@@ -1,0 +1,50 @@
+{
+ "last_hash": "de82a0865cd477414af7c0f79dd1f80e840a2281bf1ea1753d798800041cc6b3",
+ "entries": [
+  {
+   "id": "A5-E01",
+   "hypothese": "Un generateur conditionnel par regime (DDPM leger PCA+vol ou WGAN-GP) reproduit les faits stylises (kurtosis, ACF|r|, correlation croisee) et transfere en TSTR (train synthetique -> test reel).",
+   "features": "fenetres 20 j x 30 actifs top volume, regimes causaux vol20 x tendance20 ; features prix 7 (ret_1..20, vol_7/20) pour TSTR",
+   "modele": "DDPM PCA k=64 + normalisation vol (prefere) ; WGAN-GP conditionnel ; bootstrap par blocs conditionnel (repli) ; HistGradientBoosting TSTR",
+   "metrique": "stylized checks + tstr_ic / trtr_ic",
+   "seuil": "kurt_ratio>=0.5 ; |dACF1|<=max(0.10,0.5|ACF1_real|) ; |dXcorr|<=0.10 ; std_ratio in [0.5,2] ; TSTR_IC>0 et >=0.25*TRTR_IC",
+   "split": "train 2023-01-01..2023-12-31 ; test 2024-01-01..2024-06-30",
+   "date_utc": "2026-12-22T02:43:03Z",
+   "prev_hash": "GENESIS",
+   "hash": "27083a96c2b4facefc9c32ecf8b7050d3d8d81a7dd6859ad2a92bd656013087e"
+  },
+  {
+   "id": "A5-E02",
+   "hypothese": "Reference E02 : un modele cross-section HistGB sur 7 features prix walk-forward (365/90/7) atteint les seuils COMMON sur reel pur.",
+   "features": "ret_1, ret_3, ret_7, ret_14, ret_20, vol_7, vol_20 ; label z-score J+1",
+   "modele": "HistGradientBoostingRegressor(max_iter=200, lr=0.05, max_depth=4, min_samples_leaf=50, l2=1.0) ; poids z-score borne +/-2sigma, dollar-neutre |w|=1",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:43:03Z",
+   "prev_hash": "27083a96c2b4facefc9c32ecf8b7050d3d8d81a7dd6859ad2a92bd656013087e",
+   "hash": "f6eecaa1a4b33bf9062564dfa0689935cadc0181b08ac9e1c71534494e2448c9"
+  },
+  {
+   "id": "A5-E03",
+   "hypothese": "Augmentation 1:1 par monde synthetique conditionnel (generateur retenu E01, fenetre train 365 j) : le Sharpe OOS net du modele augmente depasse celui du modele reel pur (E02) ET tous les seuils COMMON.",
+   "features": "identiques E02 (reel) + lignes synthetiques 30 actifs meme schema",
+   "modele": "idem E02, fit sur reel + synthetique (ratio 1:1, seed fixe)",
+   "metrique": "sharpe_net_oos_aug vs sharpe_net_oos_real",
+   "seuil": "sharpe_aug > sharpe_real et Sharpe>=0.8, t>=2, DSR>=0.95, maxDD<0.25, Sharpe_x2>=0.8",
+   "date_utc": "2026-12-22T02:43:03Z",
+   "prev_hash": "f6eecaa1a4b33bf9062564dfa0689935cadc0181b08ac9e1c71534494e2448c9",
+   "hash": "22ddc96b51028e457f0afff219d53123825ccd80cb7c646e29ff1a51a450440b"
+  },
+  {
+   "id": "A5-E04",
+   "hypothese": "Stress adversaire : des scenarios synthetiques conditionnes par regime revelent des regimes ou tsmom_30 et carry_7 perdent (queue de Sharpe).",
+   "features": "monde synthetique 30 actifs (+ funding bootstrap), 120 j = 30 burn-in + 90 eval",
+   "modele": "tsmom_30 et carry_7 du socle (couts 6 bps)",
+   "metrique": "sharpe_mean / sharpe_p05 / maxDD_p95 par regime",
+   "seuil": "descriptif (pas de seuil GO)",
+   "date_utc": "2026-12-22T02:43:03Z",
+   "prev_hash": "22ddc96b51028e457f0afff219d53123825ccd80cb7c646e29ff1a51a450440b",
+   "hash": "de82a0865cd477414af7c0f79dd1f80e840a2281bf1ea1753d798800041cc6b3"
+  }
+ ]
+}
