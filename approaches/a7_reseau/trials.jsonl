@@ -1,0 +1,53 @@
+{
+ "last_hash": "3e322c1c0417053ea36a75f7e895a142f27b52ee370f55d422ce48e7576efa60",
+ "entries": [
+  {
+   "id": "A7-E01",
+   "role": "primary",
+   "hypothese": "H1: un GCN 2 couches (k=5, 32 unites) sur graphe de correlations roulantes 30j extrait des spillovers cross-asset et obtient un Sharpe net OOS >= 0.8, bat tsmom_30 et bat le MLP apparie sans graphe.",
+   "features": "6 features noeud z-scorees cross-sectionnellement par date: ret_1, ret_5, ret_30, vol_30 (std rendements 30j), funding_7 (moyenne 7j z-scoree), log quote_volume (z). Univers top-50 volume quote median 30j, historique >= 30j, poids |w|=1 renormalises.",
+   "modele": "GCN torch maison (sans torch_geometric): H1=relu(Ahat X W1), H2=Ahat H1 W2, tete lineaire; Ahat=D^-1/2(A+I)D^-1/2; A=top-k correlations positives 30j symetrise (sans diagonale). Cible=fwd_ret_7 z-score cross-sectionnel (clip +-3); walk-forward purge train 365/test 90/embargo 7; 7 derniers jours du train purges (horizon cible); 30 epochs AdamW lr 1e-3 wd 1e-3, batch 64 graphes, seed 42; couts taker 5bps + slippage 1bp + funding; hold-out >=2026-06-01 exclu. Config E01: k=5, hidden=32, layers=2, portefeuille poids continus demeanes normalises |w|=1 (dollar-neutre).",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:13:59Z",
+   "prev_hash": "GENESIS",
+   "hash": "166bee50d5aee49d0895c1e67447678170826b894d5d336ded7ce289d1162d4d"
+  },
+  {
+   "id": "A7-E02",
+   "role": "control_mlp",
+   "hypothese": "Controle: sans graphe, le MLP apparie doit faire <= GCN si le graphe apporte de l'information (H1); s'il fait mieux, le verdict A7 est negatif.",
+   "features": "6 features noeud z-scorees cross-sectionnellement par date: ret_1, ret_5, ret_30, vol_30 (std rendements 30j), funding_7 (moyenne 7j z-scoree), log quote_volume (z). Univers top-50 volume quote median 30j, historique >= 30j, poids |w|=1 renormalises.",
+   "modele": "Controle apparie sans graphe (meme profondeur 2, largeur 32, memes features/cible/split/seed/epochs, meme nombre de parametres); le graphe est ignore (adj=None). Config E02: portefeuille poids continus demeanes normalises |w|=1.",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:13:59Z",
+   "prev_hash": "166bee50d5aee49d0895c1e67447678170826b894d5d336ded7ce289d1162d4d",
+   "hash": "9f4b0b1336e1c6ff05b923cf4c7da250ab74470c46de7d201e6b3ddb29f92987"
+  },
+  {
+   "id": "A7-E03",
+   "role": "variant_k10",
+   "hypothese": "Variante densite: k=10 voisins par noeud (au lieu de 5) ameliore le GCN.",
+   "features": "6 features noeud z-scorees cross-sectionnellement par date: ret_1, ret_5, ret_30, vol_30 (std rendements 30j), funding_7 (moyenne 7j z-scoree), log quote_volume (z). Univers top-50 volume quote median 30j, historique >= 30j, poids |w|=1 renormalises.",
+   "modele": "GCN torch maison (sans torch_geometric): H1=relu(Ahat X W1), H2=Ahat H1 W2, tete lineaire; Ahat=D^-1/2(A+I)D^-1/2; A=top-k correlations positives 30j symetrise (sans diagonale). Cible=fwd_ret_7 z-score cross-sectionnel (clip +-3); walk-forward purge train 365/test 90/embargo 7; 7 derniers jours du train purges (horizon cible); 30 epochs AdamW lr 1e-3 wd 1e-3, batch 64 graphes, seed 42; couts taker 5bps + slippage 1bp + funding; hold-out >=2026-06-01 exclu. Config E03: k=10, hidden=32, layers=2, poids continus |w|=1.",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:13:59Z",
+   "prev_hash": "9f4b0b1336e1c6ff05b923cf4c7da250ab74470c46de7d201e6b3ddb29f92987",
+   "hash": "6a854767c41748615ffecd71e99911749e8de3a47c562943f5ddb0715cf880cc"
+  },
+  {
+   "id": "A7-E04",
+   "role": "variant_top10",
+   "hypothese": "Variante portefeuille: long top-10 / short bottom-10 equiponderes (±0.05, |w|=1) au lieu des poids continus.",
+   "features": "6 features noeud z-scorees cross-sectionnellement par date: ret_1, ret_5, ret_30, vol_30 (std rendements 30j), funding_7 (moyenne 7j z-scoree), log quote_volume (z). Univers top-50 volume quote median 30j, historique >= 30j, poids |w|=1 renormalises.",
+   "modele": "GCN torch maison (sans torch_geometric): H1=relu(Ahat X W1), H2=Ahat H1 W2, tete lineaire; Ahat=D^-1/2(A+I)D^-1/2; A=top-k correlations positives 30j symetrise (sans diagonale). Cible=fwd_ret_7 z-score cross-sectionnel (clip +-3); walk-forward purge train 365/test 90/embargo 7; 7 derniers jours du train purges (horizon cible); 30 epochs AdamW lr 1e-3 wd 1e-3, batch 64 graphes, seed 42; couts taker 5bps + slippage 1bp + funding; hold-out >=2026-06-01 exclu. Config E04: k=5, hidden=32, layers=2, portefeuille top-10/bottom-10.",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:13:59Z",
+   "prev_hash": "6a854767c41748615ffecd71e99911749e8de3a47c562943f5ddb0715cf880cc",
+   "hash": "3e322c1c0417053ea36a75f7e895a142f27b52ee370f55d422ce48e7576efa60"
+  }
+ ]
+}
