@@ -1,5 +1,5 @@
 {
- "last_hash": "de82a0865cd477414af7c0f79dd1f80e840a2281bf1ea1753d798800041cc6b3",
+ "last_hash": "425bb2f6bc2232b507fbe395b317d0f9121dc4691f6eee56b58c14ffc8e999a2",
  "entries": [
   {
    "id": "A5-E01",
@@ -45,6 +45,28 @@
    "date_utc": "2026-12-22T02:43:03Z",
    "prev_hash": "22ddc96b51028e457f0afff219d53123825ccd80cb7c646e29ff1a51a450440b",
    "hash": "de82a0865cd477414af7c0f79dd1f80e840a2281bf1ea1753d798800041cc6b3"
+  },
+  {
+   "id": "A5-E05",
+   "hypothese": "Robustesse turnover : le modele E02 a un turnover tres eleve (scores bruites) ; moyenner les scores sur 5 jours (causal) doit reduire le turnover et donner une reference realiste (reel pur lisse).",
+   "features": "identiques E02 ; score = moyenne glissante causale 5 j des predictions",
+   "modele": "idem E02 avec lissage des scores 5 j",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-22T02:49:07Z",
+   "prev_hash": "de82a0865cd477414af7c0f79dd1f80e840a2281bf1ea1753d798800041cc6b3",
+   "hash": "feb170e40b169dd627ce0558119f5861ff3a66782569022f9791588db19f9f32"
+  },
+  {
+   "id": "A5-E06",
+   "hypothese": "Test de robustesse de l'apport : avec scores lisses 5 j, le modele augmente (generateur retenu E01) depasse-t-il le reel pur lisse E05 ?",
+   "features": "identiques E05 + lignes synthetiques 1:1",
+   "modele": "idem E05, fit reel + synthetique",
+   "metrique": "sharpe_net_oos_aug vs sharpe_net_oos_real_smooth",
+   "seuil": "GO si (E03>E02 ou E06>E05) ET Sharpe augmente >=0.8, t>=2, DSR>=0.95, maxDD<0.25, Sharpe_x2>=0.8, bat tsmom_30",
+   "date_utc": "2026-12-22T02:49:07Z",
+   "prev_hash": "feb170e40b169dd627ce0558119f5861ff3a66782569022f9791588db19f9f32",
+   "hash": "425bb2f6bc2232b507fbe395b317d0f9121dc4691f6eee56b58c14ffc8e999a2"
   }
  ]
 }
