@@ -40,6 +40,13 @@ Besoin de changer le socle ? Écris `approaches/<aN>/SOCLE_REQUEST.md` et contin
 - Chaque essai (échec inclus) = une entrée. `n_trials = count_trials("approaches/<aN>/trials.jsonl")`.
 - Le verdict dans REPORT.md doit citer n_trials.
 
+## Période de développement (hold-out exclu) — RÈGLE ABSOLUE
+- Développement : `ts <= 2026-05-31` (UTC). Tronque le panel dès le départ :
+  `panel = panel[panel["ts"] <= pd.Timestamp("2026-05-31", tz="UTC")]`.
+- Hold-out `2026-06-01 → 2026-12-21` : INTERDIT (aucune feature, aucun label, aucune
+  évaluation ne doit lire ces dates ; l'orchestrateur l'ouvrira en Phase 3, une seule fois).
+- Un chiffre `> 2026-05-31` dans REPORT.md = évaluation à refaire.
+
 ## Le juge (identique pour tous)
 - **Univers** : top 50 par volume quote médian 30 j (règle de `tools/run_baselines.py` →
   `eligibility` : rolling(30).median() de quote_volume, rank<=50, historique>=30 j, puis
@@ -50,7 +57,7 @@ Besoin de changer le socle ? Écris `approaches/<aN>/SOCLE_REQUEST.md` et contin
   (`socle.backtest.walkforward.purged_splits`) ; OOS = union des fenêtres test.
 - **Métriques** : `socle.backtest.metrics.summarize_metrics(returns_oos, weights_oos, n_trials)`.
 - **Seuils de survie** : Sharpe net OOS ≥ 0.8 ; t ≥ 2 ; DSR ≥ 0.95 ; maxDD < 0.25 ;
-  Sharpe tient à coûts ×2 ; bat `tsmom_30` (Sharpe 0.80, t 2.00) et `random_5_5` (−0.88).
+  Sharpe tient à coûts ×2 ; bat `tsmom_30` (Sharpe 0.74, t 1.77 ; S0 dev 2019-09-08→2026-05-31) et `random_5_5` (−0.24).
 - **Hold-out final 2026-06-01 → 2026-12-21 : NE PAS y toucher** (l'orchestrateur l'ouvrira).
 - S0 de référence : `reports/S0-baselines.md` (présent dans ton worktree).
 

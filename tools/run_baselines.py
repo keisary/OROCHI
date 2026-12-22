@@ -79,12 +79,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="reports/S0-baselines.md")
     ap.add_argument("--top", type=int, default=50, help="taille de l'univers liquide (top par volume)")
     ap.add_argument("--min-history", type=int, default=30)
+    ap.add_argument("--dev-end", default="2026-05-31", help="fin de la periode de developpement (hold-out exclu)")
     args = ap.parse_args(argv)
 
     panel = load_panel(args.store)
     dates = pd.to_datetime(sorted(panel["ts"].unique()), utc=True)
-    # exclut la derniere date (barre quotidienne en cours)
-    dates = dates[:-1]
+    # exclusion du hold-out (2026-06-01 -> 2026-12-21) et de la barre du jour
+    dev_end = pd.Timestamp(args.dev_end, tz="UTC")
+    dates = dates[dates <= dev_end]
     panel = panel[panel["ts"].isin(dates)].reset_index(drop=True)
 
     closes = panel.pivot_table(index="ts", columns="symbol", values="close", aggfunc="last").sort_index()
@@ -141,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         "",
         f"Dates : {dates[0].date()} -> {dates[-1].date()} ({len(dates)} jours) ; "
         f"{len(symbols)} symboles ; n_trials={n_trials}.",
+        "Hold-out 2026-06-01 -> 2026-12-21 EXCLU (periode de developpement seule).",
         f"Univers eligible : top {args.top} par volume quote median 30 j, historique >= {args.min_history} j "
         f"(poids renormalises |w|=1 chaque jour).",
         f"Walk-forward purgé : train {PROTO['train']} / test {PROTO['test']} / embargo {PROTO['embargo']} "

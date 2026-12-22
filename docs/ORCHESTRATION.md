@@ -20,3 +20,4 @@ L'orchestrateur est le seul à écrire sur `main`.
 
 - 2026-12-22 01:50 UTC — Phase 1 terminée (46 tests verts, S0 baselines publié) ; 9 worktrees créés ; briefs écrits ; lancement des builders.
 - 2026-12-22 02:00 UTC — fix `.gitignore` (`/data/` seulement) : `socle/data/*.py` était ignoré et non commité ; worktrees fast-forward sur main. 9 builders lancés (3 délégations : A1–A3, A4–A6, A7–A9).
+- 2026-12-22 02:05 UTC — CORRECTIF hold-out : S0 recalculé DEV ONLY (`--dev-end 2026-05-31`, 2086 j) → tsmom_30 Sharpe 0.74 / t 1.77 ; `steer` envoyé aux 9 builders (tronquer le panel à ts ≤ 2026-05-31) ; COMMON.md mis à jour ; `docs/universe_seed.md` ajouté.
