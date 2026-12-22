@@ -1,0 +1,14 @@
+[project]
+name = "orochi"
+version = "0.1.0"
+description = "OROCHI — laboratoire de trading : socle commun, 9 approches en parallele"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"
+markers = [
+    "network: tests qui touchent le reseau (deselectionnes par defaut avec -m 'not network')",
+    "data: tests qui lisent des donnees locales volumineuses",
+]
