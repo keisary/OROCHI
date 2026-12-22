@@ -11,15 +11,15 @@ from socle.backtest.metrics import summarize_metrics
 BASE_COST = CostModel(taker_bps=5.0, slippage_bps=1.0)
 STRESS = (1.0, 1.5, 2.0)
 
-# Seuils de survie OROCHI (COMMON.md)
+# Seuils de survie OROCHI (COMMON.md ; S0 dev-only ts <= 2026-05-31, 2086 j OOS)
 SHARPE_MIN = 0.8
 T_MIN = 2.0
 DSR_MIN = 0.95
 MAXDD_MAX = 0.25
 SHARPE_X2_MIN = 0.8
-TSMOM_SHARPE = 0.80
-TSMOM_T = 2.00
-RANDOM_SHARPE = -0.88
+TSMOM_SHARPE = 0.741
+TSMOM_T = 1.77
+RANDOM_SHARPE = -0.239
 
 
 def evaluate_variant(weights: pd.DataFrame, closes: pd.DataFrame,

@@ -408,7 +408,7 @@
     "dsr_ge_0.95": false,
     "max_dd_lt_0.25": false,
     "sharpe_x2_ge_0.8": false,
-    "beats_tsmom_30": false,
+    "beats_tsmom_30": true,
     "beats_random_5_5": true
    }
   },

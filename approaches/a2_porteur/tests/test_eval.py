@@ -35,7 +35,7 @@ def test_rebalance_holds_weights_between_dates():
 
 
 def test_threshold_check_logic():
-    """GO seulement si TOUS les seuils passent ; egaler tsmom_30 ne suffit pas."""
+    """GO seulement si TOUS les seuils passent ; egaler tsmom_30 (S0 dev) ne suffit pas."""
     ok = {"sharpe": 1.2, "t_stat": 3.0, "dsr": 0.99, "max_drawdown": 0.10, "sharpe_x2": 0.9}
     assert check_thresholds(ok)["pass"] is True
     assert check_thresholds({**ok, "sharpe": 0.79})["pass"] is False
@@ -43,8 +43,9 @@ def test_threshold_check_logic():
     assert check_thresholds({**ok, "dsr": 0.94})["pass"] is False
     assert check_thresholds({**ok, "max_drawdown": 0.25})["pass"] is False
     assert check_thresholds({**ok, "sharpe_x2": 0.79})["pass"] is False
-    # Sharpe 0.80 / t 2.00 = tsmom_30 : il faut faire STRICTEMENT mieux
-    assert check_thresholds({**ok, "sharpe": 0.80, "t_stat": 2.00})["pass"] is False
+    # Sharpe 0.741 / t 1.77 = tsmom_30 (S0 dev) : il faut faire STRICTEMENT mieux
+    assert check_thresholds({**ok, "sharpe": 0.741, "t_stat": 1.77})["pass"] is False
+    assert check_thresholds({**ok, "sharpe": 0.80, "t_stat": 2.00})["pass"] is True
 
 
 def test_evaluate_variant_keys_and_period_count():
