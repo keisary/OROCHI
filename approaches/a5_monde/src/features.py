@@ -45,7 +45,8 @@ def build_dataset(rets: pd.DataFrame, eligible: pd.DataFrame | None = None,
     fwd = forward_returns(rets)
     if dates is None:
         dates = rets.index
-    dates = pd.DatetimeIndex(dates)
+    else:
+        dates = pd.DatetimeIndex(dates)
     cols = rets.columns
     F = np.stack([feats[c].reindex(index=dates, columns=cols).to_numpy(dtype=np.float64)
                   for c in FEATURE_COLS], axis=-1)  # (T, S, K)

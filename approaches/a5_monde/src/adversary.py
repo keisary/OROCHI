@@ -29,7 +29,7 @@ def world_panel(rets: np.ndarray, funding: np.ndarray, columns) -> tuple[pd.Data
     dates = pd.date_range("2000-01-01", periods=t, freq="D", tz="UTC")
     closes = (1.0 + rets).cumprod(axis=0)
     panel = pd.DataFrame({
-        "ts": np.repeat(dates.values, a),
+        "ts": dates.repeat(a),
         "symbol": np.tile(np.asarray(columns, dtype=object), t),
         "close": closes.reshape(-1),
         "funding": funding.reshape(-1),
