@@ -57,10 +57,28 @@ def oos_mask(n: int, train: int = PROTO["train"], test: int = PROTO["test"],
     return m
 
 
+def eligibility(panel: pd.DataFrame, top: int = 50, min_history: int = 30,
+                lookback: int = 30) -> pd.DataFrame:
+    """Univers eligible : top-N par volume quote median 30j, avec >= min_history jours."""
+    qv = panel.pivot_table(index="ts", columns="symbol", values="quote_volume", aggfunc="last").sort_index()
+    med = qv.rolling(lookback, min_periods=lookback).median()
+    rank = med.rank(axis=1, ascending=False, method="min")
+    hist = qv.notna().cumsum()
+    ok = (rank <= top) & (hist >= min_history)
+    return ok.fillna(False)
+
+
+def _renorm(w: pd.DataFrame) -> pd.DataFrame:
+    den = w.abs().sum(axis=1).replace(0.0, np.nan)
+    return w.div(den, axis=0).fillna(0.0)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", default="data")
     ap.add_argument("--out", default="reports/S0-baselines.md")
+    ap.add_argument("--top", type=int, default=50, help="taille de l'univers liquide (top par volume)")
+    ap.add_argument("--min-history", type=int, default=30)
     args = ap.parse_args(argv)
 
     panel = load_panel(args.store)
@@ -73,9 +91,10 @@ def main(argv: list[str] | None = None) -> int:
     funding_w = None
     if "funding" in panel.columns:
         funding_w = panel.pivot_table(index="ts", columns="symbol", values="funding", aggfunc="sum").sort_index()
+    elig = eligibility(panel, top=args.top, min_history=args.min_history)
 
     symbols = list(closes.columns)
-    weights = {
+    raw_weights = {
         "equal_weight": equal_weight(panel),
         "tsmom_30": tsmom(panel, 30),
         "tsmom_90": tsmom(panel, 90),
@@ -83,20 +102,23 @@ def main(argv: list[str] | None = None) -> int:
         "carry_7": carry(panel, 7),
         "random_5_5": random_weights(closes.index, symbols, n_long=5, n_short=5, seed=42),
     }
-    names = list(weights)
-    n_trials = len(names)
+    weights = {}
+    for k, w in raw_weights.items():
+        ww = w.reindex(index=closes.index, columns=closes.columns).fillna(0.0)
+        ww = ww.where(elig, 0.0)
+        weights[k] = _renorm(ww)
+    n_trials = len(weights)
     mask = oos_mask(len(dates))
 
     base_cost = CostModel(taker_bps=5.0, slippage_bps=1.0)
     rows = []
-    for name in names:
-        w = weights[name]
+    for name in weights:
+        w = weights[name].reindex(index=closes.index, columns=closes.columns).fillna(0.0)
         rec = {"baseline": name, "n_trials": n_trials}
         for mult in STRESS:
             res = run_panel_backtest(w, closes, base_cost.scaled(mult), funding_daily=funding_w)
-            r = res["returns"].iloc[: len(dates)]
-            r_oos = r[mask]
-            m = summarize_metrics(r_oos, weights=w.iloc[: len(dates)][mask], n_trials=n_trials)
+            r = res["returns"][mask]
+            m = summarize_metrics(r, weights=w[mask], n_trials=n_trials)
             rec[f"sharpe_x{mult}"] = m["sharpe"]
             rec[f"t_x{mult}"] = m["t_stat"]
             if mult == 1.0:
@@ -119,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
         "",
         f"Dates : {dates[0].date()} -> {dates[-1].date()} ({len(dates)} jours) ; "
         f"{len(symbols)} symboles ; n_trials={n_trials}.",
+        f"Univers eligible : top {args.top} par volume quote median 30 j, historique >= {args.min_history} j "
+        f"(poids renormalises |w|=1 chaque jour).",
         f"Walk-forward purgé : train {PROTO['train']} / test {PROTO['test']} / embargo {PROTO['embargo']} "
         f"(OOS = union des fenêtres test, {int(mask.sum())} jours).",
         "Coûts : taker 5 bps + slippage 1 bp sur le turnover ; funding journalier facturé aux poids.",
