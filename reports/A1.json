@@ -32,7 +32,7 @@
    "dsr>=0.95": false,
    "max_dd<0.25": false,
    "sharpe_x2>=0.8": false,
-   "bat_tsmom_30": false,
+   "bat_tsmom_30": true,
    "bat_random_5_5": true
   },
   "sharpe_oos": 0.7438

@@ -18,8 +18,10 @@ THRESHOLDS = {
     "dsr_min": 0.95,
     "max_drawdown_max": 0.25,
     "sharpe_x2_min": 0.8,
-    "tsmom_30_sharpe": 0.80,
-    "random_5_5_sharpe": -0.88,
+    # References S0 dev-only (2019-09-08 -> 2026-05-31, hold-out exclu, OOS 2086 j)
+    "tsmom_30_sharpe": 0.741,
+    "tsmom_30_t": 1.77,
+    "random_5_5_sharpe": -0.239,
 }
 
 # Essais planifies et pre-enregistres AVANT toute evaluation OOS.
@@ -139,7 +141,7 @@ def check_thresholds(m: dict) -> dict[str, bool]:
         "dsr>=0.95": float(m["dsr"]) >= THRESHOLDS["dsr_min"],
         "max_dd<0.25": float(m["max_drawdown"]) < THRESHOLDS["max_drawdown_max"],
         "sharpe_x2>=0.8": float(m["sharpe_x2.0"]) >= THRESHOLDS["sharpe_x2_min"],
-        "bat_tsmom_30": s > THRESHOLDS["tsmom_30_sharpe"],
+        "bat_tsmom_30": s > THRESHOLDS["tsmom_30_sharpe"] and float(m["t"]) > THRESHOLDS["tsmom_30_t"],
         "bat_random_5_5": s > THRESHOLDS["random_5_5_sharpe"],
     }
 

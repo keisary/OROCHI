@@ -68,6 +68,10 @@ def test_thresholds_logic():
         bad[key] = val
         v, checks = verdict_for(bad)
         assert v == "NO-GO" and not all(checks.values())
-    # egalite a 0.80 ne bat pas tsmom_30
-    tie = dict(good, sharpe=0.80)
-    assert verdict_for(tie)[0] == "NO-GO"
+    # references S0 dev : egalite a 0.741 ou t=1.77 ne bat pas tsmom_30
+    assert not check_thresholds(dict(good, sharpe=0.741))["bat_tsmom_30"]
+    assert not check_thresholds(dict(good, sharpe=0.9, t=1.77))["bat_tsmom_30"]
+    assert check_thresholds(dict(good, sharpe=0.9, t=1.771))["bat_tsmom_30"]
+    assert verdict_for(dict(good, sharpe=0.741))[0] == "NO-GO"
+    # random_5_5 = -0.239 : un Sharpe -0.5 ne le bat pas
+    assert not check_thresholds(dict(good, sharpe=-0.5))["bat_random_5_5"]

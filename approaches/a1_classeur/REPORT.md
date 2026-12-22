@@ -10,7 +10,8 @@ DSR 0.764, maxDD 0.749, ×2 0.274.
 
 Un modèle non linéaire (LightGBM puis MLP) entraîné sur momentum + volatilité + volume +
 funding + âge + beta BTC prédit le rang cross-sectionnel du rendement futur des perps et
-bat les baselines (tsmom_30 : Sharpe 0.80) en OOS net de coûts.
+bat les baselines (tsmom_30 : Sharpe 0.741, t 1.77 ; S0 dev 2019-09-08 → 2026-05-31)
+en OOS net de coûts.
 
 ## Protocole
 
@@ -47,7 +48,7 @@ bat les baselines (tsmom_30 : Sharpe 0.80) en OOS net de coûts.
 | A1-E04 | LightGBM | 7 | ∝ score | 0.324 | 0.78 | 0.393 | 0.604 | 0.46 | 0.024 |
 
 Seuils COMMON : Sharpe ≥ 0.8, t ≥ 2, DSR ≥ 0.95, maxDD < 0.25, Sharpe ×2 ≥ 0.8,
-bat tsmom_30 (0.80 / t 2.00) et random_5_5 (−0.88).
+bat tsmom_30 (0.741 / t 1.77 ; S0 dev) et random_5_5 (−0.239 ; S0 dev).
 
 | seuil | A1-E03 (meilleur) | A1-E01 (primaire) |
 |---|---|---|
@@ -56,10 +57,11 @@ bat tsmom_30 (0.80 / t 2.00) et random_5_5 (−0.88).
 | DSR ≥ 0.95 | **NON (0.912)** | NON (0.764) |
 | maxDD < 0.25 | **NON (0.519)** | NON (0.749) |
 | Sharpe ×2 ≥ 0.8 | **NON (0.468)** | NON (0.274) |
-| bat tsmom_30 | OK | NON |
-| bat random_5_5 | OK | OK |
+| bat tsmom_30 (0.741 / t 1.77) | OK | OK marginal (0.744 / 1.78) |
+| bat random_5_5 (−0.239) | OK | OK |
 
-→ **NO-GO** : 3 seuils non satisfaits par le meilleur essai, 5 par l'essai primaire.
+→ **NO-GO** : 3 seuils non satisfaits par le meilleur essai (E03 : DSR, maxDD, ×2),
+5 par l'essai primaire (E01 : Sharpe, t, DSR, maxDD, ×2 ; bat tsmom_30 de justesse).
 
 ### Décomposition diagnostique (même config, pas un essai supplémentaire)
 
@@ -78,7 +80,9 @@ Le signal brut existe (Sharpe 1.7–1.8, t ≈ 4) mais il est mangé à ~40–60
 ## Verdict
 
 **NO-GO.** Aucun essai pré-enregistré ne passe tous les seuils COMMON. Le primaire
-LightGBM h=1 échoue sur 5 seuils ; le meilleur essai (MLP h=7) échoue sur DSR (0.912),
+LightGBM h=1 échoue sur 5 seuils (Sharpe 0.744, t 1.78, DSR 0.764, maxDD 0.749, ×2 0.274 ;
+il ne bat tsmom_30 que de justesse, 0.744 > 0.741 et 1.78 > 1.77) ; le meilleur essai
+(MLP h=7) échoue sur DSR (0.912),
 maxDD (0.519) et résistance aux coûts ×2 (0.468). Par cohérence avec la règle
 « GO si et seulement si TOUS les seuils passent », l'approche est rejetée. Le hold-out
 2026-06-01 → 2026-12-21 n'a pas été utilisé et ne doit pas être ouvert pour sauver
@@ -91,7 +95,7 @@ cette approche.
    n_trials = 4 le DSR retombe à 0.912 < 0.95 : l'effet a une bonne probabilité d'être
    en partie un artefact de recherche. Le MLP n'a d'ailleurs pas convergé en 150
    itérations (ConvergenceWarning sur la majorité des folds) : ses pesos sont instables.
-2. **Économie fragile : 59 % du brut part en frais + funding.** Turnover 1.1/jour sur des
+2. **Économie fragile : 41–59 % du brut part en frais + funding.** Turnover 1.1/jour sur des
    déciles de 4–5 noms, soit 6.5 bps/jour de frais (≈24 %/an) et jusqu'à 8 bps/jour de
    funding pour E01. Le Sharpe ×2 tombe à 0.47 (E03) et 0.27 (E01). Le résultat net
    suppose 5 bps taker + 1 bp slippage exacts et un funding capté au fixing ; avec des
