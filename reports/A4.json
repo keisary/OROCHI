@@ -1,0 +1,68 @@
+{
+ "approach": "A4",
+ "verdict": "NO-GO",
+ "n_trials": 2,
+ "sharpe_oos": 0.9962,
+ "t": 2.3816,
+ "dsr": 0.9737,
+ "max_dd": 0.7254,
+ "sharpe_x2": 0.7805,
+ "turnover": 0.598,
+ "best_trial": "A4-E01",
+ "threshold": 0.55,
+ "total_return": 10.3793,
+ "n_dates": 2458,
+ "n_oos_periods": 2086,
+ "dev_end": "2026-05-31",
+ "trials": [
+  {
+   "id": "A4-E01",
+   "threshold": 0.55,
+   "n_signals_selected": 5496,
+   "frac_days_invested": 0.5436241610738255,
+   "n_periods": 2086,
+   "sharpe_oos": 0.9962213986903277,
+   "t": 2.3815877395822835,
+   "dsr": 0.9737439429957249,
+   "max_dd": 0.7253883972555947,
+   "sharpe_x2": 0.7805205672177126,
+   "turnover": 0.597988048613558,
+   "total_return": 10.37929004132114,
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": true,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": false,
+    "beats_tsmom_30_sharpe": true,
+    "beats_tsmom_30_t": true
+   },
+   "go": false
+  },
+  {
+   "id": "A4-E02",
+   "threshold": 0.6,
+   "n_signals_selected": 3841,
+   "frac_days_invested": 0.4405560882070949,
+   "n_periods": 2086,
+   "sharpe_oos": 0.9426183390516337,
+   "t": 2.2534431426006902,
+   "dsr": 0.9624728049960909,
+   "max_dd": 0.6394289891583348,
+   "sharpe_x2": 0.7390853657809874,
+   "turnover": 0.49751391425418484,
+   "total_return": 6.982389440116839,
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": true,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": false,
+    "beats_tsmom_30_sharpe": true,
+    "beats_tsmom_30_t": true
+   },
+   "go": false
+  }
+ ],
+ "notes": "tsmom_30 filtré par méta LightGBM (triple-barrière H=14, k=1.5, high/low, purge labels t+H<test_start). Meilleur essai A4-E01 seuil=0.55. Échecs: max_dd_lt_0.25, sharpe_x2_ge_0.8. Dev <= 2026-05-31 (2458 dates, OOS 2086 j), hold-out non touché."
+}
