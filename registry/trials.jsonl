@@ -1,5 +1,5 @@
 {
- "last_hash": "4bb1367903f50b0a530d4bbd1f9bceec421d8fc58719260b12cb1ffa2b7b8ce6",
+ "last_hash": "744832eace0b6304c853acd4e8b74a0cf4141f270487c594b87986ad0720e84a",
  "entries": [
   {
    "id": "A1-E01",
@@ -3306,6 +3306,409 @@
    "hash": "d10daa5ebde063c5a56d1ded9513fab0dfd1a472ffa7b70f72193e2e6d4807f2"
   },
   {
+   "id": "E01",
+   "hypothese": "Baseline buy&hold USA500 : la prime actions est le point de comparaison.",
+   "features": "close_1h",
+   "modele": "long 1.0 continu, un seul aller",
+   "params": {
+    "symbol": "USA500.IDXUSD"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "895ad0ad3e3ca7f9e72d8c008ec2553a6e50be1cc20b406118a5aedd92c93f54",
+   "prev_hash": "d10daa5ebde063c5a56d1ded9513fab0dfd1a472ffa7b70f72193e2e6d4807f2",
+   "hash": "062321c737693999cd90d4d11afed7ee20d0551278c1b2331e2b984a8da6e027"
+  },
+  {
+   "id": "E02",
+   "hypothese": "Baseline TSMOM 12m daily sur 14 indices (MOP 2012) : le trend lent est-il positif en DEV ?",
+   "features": "rendement 252 ancres",
+   "modele": "signe/n_actifs, rebalancement quotidien a l'ancre",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 252
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "7f2ce531b4de5b7a4086225a662d136198da00c119515cbf3c08fb11d14fbd50",
+   "prev_hash": "062321c737693999cd90d4d11afed7ee20d0551278c1b2331e2b984a8da6e027",
+   "hash": "b7bc192f4d79ed2e90d27c02caf9bdd9866323db894baaad6d308039f28d1b6c"
+  },
+  {
+   "id": "E03",
+   "hypothese": "Baseline TSMOM 12m daily sur 78 instruments tradables.",
+   "features": "rendement 252 ancres",
+   "modele": "signe/n_actifs, rebalancement quotidien a l'ancre",
+   "params": {
+    "universe": "all78",
+    "lookback_anchors": 252
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "a8bbcf62839d38d9b1cd7c569423392b99a34066a3ba3206d4e2f71fd207fb80",
+   "prev_hash": "b7bc192f4d79ed2e90d27c02caf9bdd9866323db894baaad6d308039f28d1b6c",
+   "hash": "d3c7403cb2a3954f43791655484c99e1b332b9cfe7acd88d19fbe18c47e6e8ba"
+  },
+  {
+   "id": "E04",
+   "hypothese": "H1 overnight drift (Cliff-Cooper-Gulen 2008) : long panier indices US 16:00->09:00 ET, expo 1.0.",
+   "features": "fenetre de seance ET",
+   "modele": "poids overnight egal-pondere, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "6feede21c5bec69a24444324d60b4f42f6cf7fdd578f78d560d30151f50a78d3",
+   "prev_hash": "d3c7403cb2a3954f43791655484c99e1b332b9cfe7acd88d19fbe18c47e6e8ba",
+   "hash": "f7514cb95d87923b40197bfff384ab08f6060e0b785e13a5db866288e4a18fd6"
+  },
+  {
+   "id": "E05",
+   "hypothese": "H1 overnight drift, candidat principal a priori : meme signal a expo 0.5 (turnover <= 1.0/j).",
+   "features": "fenetre de seance ET",
+   "modele": "poids overnight egal-pondere, expo 0.5",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "76c071395d6588e783a0f96f1055b66198ecda1554d66b63bc99b7679a4c829f",
+   "prev_hash": "f7514cb95d87923b40197bfff384ab08f6060e0b785e13a5db866288e4a18fd6",
+   "hash": "b6e13db942586686dbb12cde59a74da9d315ff54909e5e3db94193a3ae81c019"
+  },
+  {
+   "id": "E06",
+   "hypothese": "H1 overnight drift etendu aux 14 indices (fenetres locales), expo 0.5.",
+   "features": "fenetres de seance locales",
+   "modele": "poids overnight egal-pondere, expo 0.5",
+   "params": {
+    "basket": "idx14",
+    "exposure": 0.5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "d1a4f042aa8f099bc1be7f7d8235678e5ea956d622ffe9499c2cda3776f20425",
+   "prev_hash": "b6e13db942586686dbb12cde59a74da9d315ff54909e5e3db94193a3ae81c019",
+   "hash": "68af7d0ee1b5afffe427c1db882a9a25aaf8dfe1ee66c0b60e575403d5bafa14"
+  },
+  {
+   "id": "E07",
+   "hypothese": "H1 tug of war (Lou-Polk-Skouras 2019) : long overnight + short intraday panier US.",
+   "features": "fenetre overnight / intraday ET",
+   "modele": "long 1.0 overnight, short 1.0 intraday",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "4b04e84eb5931f769eb8de72876c6fb1d63528aa51724db6ad67885bb98c7d27",
+   "prev_hash": "68af7d0ee1b5afffe427c1db882a9a25aaf8dfe1ee66c0b60e575403d5bafa14",
+   "hash": "e3f33e7cea6ae21fa7e9027b20a0fba9c9b4f92fa9fbf1d6f58ea250bdd5b28b"
+  },
+  {
+   "id": "E08",
+   "hypothese": "H1 overnight conditionnel : long la nuit seulement si l'intraday du jour est negatif (reversal).",
+   "features": "signe du rendement intraday de la veille",
+   "modele": "panier US, expo 0.5, filtre intraday<0",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5,
+    "cond": "prev_intra_neg"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "aa5c1107ea3c2363bb8591266f0bcb4a14e476e74eeaf98b8f8ef50eb24e1d45",
+   "prev_hash": "e3f33e7cea6ae21fa7e9027b20a0fba9c9b4f92fa9fbf1d6f58ea250bdd5b28b",
+   "hash": "2ec79148b82c10cf6598a3bebf784e3fc19624387001a09c66113658d0463cd7"
+  },
+  {
+   "id": "E09",
+   "hypothese": "H1 overnight + filtre de tendance : long la nuit si close > SMA200 des ancres.",
+   "features": "SMA200",
+   "modele": "panier US, expo 0.5, filtre tendance",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5,
+    "trend": 200
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "75aceff18288a380242cbcde1ca2f0c17b5468d14f3bed587cf6ee3372b85ba7",
+   "prev_hash": "2ec79148b82c10cf6598a3bebf784e3fc19624387001a09c66113658d0463cd7",
+   "hash": "b882263739d6b2c6652b8e2c13ffcbdc96519e492c8fcfd4f08a34573789d86f"
+  },
+  {
+   "id": "E10",
+   "hypothese": "H1 + risk overlay : overnight 14 indices expo 0.5 avec vol targeting 10% (EWMA 0.94, cap 2x).",
+   "features": "fenetres locales + EWMA vol",
+   "modele": "vol targeting causal",
+   "params": {
+    "basket": "idx14",
+    "exposure": 0.5,
+    "vol_target": 0.1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "e8c8604431f93fc62407fe07720b0163947b7ce29e74215241b928e8930a7a94",
+   "prev_hash": "b882263739d6b2c6652b8e2c13ffcbdc96519e492c8fcfd4f08a34573789d86f",
+   "hash": "2dbd0f24dc6df6694e893742d3ace2a1d9cc9e75d0b0c61f3ab28b4f87b8a52d"
+  },
+  {
+   "id": "E11",
+   "hypothese": "H1 nested walk-forward : selection dans le train parmi E04/E05/E06/E09 (train 252 / test 63).",
+   "features": "series nettes des 4 configs",
+   "modele": "nested WF purged_splits, choix Sharpe train max",
+   "params": {
+    "configs": [
+     "E04",
+     "E05",
+     "E06",
+     "E09"
+    ],
+    "train": 252,
+    "test": 63
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "effacdf946c624f79e9caa23b189546fa3163324cb015294f23624e5ce1829d3",
+   "prev_hash": "2dbd0f24dc6df6694e893742d3ace2a1d9cc9e75d0b0c61f3ab28b4f87b8a52d",
+   "hash": "c6068315f5700a3a831614ad3dae3ed624f0e8b5885ff06e7ccb1470fa38bc1e"
+  },
+  {
+   "id": "E12",
+   "hypothese": "H2 Gao et al. 2018 en 1h : signe du rendement 09:00-10:00 ET -> position 15:00-16:00 ET, panier US.",
+   "features": "rendement premiere heure",
+   "modele": "long/short derniere heure, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0,
+    "mode": "long_short"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "96e857083a64ba681e57f5b99bea63c23b5971a58ef8a5a2c6ec8c314e0c6e97",
+   "prev_hash": "c6068315f5700a3a831614ad3dae3ed624f0e8b5885ff06e7ccb1470fa38bc1e",
+   "hash": "c45951e4a5c26700e39df52b887b132296d23b3a9a022eb05c7565ecce2b05b6"
+  },
+  {
+   "id": "E13",
+   "hypothese": "H2 Gao long-only : long la derniere heure si premiere heure > 0.",
+   "features": "rendement premiere heure",
+   "modele": "long-only derniere heure, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0,
+    "mode": "long_only"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "bb819a60e080885724865983bf099a6b3065f3bcc79c050a40073dfc7e75b17a",
+   "prev_hash": "c45951e4a5c26700e39df52b887b132296d23b3a9a022eb05c7565ecce2b05b6",
+   "hash": "5e2f097017611e1de70a1b4f9f803993ce02941d58611db2993a79a2fc22dda6"
+  },
+  {
+   "id": "E14",
+   "hypothese": "H2 session : momentum d'ouverture de Londres sur FX majeurs (06:00-08:00 -> 08:00-16:00 UTC).",
+   "features": "rendement 06-08 UTC",
+   "modele": "long/short session Londres, expo 1.0",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "af0949174b2f4cc0971fade62c5d48d7956d413087f418170fc53f9c5475c00e",
+   "prev_hash": "5e2f097017611e1de70a1b4f9f803993ce02941d58611db2993a79a2fc22dda6",
+   "hash": "d8793ef39918cb84131038886f0d4b951b57b3eb5db63c6951604c35d1afe389"
+  },
+  {
+   "id": "E15",
+   "hypothese": "H2 session : momentum d'ouverture de NY sur FX majeurs (12:00-14:00 -> 14:00-20:00 UTC).",
+   "features": "rendement 12-14 UTC",
+   "modele": "long/short session NY, expo 1.0",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "87db2e2f3d9773956924e8ca0038302c2a920482366b7f92eac23ac4ab306667",
+   "prev_hash": "d8793ef39918cb84131038886f0d4b951b57b3eb5db63c6951604c35d1afe389",
+   "hash": "96970ba6ca8956e0c7381e426d3b83514e8fec2374546eb19fc55fe8f35ab88d"
+  },
+  {
+   "id": "E16",
+   "hypothese": "H3 TSMOM intraday FX : signe du rendement 24 h, detention 24 h, 53 paires.",
+   "features": "rendement 1 ancre",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "a7a79ba190031108c584a728133a1d8fc1813411525d6258e0ce6388a36f0a21",
+   "prev_hash": "96970ba6ca8956e0c7381e426d3b83514e8fec2374546eb19fc55fe8f35ab88d",
+   "hash": "39c0c04cf62800eac7b5e2527c0fe05acfb7d2faa37be1d42123607c5eb425d1"
+  },
+  {
+   "id": "E17",
+   "hypothese": "H3 TSMOM intraday FX : signe du rendement 120 h, detention 24 h.",
+   "features": "rendement 5 ancres",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "b589cc2361771ed7358d73f6c00cbf24323da9f78a138336ccaac29424d2a922",
+   "prev_hash": "39c0c04cf62800eac7b5e2527c0fe05acfb7d2faa37be1d42123607c5eb425d1",
+   "hash": "30ba60e40eb8cfafa3a6bf3b03f51f52912caa41494568427931681aa7ad1597"
+  },
+  {
+   "id": "E18",
+   "hypothese": "H3 TSMOM indices : signe du rendement 120 h, detention 24 h.",
+   "features": "rendement 5 ancres",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "67a9cb7433246e02d0bf88863a65da28b76e547aa08ffe6d700e024b5c969cd0",
+   "prev_hash": "30ba60e40eb8cfafa3a6bf3b03f51f52912caa41494568427931681aa7ad1597",
+   "hash": "a93bd7499cdc7028608fb0d2426049ae4ed9f8d4f221f1b4ad7180738068a653"
+  },
+  {
+   "id": "E19",
+   "hypothese": "H3 reversal court terme FX : -signe du rendement 24 h, detention 24 h.",
+   "features": "rendement 1 ancre",
+   "modele": "-signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "fd0d44e0619a29bbb64abb02427e7006a2741ef4187920637f0b0fe4a880c94e",
+   "prev_hash": "a93bd7499cdc7028608fb0d2426049ae4ed9f8d4f221f1b4ad7180738068a653",
+   "hash": "81d4a11665d3479aa30de39838ed6b46dad20dd53eb6c78ef652461b429ae842"
+  },
+  {
+   "id": "E20",
+   "hypothese": "H4 XSMOM indices 5 j : long top3 / short bottom3, rebalancement hebdo (5 ancres).",
+   "features": "rendement 5 ancres",
+   "modele": "top/bottom 3, poids 1/3",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 5,
+    "rebal": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "9d29d7f3861423b61f6a2b116250b2402f0ee024c1017831bbdf6ea7416ab4db",
+   "prev_hash": "81d4a11665d3479aa30de39838ed6b46dad20dd53eb6c78ef652461b429ae842",
+   "hash": "47e8a72b94fb4c0fa61f3d0a98dc482a17d1cdbc2b6e73678d4aa31ea8da8d0f"
+  },
+  {
+   "id": "E21",
+   "hypothese": "H4 XSMOM FX 21 j : long top10 / short bottom10, rebalancement hebdo.",
+   "features": "rendement 21 ancres",
+   "modele": "top/bottom 10, poids 1/10",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 21,
+    "rebal": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "f5cd4ae5f1224f18d6051be46c6039146e75d821eb507fa35dc1268692b95319",
+   "prev_hash": "47e8a72b94fb4c0fa61f3d0a98dc482a17d1cdbc2b6e73678d4aa31ea8da8d0f",
+   "hash": "ed82d75a6a5fe1fb7ec262f479316c6abee9ff214e343a812b29852b2d142072"
+  },
+  {
+   "id": "E22",
+   "hypothese": "H5 short gap week-end FX majeurs (10 paires), -1/10 sur la 1re barre apres le week-end.",
+   "features": "premiere barre du dimanche",
+   "modele": "short 1 barre/semaine",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "07eaa93b9b9cdb715f623b41242f98ef4aa79903efbe802872107c72c744e96f",
+   "prev_hash": "ed82d75a6a5fe1fb7ec262f479316c6abee9ff214e343a812b29852b2d142072",
+   "hash": "2545e4dfb0f028902cbcdf5257a2529faac39b3033deb776b30a209ca78ad6f3"
+  },
+  {
+   "id": "E23",
+   "hypothese": "H5 overnight drift XAUUSD (fenetre ET 16:00->09:00), expo 1.0.",
+   "features": "fenetre de seance ET",
+   "modele": "long overnight, expo 1.0",
+   "params": {
+    "symbol": "XAUUSD",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "approach": "duka1h",
+   "source_hash": "e592425c86cdd719e2621edbe1b0936786a133c2a42861178bd4e2c942cae4aa",
+   "prev_hash": "2545e4dfb0f028902cbcdf5257a2529faac39b3033deb776b30a209ca78ad6f3",
+   "hash": "64424593ac68b62468e6d815cbb1f80df539d9a33102d4cf439abf31efad49b0"
+  },
+  {
    "id": "SYS-E01",
    "hypothese": "H1: l'overlay de risque (vol target 25%, throttle DD 8/16%, plafond 5%, lissage a=0.4) applique a tsmom_30 ramene maxDD < 0.25 et garde Sharpe >= 0.74 (maximum drawdown = levier n°1 identifie par la litterature).",
    "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
@@ -3348,8 +3751,8 @@
    },
    "approach": "systeme",
    "source_hash": "584cf1af3c4956711416084a990aac15df4a3432642bec9c5a78f09568558f76",
-   "prev_hash": "d10daa5ebde063c5a56d1ded9513fab0dfd1a472ffa7b70f72193e2e6d4807f2",
-   "hash": "9cf7e8159c2ce2db0a6b7e52268daa7938ce149aabcb7b1c2b9e1e6581c38ad4"
+   "prev_hash": "64424593ac68b62468e6d815cbb1f80df539d9a33102d4cf439abf31efad49b0",
+   "hash": "72cf0e33e3b1cde677aeca149ff82a78e43959aa7c66a4ab59fd493d0294c2a5"
   },
   {
    "id": "SYS-E02",
@@ -3394,8 +3797,8 @@
    },
    "approach": "systeme",
    "source_hash": "b384ee488a54b2d8fea5dd22495ce4b980a0b5757810023cb005ca311391f187",
-   "prev_hash": "9cf7e8159c2ce2db0a6b7e52268daa7938ce149aabcb7b1c2b9e1e6581c38ad4",
-   "hash": "42002f327c46b1c794151eea12ffe0b33cf7ef7cfe6095deb313604808c2c910"
+   "prev_hash": "72cf0e33e3b1cde677aeca149ff82a78e43959aa7c66a4ab59fd493d0294c2a5",
+   "hash": "0b266ba769d7beec10c702097bc567a9c4da20d2afdad6f463c49605d1829ec8"
   },
   {
    "id": "SYS-E03",
@@ -3440,8 +3843,8 @@
    },
    "approach": "systeme",
    "source_hash": "dc74e543566f88fab9fcecfad11484769212574df7ea5bfa69121a6ee5c7eb62",
-   "prev_hash": "42002f327c46b1c794151eea12ffe0b33cf7ef7cfe6095deb313604808c2c910",
-   "hash": "2b9580fd5aca8e836c9ac748529b2468190f45ad642d5ec2f03adb5efa6c7248"
+   "prev_hash": "0b266ba769d7beec10c702097bc567a9c4da20d2afdad6f463c49605d1829ec8",
+   "hash": "d2e19b61e674b1d1e6cdc3b06e8019bfdcd3a5d64d3dfb503fa04ca6aa3df8f4"
   },
   {
    "id": "SYS-E04",
@@ -3486,8 +3889,8 @@
    },
    "approach": "systeme",
    "source_hash": "002e038033e9298c5a3ecba0e38899bc7d4786b1efab970eb6c4e8cc88b35afc",
-   "prev_hash": "2b9580fd5aca8e836c9ac748529b2468190f45ad642d5ec2f03adb5efa6c7248",
-   "hash": "f7763957f49944fbbd8e464ac9c7852a3b5871de6bb9a4ed134252da7f98081e"
+   "prev_hash": "d2e19b61e674b1d1e6cdc3b06e8019bfdcd3a5d64d3dfb503fa04ca6aa3df8f4",
+   "hash": "6774aae0524d4032dde95a4f0831ad6a7f8ef7d0ee2df83e2e05a919e107759c"
   },
   {
    "id": "SYS-E05",
@@ -3536,8 +3939,8 @@
    },
    "approach": "systeme",
    "source_hash": "23c92e1ee2b920f81389081bf855445d6bd557c6e98ac3fd9d03113d20664fee",
-   "prev_hash": "f7763957f49944fbbd8e464ac9c7852a3b5871de6bb9a4ed134252da7f98081e",
-   "hash": "002718d584874f2504afeb3ae7bee9ff4b4e45178e40551c81b011c81de842a0"
+   "prev_hash": "6774aae0524d4032dde95a4f0831ad6a7f8ef7d0ee2df83e2e05a919e107759c",
+   "hash": "85dc7cc2efbcd8100ea9cd668bfb1843d23bdda724459a55c62a50ff8d1d23f4"
   },
   {
    "id": "SYS-E06",
@@ -3586,8 +3989,8 @@
    },
    "approach": "systeme",
    "source_hash": "432b6d48ddc33c779141264b092412a6507161da65bd0241b7c601651d2c7744",
-   "prev_hash": "002718d584874f2504afeb3ae7bee9ff4b4e45178e40551c81b011c81de842a0",
-   "hash": "a429d3274314699f2d0ea1588eae35e6937b30f933b6fcf5be6d77d4f181fdc0"
+   "prev_hash": "85dc7cc2efbcd8100ea9cd668bfb1843d23bdda724459a55c62a50ff8d1d23f4",
+   "hash": "0b93b5a1241be223be70cbb57cf3fe3a0265d502432148699321b5587e95eca2"
   },
   {
    "id": "SYS-E07",
@@ -3634,8 +4037,8 @@
    },
    "approach": "systeme",
    "source_hash": "565d6d4515e81f87a995d85a9a1f6ae7f41cd9dc85ed2eec6f99c397b20d0ae2",
-   "prev_hash": "a429d3274314699f2d0ea1588eae35e6937b30f933b6fcf5be6d77d4f181fdc0",
-   "hash": "d32359711a755692617f781a9d93a2b33a4356071961c8f227f01826fdefbffd"
+   "prev_hash": "0b93b5a1241be223be70cbb57cf3fe3a0265d502432148699321b5587e95eca2",
+   "hash": "d93d21472a6c353938fbd3de72d3487ea71939e91f6c878e757260a64a0a1fad"
   },
   {
    "id": "SYS-E08",
@@ -3680,8 +4083,8 @@
    },
    "approach": "systeme",
    "source_hash": "a6bf1834c4162086f82bc6f86befdba79e1d7c6d840b3ebfd480cc7b2395e2cf",
-   "prev_hash": "d32359711a755692617f781a9d93a2b33a4356071961c8f227f01826fdefbffd",
-   "hash": "20d7a4d32aa9a6ee9d58a9224f550a9f2f313b79b889d2173c902aac5a076827"
+   "prev_hash": "d93d21472a6c353938fbd3de72d3487ea71939e91f6c878e757260a64a0a1fad",
+   "hash": "5b3e182620b631e6d0c26dbbd61847961a340cf8ebc1715e78e1b556da2b76d0"
   },
   {
    "id": "SYS-E09",
@@ -3726,8 +4129,8 @@
    },
    "approach": "systeme",
    "source_hash": "ca424483267d3ca57da5c129888b52bf15d38837248c428093f65048445e3295",
-   "prev_hash": "20d7a4d32aa9a6ee9d58a9224f550a9f2f313b79b889d2173c902aac5a076827",
-   "hash": "6069be620e3fef6692112ca7118a844322b4df75b5ed0dfb871e010a14f11d10"
+   "prev_hash": "5b3e182620b631e6d0c26dbbd61847961a340cf8ebc1715e78e1b556da2b76d0",
+   "hash": "dbea99181f7be19d72b0e995ceab3a6fd7b1d712be072fc8b2892fb6957d59db"
   },
   {
    "id": "SYS-E10",
@@ -3771,8 +4174,8 @@
    },
    "approach": "systeme",
    "source_hash": "cf9a8d562f9b7b2f235fbfa4037d6f178f7f521c83eafbd2123bc015d30ba329",
-   "prev_hash": "6069be620e3fef6692112ca7118a844322b4df75b5ed0dfb871e010a14f11d10",
-   "hash": "024c3844a223ff96768995eddd9cf668aef38db8dc6fd5008882cd8ba3389fbd"
+   "prev_hash": "dbea99181f7be19d72b0e995ceab3a6fd7b1d712be072fc8b2892fb6957d59db",
+   "hash": "1f2d61db95b381e39b9fe481aabd63671eced0a7d8df7828b9638410d78dac63"
   },
   {
    "id": "SYS-E11",
@@ -3817,8 +4220,8 @@
    },
    "approach": "systeme",
    "source_hash": "dc76690fa178e7984f395b2472a2a36a363d6d761d665d87773ad20aa780f35d",
-   "prev_hash": "024c3844a223ff96768995eddd9cf668aef38db8dc6fd5008882cd8ba3389fbd",
-   "hash": "f4028f24efd132ffcca5ff60d20e906474d6badf299b299edf28edaf16630b1c"
+   "prev_hash": "1f2d61db95b381e39b9fe481aabd63671eced0a7d8df7828b9638410d78dac63",
+   "hash": "464d095916f02a758b80d97314d715dcbb866ddf626d8af9b33e06cf73615020"
   },
   {
    "id": "SYS-E12",
@@ -3864,8 +4267,8 @@
    },
    "approach": "systeme",
    "source_hash": "deb5b2b7b67f55ac19ba6d8cb5c6800f8aeeb38010df1dd32006a28369df37fd",
-   "prev_hash": "f4028f24efd132ffcca5ff60d20e906474d6badf299b299edf28edaf16630b1c",
-   "hash": "442e908ea7971c148a8b87904ca4cd9740d758db30b119c0205aa2d20589f4b9"
+   "prev_hash": "464d095916f02a758b80d97314d715dcbb866ddf626d8af9b33e06cf73615020",
+   "hash": "5dca5b4372cba63fa86ce86d8f1141b54ce13babb4a0b91880c7edfcf72eeab3"
   },
   {
    "id": "SYS-E13",
@@ -3902,8 +4305,8 @@
    },
    "approach": "systeme",
    "source_hash": "5ba702838442e0bc4d601fed5c875d674b43851292f1b8b406ae4654144511e1",
-   "prev_hash": "442e908ea7971c148a8b87904ca4cd9740d758db30b119c0205aa2d20589f4b9",
-   "hash": "b9649cd5813baa4e46bcdde93d39800e95e0dcd0b7995c04639307a9bb8b48df"
+   "prev_hash": "5dca5b4372cba63fa86ce86d8f1141b54ce13babb4a0b91880c7edfcf72eeab3",
+   "hash": "aea0dd54531aab00e9f4f8c9a0c5aedb7f8f2f4951d7f33da1a81d7a878d62c6"
   },
   {
    "id": "SYS-E14",
@@ -3948,8 +4351,8 @@
    },
    "approach": "systeme",
    "source_hash": "cf883dbcb123d43c5d1fa16233e36a16e379d2fb33f8e0997fcab83804117634",
-   "prev_hash": "b9649cd5813baa4e46bcdde93d39800e95e0dcd0b7995c04639307a9bb8b48df",
-   "hash": "2cfa4aacd23afde0075d6dcd55002bac5b54083d8942e57e85260b827b1d60d1"
+   "prev_hash": "aea0dd54531aab00e9f4f8c9a0c5aedb7f8f2f4951d7f33da1a81d7a878d62c6",
+   "hash": "82989c76d687c525e2b3d36ddc036f0053e4bdc0ef5bd71559c1219ec5192d6b"
   },
   {
    "id": "SYS-E15",
@@ -3994,8 +4397,8 @@
    },
    "approach": "systeme",
    "source_hash": "bdabcd8c20d06e6c42e77672dc283ebd0376034a37734e3c1cf834121ef5ff45",
-   "prev_hash": "2cfa4aacd23afde0075d6dcd55002bac5b54083d8942e57e85260b827b1d60d1",
-   "hash": "90b8e56f8c3a684ebda2d27248805d127bcb1ce8b20a5306eb16c6ec8f8e5017"
+   "prev_hash": "82989c76d687c525e2b3d36ddc036f0053e4bdc0ef5bd71559c1219ec5192d6b",
+   "hash": "345912f5143dda7b6f18ce2acbbc0cd8426a8b3730be7472bc9e8323acabe30b"
   },
   {
    "id": "SYS-E16",
@@ -4040,8 +4443,8 @@
    },
    "approach": "systeme",
    "source_hash": "93911a0b0e58f1dbf3354222aea08dc565ac7b4e938626d6bb19cf598c5cd034",
-   "prev_hash": "90b8e56f8c3a684ebda2d27248805d127bcb1ce8b20a5306eb16c6ec8f8e5017",
-   "hash": "862b5b7f3e52917a4108be0f325f6af22f313b9639141ef36631efb4274fb952"
+   "prev_hash": "345912f5143dda7b6f18ce2acbbc0cd8426a8b3730be7472bc9e8323acabe30b",
+   "hash": "180e228cd49e4729728137484898c26250ae42ed5cf5d8e40d4bc04b903711ab"
   },
   {
    "id": "SYS-E17",
@@ -4086,8 +4489,8 @@
    },
    "approach": "systeme",
    "source_hash": "da54666b953e3a816be148a17c3fb7060a877ab21b56f529312545bb7a157165",
-   "prev_hash": "862b5b7f3e52917a4108be0f325f6af22f313b9639141ef36631efb4274fb952",
-   "hash": "c1300e0f82dc93c433235ef43a0e0614bad0431d18d1893a0502f87a3a4f8fbe"
+   "prev_hash": "180e228cd49e4729728137484898c26250ae42ed5cf5d8e40d4bc04b903711ab",
+   "hash": "e6f480d6941743f3b9302e5f1b634f18cbe97cff3fdc57b06b1640ab9509ea90"
   },
   {
    "id": "SYS-E18",
@@ -4132,8 +4535,8 @@
    },
    "approach": "systeme",
    "source_hash": "e7339c9518000b0de3a4e9188fadce15497fedb127ae53d72fa8131604720676",
-   "prev_hash": "c1300e0f82dc93c433235ef43a0e0614bad0431d18d1893a0502f87a3a4f8fbe",
-   "hash": "458b3b63814a0ecedee884c8e333e9226f4a59f74d3ff3eb04f79b8c6f0075f0"
+   "prev_hash": "e6f480d6941743f3b9302e5f1b634f18cbe97cff3fdc57b06b1640ab9509ea90",
+   "hash": "43471693cef7fd178645b7fa5f43def658d2057ea6f3a852e8441fb9790d8566"
   },
   {
    "id": "SYS-E19",
@@ -4182,8 +4585,8 @@
    },
    "approach": "systeme",
    "source_hash": "07ae216e585b0bd4597f606898396027307dd91964c76a995db9a8cea1be439b",
-   "prev_hash": "458b3b63814a0ecedee884c8e333e9226f4a59f74d3ff3eb04f79b8c6f0075f0",
-   "hash": "2c5d3d64cf36d3bd2a025cdedd39e868b44b0bf38d3e97d0ef4ff7c62a021a3e"
+   "prev_hash": "43471693cef7fd178645b7fa5f43def658d2057ea6f3a852e8441fb9790d8566",
+   "hash": "3a51563240d8b9d07f21bf15c04f0a0f479af3e12bf2deb9ff5b1b646840aec2"
   },
   {
    "id": "SYS-E20",
@@ -4230,8 +4633,8 @@
    },
    "approach": "systeme",
    "source_hash": "a871e21721f568968d79ea6a26300ee5b08d53eb9ba8ce2f3a692e6bd8608efd",
-   "prev_hash": "2c5d3d64cf36d3bd2a025cdedd39e868b44b0bf38d3e97d0ef4ff7c62a021a3e",
-   "hash": "03a5cd1afe3cc028f19955c7b455cad88a0bfafc198cd00732ba52b30e5456fe"
+   "prev_hash": "3a51563240d8b9d07f21bf15c04f0a0f479af3e12bf2deb9ff5b1b646840aec2",
+   "hash": "5645d61aa5b6657707fedbf768638d6fecf85df13c09a2fd143bf2d086e58271"
   },
   {
    "id": "SYS-E21",
@@ -4274,8 +4677,8 @@
    },
    "approach": "systeme",
    "source_hash": "c2c7953c5224c9de96cb25c66084e5dfa35fcf9991f04532715c73f3c292bb90",
-   "prev_hash": "03a5cd1afe3cc028f19955c7b455cad88a0bfafc198cd00732ba52b30e5456fe",
-   "hash": "1fd10c72bf717c5a5cf0e4cc83a7e3bff51858d0824a4288a86004f225a12374"
+   "prev_hash": "5645d61aa5b6657707fedbf768638d6fecf85df13c09a2fd143bf2d086e58271",
+   "hash": "7d62e1e5215f2c759be936aa3a01fab0767f56858f69ec523bbce259c010ae98"
   },
   {
    "id": "SYS-E22",
@@ -4317,8 +4720,8 @@
    },
    "approach": "systeme",
    "source_hash": "c0fb68420536c6ec2c0e8b2d79ec541ffe3d04ccaf50019d6f2e98edaffc7f94",
-   "prev_hash": "1fd10c72bf717c5a5cf0e4cc83a7e3bff51858d0824a4288a86004f225a12374",
-   "hash": "1083d4aebc0c92d97e2fe28b7802989d3ea90c3f45ba1fa9f2026eafc4f13d15"
+   "prev_hash": "7d62e1e5215f2c759be936aa3a01fab0767f56858f69ec523bbce259c010ae98",
+   "hash": "8b500a5cfc821ff18d2b790cd706ef163c92a4d790d3f82ca3f357fcabb16c79"
   },
   {
    "id": "SYS-E23",
@@ -4360,8 +4763,8 @@
    },
    "approach": "systeme",
    "source_hash": "77062cbfea44a7f33e27e19d3b4beb29fba8f778f8bbfa72be45fb9551bc9b8c",
-   "prev_hash": "1083d4aebc0c92d97e2fe28b7802989d3ea90c3f45ba1fa9f2026eafc4f13d15",
-   "hash": "5406668e5e7e793ba93167459399640dd4560e2307fb8a2944c9aae74f708674"
+   "prev_hash": "8b500a5cfc821ff18d2b790cd706ef163c92a4d790d3f82ca3f357fcabb16c79",
+   "hash": "488e9f27cb6e4e5d31f48bfa992bfb93b749c2b45614a32214135410cb9fdcac"
   },
   {
    "id": "SYS-E24",
@@ -4405,8 +4808,8 @@
    },
    "approach": "systeme",
    "source_hash": "f682a80648edf9680bfe156f713b64372e30aecb663af5a17126cc8981c44b3c",
-   "prev_hash": "5406668e5e7e793ba93167459399640dd4560e2307fb8a2944c9aae74f708674",
-   "hash": "6e2756f1745bb79f426407f7d0f7c6dd14affafe959412325d1af11573024449"
+   "prev_hash": "488e9f27cb6e4e5d31f48bfa992bfb93b749c2b45614a32214135410cb9fdcac",
+   "hash": "71b6aaed5d27edb9f633d90fc5c3df48bad2ef51796c7b094ab0af084ea59bb3"
   },
   {
    "id": "SYS-E25",
@@ -4452,8 +4855,8 @@
    },
    "approach": "systeme",
    "source_hash": "e28a411ace655f56cd0609d0836aa14894dc27564d72472d212aefb129d26f39",
-   "prev_hash": "6e2756f1745bb79f426407f7d0f7c6dd14affafe959412325d1af11573024449",
-   "hash": "f0acfc6b19725f7d8882ee5b1a71599ac9366254119643ea5c59f9a70d3d8e05"
+   "prev_hash": "71b6aaed5d27edb9f633d90fc5c3df48bad2ef51796c7b094ab0af084ea59bb3",
+   "hash": "1b827186c204fd8ebddf14cb529cd9b9bc7859d2f8c19867a01d380a946e1548"
   },
   {
    "id": "SYS-E26",
@@ -4498,8 +4901,8 @@
    },
    "approach": "systeme",
    "source_hash": "ca57be8f3eaec73e933c136a64058932d9392528776f881f054d4985f3589b71",
-   "prev_hash": "f0acfc6b19725f7d8882ee5b1a71599ac9366254119643ea5c59f9a70d3d8e05",
-   "hash": "5ce755b5a221eb9e9ae053d93723915a9ee3e9270f95825bdadf741f76910044"
+   "prev_hash": "1b827186c204fd8ebddf14cb529cd9b9bc7859d2f8c19867a01d380a946e1548",
+   "hash": "dc4294e06f8fb2fe07eb34d5bd66a7fc985a37740cb3d236c28058169d641e80"
   },
   {
    "id": "SYS-E27",
@@ -4544,8 +4947,8 @@
    },
    "approach": "systeme",
    "source_hash": "3b259f30f47b38cde58a7094d9da0ce9b33113987f1ec41672016c505af000f1",
-   "prev_hash": "5ce755b5a221eb9e9ae053d93723915a9ee3e9270f95825bdadf741f76910044",
-   "hash": "994d67be575711b2fac57b9d1d5993e7d5f8e03440f718d99e3153692d28f97e"
+   "prev_hash": "dc4294e06f8fb2fe07eb34d5bd66a7fc985a37740cb3d236c28058169d641e80",
+   "hash": "012ca59cf05bdbebc694637ff75004505a6e758bd343faf6fed0e297f0c08449"
   },
   {
    "id": "SYS-E28",
@@ -4590,8 +4993,8 @@
    },
    "approach": "systeme",
    "source_hash": "afe6efcc8d22c8934eb33a2e9b47ab73dee27233e33f0f6b191590610ff918b3",
-   "prev_hash": "994d67be575711b2fac57b9d1d5993e7d5f8e03440f718d99e3153692d28f97e",
-   "hash": "8781cf573cde06a52a6a5cbb3dfe1814194f113b8aa2fbc7cb6e0eff9183228b"
+   "prev_hash": "012ca59cf05bdbebc694637ff75004505a6e758bd343faf6fed0e297f0c08449",
+   "hash": "04e6f0b1a2917051c76f006e2c31eb268ac7f787f1e82431298a054a44057ff1"
   },
   {
    "id": "SYS-E29",
@@ -4638,8 +5041,8 @@
    },
    "approach": "systeme",
    "source_hash": "8f3463cfbc90a2610f3f22e0a979831765f26c468177446b06619a48bd12e014",
-   "prev_hash": "8781cf573cde06a52a6a5cbb3dfe1814194f113b8aa2fbc7cb6e0eff9183228b",
-   "hash": "438570d0caaa6e9f45050da5ed529ab9a61e89c58afec6afaf07c2edbb938fe2"
+   "prev_hash": "04e6f0b1a2917051c76f006e2c31eb268ac7f787f1e82431298a054a44057ff1",
+   "hash": "8219996be12e91fcae656bbad0098aaca66368ffef41befd3c061688ae436935"
   },
   {
    "id": "SYS-E30",
@@ -4686,8 +5089,8 @@
    },
    "approach": "systeme",
    "source_hash": "24bbdd60aae1c339d5b9dd2e3ff7a3b1b882668a9b564e7206d3130526b3ff17",
-   "prev_hash": "438570d0caaa6e9f45050da5ed529ab9a61e89c58afec6afaf07c2edbb938fe2",
-   "hash": "87a28ad85e87fcdfd55f85ad93c4042bfa3fe3f59d23c45dff006da49fc3ae6b"
+   "prev_hash": "8219996be12e91fcae656bbad0098aaca66368ffef41befd3c061688ae436935",
+   "hash": "512495e244f5ffa9f9f9e16e139c14355027fcd81880669c7d8c001be1a927b5"
   },
   {
    "id": "SYS-E31",
@@ -4734,8 +5137,8 @@
    },
    "approach": "systeme",
    "source_hash": "b1b6b1c118a24d5e27ad545a9db22fefad55db5be7c1ddd254d494018ae47b8c",
-   "prev_hash": "87a28ad85e87fcdfd55f85ad93c4042bfa3fe3f59d23c45dff006da49fc3ae6b",
-   "hash": "d1e805d895e732867dfa2367a3d981ce6f230233cb6ec71f356736ed266bb120"
+   "prev_hash": "512495e244f5ffa9f9f9e16e139c14355027fcd81880669c7d8c001be1a927b5",
+   "hash": "4d1076b285e4c1ab4fdc29cc608c94dd175fba6657ad7a28dc1acdae9c80868b"
   },
   {
    "id": "SYS-E32",
@@ -4782,8 +5185,8 @@
    },
    "approach": "systeme",
    "source_hash": "a0b912d75be52f35a66188da1dddfefbe8bb8b8469b58f7b2024447ca85d5583",
-   "prev_hash": "d1e805d895e732867dfa2367a3d981ce6f230233cb6ec71f356736ed266bb120",
-   "hash": "36b0e36414956beb02c48f6a6bf645981631e86e81640f248169cc5f147fe7c9"
+   "prev_hash": "4d1076b285e4c1ab4fdc29cc608c94dd175fba6657ad7a28dc1acdae9c80868b",
+   "hash": "deff31df89f6bcbc001e629ebab9c3548d4dbfcce536c6f6efe5ab7fbfa5b036"
   },
   {
    "id": "SYS-E33",
@@ -4830,8 +5233,8 @@
    },
    "approach": "systeme",
    "source_hash": "b195b7bc3f48e1d16f40a7c28f188148c8b428ddbd05a235eb12878e7a77b9de",
-   "prev_hash": "36b0e36414956beb02c48f6a6bf645981631e86e81640f248169cc5f147fe7c9",
-   "hash": "e63608f805609d3271e81ea08fdd5e6026dc5bbc3555747450b320cb93a3ec59"
+   "prev_hash": "deff31df89f6bcbc001e629ebab9c3548d4dbfcce536c6f6efe5ab7fbfa5b036",
+   "hash": "bf11ca81ffb24272eca368192c864940424b5c2229a32c2cf89e7e4a7e9bc83e"
   },
   {
    "id": "SYS-E34",
@@ -4879,8 +5282,8 @@
    },
    "approach": "systeme",
    "source_hash": "3df0bc0218ab15174e8859695f87d6acca13a1e5cc23f0890ce292838a08c67b",
-   "prev_hash": "e63608f805609d3271e81ea08fdd5e6026dc5bbc3555747450b320cb93a3ec59",
-   "hash": "96dca6d0ec88651b7a639c4831a6bcf2ce1f8206ae1cb2dee7af324814660808"
+   "prev_hash": "bf11ca81ffb24272eca368192c864940424b5c2229a32c2cf89e7e4a7e9bc83e",
+   "hash": "046b211139d0a5aa21511def18ed96206141fbdef62df72cdf57a74154cd7846"
   },
   {
    "id": "SYS-E35",
@@ -4924,8 +5327,8 @@
    },
    "approach": "systeme",
    "source_hash": "f07296fe3c2246a5ae08c3b3d606cd9198941f68439155a5731c32cfe7e9ea93",
-   "prev_hash": "96dca6d0ec88651b7a639c4831a6bcf2ce1f8206ae1cb2dee7af324814660808",
-   "hash": "91b817bca61c188e911e29e3b15486096a868420450b15ae32f62532d24df65c"
+   "prev_hash": "046b211139d0a5aa21511def18ed96206141fbdef62df72cdf57a74154cd7846",
+   "hash": "fb9d569499b598f685352b79b2b48c855bdb4be2f72c673716f314e689db69f6"
   },
   {
    "id": "SYS-E36",
@@ -4960,8 +5363,8 @@
    },
    "approach": "systeme",
    "source_hash": "eaeed72ec9051882da9f522373c21f367090e52163f957a0b948e6416f6e0b87",
-   "prev_hash": "91b817bca61c188e911e29e3b15486096a868420450b15ae32f62532d24df65c",
-   "hash": "4bb1367903f50b0a530d4bbd1f9bceec421d8fc58719260b12cb1ffa2b7b8ce6"
+   "prev_hash": "fb9d569499b598f685352b79b2b48c855bdb4be2f72c673716f314e689db69f6",
+   "hash": "744832eace0b6304c853acd4e8b74a0cf4141f270487c594b87986ad0720e84a"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # OROCHI — registre des essais (agrege)
 
-Total n_trials = **139** (chaines source) ; entrees copiees = 139 ; chaine agregee valide = True
+Total n_trials = **162** (chaines source) ; entrees copiees = 162 ; chaine agregee valide = True
 
 | approche | n_trials | chaine OK | last_hash |
 |---|---|---|---|
@@ -14,5 +14,6 @@ Total n_trials = **139** (chaines source) ; entrees copiees = 139 ; chaine agreg
 | a8_oeil | 9 | True | `884908a9578cdd4c…` |
 | a9_lecteur | 4 | True | `64172245f8dd29e2…` |
 | duka | 23 | True | `4198be736e1f2ab0…` |
+| duka1h | 23 | True | `e592425c86cdd719…` |
 | systeme | 36 | True | `eaeed72ec9051882…` |
-| **TOTAL** | **139** | | |
+| **TOTAL** | **162** | | |
