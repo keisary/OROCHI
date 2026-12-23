@@ -1,5 +1,5 @@
 {
- "last_hash": "d4cb7fd3ce42617d414fb3eb1fde811a2d949919c72005b517993897274d868e",
+ "last_hash": "4198be736e1f2ab020c96de3b63c00170499fe0c35ed4bc9261c9810c04c8598",
  "entries": [
   {
    "id": "DUKA-E01",
@@ -1192,6 +1192,59 @@
    "date_utc": "2026-12-23T08:59:36Z",
    "prev_hash": "45af90ba22963a0d599d8a8ee3b4f57f5920387ae86a380923fe1fd7016db23b",
    "hash": "d4cb7fd3ce42617d414fb3eb1fde811a2d949919c72005b517993897274d868e"
+  },
+  {
+   "id": "DUKA-E23",
+   "phase": "prereg3",
+   "role": "variante_best_case",
+   "famille": "V12_nonfx_slow_monthly",
+   "hypothese": "Meilleure configuration plausible : non-FX (9 indices, XAU, 2 energies) + horizons lents {63,126,252} + rebalancement mensuel + bande 1.0/50. Teste si le trend lent non-FX atteint au moins le seuil de Sharpe net 0.8 ; attendu 0.2-0.4 au mieux.",
+   "features": "rendements 63/126/252 j, vol EWMA 63 j, spread",
+   "modele": "poids risque inverse vol + vol targeting 10% + covariance 63 j + cap 8% + bande 1.0/50",
+   "protocole": "Batch 3 (pre-enregistre avant evaluation) ; DEV <= 2018-12-31 ; univers 48 instruments filtre cout ; couts spread 0.5x + slippage 0.5 bp, stress x2 ; Sharpe x sqrt(252) ; DSR n_trials cumule.",
+   "params": {
+    "horizons": [
+     63,
+     126,
+     252
+    ],
+    "score": "sign",
+    "target_vol": 0.1,
+    "vol_span": 63,
+    "vol_min_periods": 42,
+    "vol_floor": 0.04,
+    "vol_cap": 0.8,
+    "cov_window": 63,
+    "scale_mode": "cov",
+    "w_cap": 0.08,
+    "gross_cap": 3.0,
+    "band": 1.0,
+    "band_nref": 50,
+    "rebalance_every": 21,
+    "hold_days": 10,
+    "slippage_bps": 0.5,
+    "spread_factor": 0.5,
+    "symbols_filter": [
+     "USA30.IDXUSD",
+     "USA500.IDXUSD",
+     "USATECH.IDXUSD",
+     "FRA.IDXEUR",
+     "DEU.IDXEUR",
+     "GBR.IDXGBP",
+     "CHE.IDXCHF",
+     "JPN.IDXJPY",
+     "HKG.IDXHKD",
+     "XAUUSD",
+     "LIGHT.CMDUSD",
+     "BRENT.CMDUSD"
+    ]
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "holdout": "EXCLU: panel tronque ts<=2018-12-31",
+   "date_utc": "2026-12-23T09:01:40Z",
+   "prev_hash": "d4cb7fd3ce42617d414fb3eb1fde811a2d949919c72005b517993897274d868e",
+   "hash": "4198be736e1f2ab020c96de3b63c00170499fe0c35ed4bc9261c9810c04c8598"
   }
  ]
 }

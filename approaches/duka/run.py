@@ -33,7 +33,7 @@ DEFAULT_TRIALS = ROOT / "approaches" / "duka" / "trials.jsonl"
 REGISTRY_SUMMARY = ROOT / "registry" / "trials_summary.json"
 PRIMARY_ID = "DUKA-E03"
 VARIANT_IDS = ("DUKA-E04", "DUKA-E05", "DUKA-E06", "DUKA-E07", "DUKA-E08")
-EXTRA_VARIANT_IDS = ("DUKA-E19", "DUKA-E20", "DUKA-E21", "DUKA-E22")
+EXTRA_VARIANT_IDS = ("DUKA-E19", "DUKA-E20", "DUKA-E21", "DUKA-E22", "DUKA-E23")
 BASELINE_IDS = ("DUKA-E01", "DUKA-E02")
 
 
@@ -87,7 +87,9 @@ def run(store_root: str = DEFAULT_STORE, trials_path: Path = DEFAULT_TRIALS,
             "max_drawdown": m["max_drawdown"], "turnover": m["turnover"],
             "sharpe_x2": m["sharpe_x2"], "t_x2": m["t_x2"],
             "total_return": m["total_return"], "n_periods": m["n_periods"],
+            "vol_ann": m.get("vol_ann"), "ann_return": m.get("ann_return"),
             "sharpe_gross": m.get("sharpe_gross"), "ann_cost": m.get("ann_cost"),
+            "avg_gross": (res.get("diag") or {}).get("avg_gross"),
             "subperiods_positive": n_pos, "pass": res["checks"]["pass"],
             "checks": res["checks"]["checks"],
             "subperiods": sub,

@@ -214,3 +214,43 @@ def test_metrics_periods_252_and_thresholds():
     bad = check_thresholds({"sharpe": 0.7, "t_stat": 2.5, "dsr": 0.97, "max_drawdown": 0.2,
                             "sharpe_x2": 0.9, "turnover": 0.1})
     assert not bad["pass"] and not bad["checks"]["sharpe_net>=0.8"]
+
+
+def test_xs_rank_score_terciles():
+    from approaches.duka.src.signals import xs_rank_score
+    closes = gbm_closes(n_dates=400, n_syms=9, seed=8)
+    rets_h = horizon_returns(closes)
+    elig = pd.DataFrame(True, index=closes.index, columns=closes.columns)
+    xs = xs_rank_score(rets_h, elig, horizon=21, quantile=1.0 / 3.0)
+    t = 350
+    row = xs.iloc[t]
+    assert set(np.unique(row.values)).issubset({-1.0, 0.0, 1.0})
+    assert (row == 1.0).sum() == 3 and (row == -1.0).sum() == 3
+    assert rets_h[21].iloc[t][row == 1.0].mean() > rets_h[21].iloc[t][row == -1.0].mean()
+
+
+def test_weekday_filter_and_symbols_filter():
+    closes = gbm_closes(n_dates=520, n_syms=3, seed=9)
+    p = make_panel(closes, spread_bps=1.0)
+    b = build_bundle(p)
+    from approaches.duka.src.experiments import Builder
+    bu = Builder(b)
+    eff = bu.effective_bundle({"calendar": "weekday"})
+    assert (eff.dates.day_of_week < 5).all() and len(eff.dates) < len(b.dates)
+    # filtre de symbols : éligibilité restreinte sans toucher au reste
+    p2 = {"symbols_filter": ["S0", "S1"]}
+    eff2 = bu.effective_bundle(p2)
+    assert eff2.eligible["S2"].sum() == 0
+    assert eff2.eligible[["S0", "S1"]].sum().sum() == b.eligible[["S0", "S1"]].sum().sum() > 0
+
+
+def test_prereg_chain_and_budget():
+    from socle.registry.trials import count_trials, verify_chain
+    trials = "approaches/duka/trials.jsonl"
+    assert verify_chain(trials)
+    n = count_trials(trials)
+    assert 18 <= n <= 40
+    from socle.registry.trials import load_chain
+    ids = [e["id"] for e in load_chain(trials)["entries"]]
+    assert len(ids) == len(set(ids))
+    assert "DUKA-E03" in ids and "DUKA-E18" in ids

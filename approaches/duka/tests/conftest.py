@@ -43,5 +43,5 @@ def gbm_closes(n_dates: int = 420, n_syms: int = 4, seed: int = 0,
     r = drift + vol * rng.standard_normal((n_dates, n_syms))
     # tendances lentes pour avoir des signaux stables
     trend = np.cumsum(rng.standard_normal((n_dates, n_syms)) * 0.002, axis=0)
-    logp = np.cumsum(r + trend, axis=0) * 10.0
+    logp = np.cumsum(r + trend, axis=0)
     return pd.DataFrame(100.0 * np.exp(logp), index=idx, columns=[f"S{i}" for i in range(n_syms)])

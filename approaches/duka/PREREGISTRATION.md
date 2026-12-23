@@ -118,3 +118,11 @@ n_trials devient 115 + 22 = **137** ; DSR de tous les essais recalculé avec n_t
 Le candidat principal reste DUKA-E03 (a priori). Ces essais sont des diagnostics/variantes
 supplémentaires, comptés dans n_trials.
 
+## 10. Addendum — batch 3 (pré-enregistré avant évaluation)
+Round 2 (E19-E22) : E19 (non-FX, multi-horizons) est pollué par les horizons 5/21 j
+négatifs ; E22 (lents + mensuel, tout l'univers) est le meilleur net (+0,085) mais noyé
+par les 36 FX ; E21 (XSMOM) +0,088. Un dernier essai combine non-FX + horizons lents +
+mensuel : **DUKA-E23 (V12)**, mêmes données/coûts, pré-enregistré avant évaluation.
+n_trials devient 115 + 23 = **138**. Décision : si E23 reste < 0,8 (attendu 0,2-0,4 au
+mieux), le chantier est déclaré non concluant (NO-GO) et documenté.
+
