@@ -3,8 +3,8 @@
 | phase | état | commit / note |
 |---|---|---|
 | M0 — Nettoyage & refonte | ✅ fait (2026-12-23) | branches v1 supprimées ; `archive/v1_crypto/` ; docs v2 |
-| M1 — Données | ⏭️ **prochaine** | télécharger 1h ask + 4h bid/ask (25 instr.) — `D:/SKULD/scripts/download_data.py` |
-| M2 — Features | ⬜ | |
+| M1 — Données | ✅ fait (2026-12-23) | `fx_1h` 1 856 977 l. · `fx_4h` 481 699 l. (2015→) ; `reports/DATA_QUALITY.md` G1 PASS ; 12 tests verts |
+| M2 — Features | ⏭️ **prochaine** | catalogue ~110 features + tests + `docs/FEATURES.md` |
 | M3 — Labels | ⬜ | |
 | M4 — Juge & baselines | ⬜ | |
 | M5 — A1 MHTN | ⬜ | |
@@ -21,3 +21,5 @@
 - 2026-12-23 — M0 : suppression des 16 branches v1 (il reste `main`), réorganisation
   `archive/v1_crypto/`, création `docs/{ROADMAP,OBJECTIVE,CONVENTIONS,STATUS}.md`,
   README v2. Prochaine étape : M1.
+
+- 2026-12-23 — M1 : téléchargé 1h ask + 4h bid/ask (25 instr.) via `D:/SKULD/scripts/download_data.py` ; panneaux mid construits (`tools/build_panels.py`), QA (`tools/qa_panels.py`) → **G1 PASS** ; 4h pré-2015 écarté (données dégradées). Prochaine étape : M2.

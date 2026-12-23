@@ -33,7 +33,7 @@ Un essai « survit » s'il satisfait **tous** ces seuils sur l'OOS **DEV** (walk
 | Sharpe à coûts ×2 | ≥ 0,80 |
 | baselines battues | TSMOM_5j, TSMOM_20j, random_weights |
 | stabilité | ≥ 3 variantes/seeds conformes |
-| sous-périodes positives | ≥ 2/3 (1h : 2015-16 / 2017-18 / 2019-21 ; 4h : 2003-08 / 2009-14 / 2015-21) |
+| sous-périodes positives | ≥ 2/3 (1h et 4h : 2015-16 / 2017-18 / 2019-21) |
 | turnover | ≤ 1,0 / jour |
 | reproductibilité | même seed → même JSON (au bit près) |
 | revue | `REVIEW.md` concordant, 0 bloquant |

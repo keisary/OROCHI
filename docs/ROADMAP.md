@@ -13,8 +13,8 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 | # | Phase | Contenu | Livrable | Gate | Statut |
 |---|---|---|---|---|---|
 | **M0** | Nettoyage & refonte | branches v1 supprimées ; archive v1 ; docs v2 | `README.md`, `docs/` | — | ✅ fait |
-| **M1** | Données | télécharger 1h ask + 4h bid/ask (25 instr.) ; QA | `data/panels/fx_1h.parquet`, `fx_4h.parquet`, `reports/DATA_QUALITY.md` | **G1** | ⏭️ prochain |
-| **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | |
+| **M1** | Données | télécharger 1h ask + 4h bid/ask (25 instr.) ; QA | `data/panels/fx_1h.parquet`, `fx_4h.parquet`, `reports/DATA_QUALITY.md` | **G1** | ✅ fait (2026-12-23) |
+| **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | ⏭️ prochain |
 | **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | |
 | **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | |
 | **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | |
@@ -28,7 +28,7 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 
 **G1 — Données**
 - 25 instruments présents (23 paires + XAUUSD + XAGUSD) ;
-- ≥ 99 % des barres attendues par instrument sur DEV (2015-01-01 → 2021-12-31 pour 1h ; 2003-05-04 → 2021-12-31 pour 4h) ;
+- ≥ 99 % des barres attendues par instrument sur DEV (2015-01-01 → 2021-12-31 pour 1h **et** 4h ; métaux ≥ 94 %) ;
 - aucune barre à spread ≤ 0 ou NaN critique après nettoyage ; trous documentés ;
 - `max(ts)` du panneau DEV = 2021-12-31 (hold-out physiquement absent des fichiers d'approche).
 
@@ -80,10 +80,8 @@ Aucun candidat → hold-out jamais ouvert → bilan NO-GO final.
 
 ## Ce qui est en cours / prochaine action
 
-- ✅ **M0** fait (2026-12-23) : branches v1 supprimées (il ne reste que `main`), archive v1 dans
-  `archive/v1_crypto/`, docs v2 écrits.
-- ➡️ **Prochaine action : M1 — Données** : télécharger `1h ask` + `4h bid/ask` (25 instruments) via
-  `D:/SKULD/scripts/download_data.py`, construire `fx_1h` / `fx_4h`, rédiger `reports/DATA_QUALITY.md`.
+- ✅ **M1** fait (2026-12-23) : 1h ask + 4h bid/ask téléchargés (25 instruments), panneaux `fx_1h` (1 856 977 lignes) et `fx_4h` (481 699 lignes, 2015→), `reports/DATA_QUALITY.md` : **G1 PASS** (paires ≥ 99 %, métaux 94,7–95,0 %, 0 spread ≤ 0, 0 doublon) ; 12 tests verts.
+- ➡️ **Prochaine action : M2 — Features** (catalogue ~110 features, tests, `docs/FEATURES.md`).
 
 ## Règles invariantes (rappel)
 

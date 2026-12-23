@@ -5,13 +5,13 @@
 - **Instruments (25)** : 23 paires FX + XAUUSD + XAGUSD (liste dans `docs/OBJECTIVE.md`).
 - **Prix** : `mid = (bid + ask) / 2` ; OHLC mid reconstruits à partir des barres bid et ask ;
   `spread = ask_close − bid_close` conservé à part (coût, jamais signal).
-- **Panneaux** : `data/panels/fx_1h.parquet`, `fx_4h.parquet` — colonnes :
-  `ts, symbol, open, high, low, close, volume, ask_close, spread` ; `ts` UTC ; tri (ts, symbol).
-- **Périodes** : 1h → 2015-01-01 … 2026-12-18 ; 4h → 2003-05-04 … 2026-12-18.
+- **Panneaux** : `data/panels/fx_1h.parquet` (1 856 977 lignes), `fx_4h.parquet` (481 699 lignes) — colonnes :
+  `ts, symbol, open, high, low, close, volume, bid_close, ask_close, spread, spread_bps` ; `ts` UTC ; tri (ts, symbol).
+- **Périodes** : **1h et 4h → 2015-01-01 → 2026-12-18** (le 4h Dukascopy avant 2015 est dégradé — zero-range massif, 15–24 instruments, spreads ≤ 0 — écarté ; cf. `reports/DATA_QUALITY.md`).
 - **Split** : `DEV_END = 2021-12-31` ; **les scripts d'approche tronquent physiquement à DEV_END**.
   Le hold-out (2022-01-01 → 2026-12-18) ne vit que dans `tools/run_holdout.py`.
-- **Nettoyage** : exclure spread ≤ 0 / volume nul / barres dupliquées ; trous < 3 barres comblés
-  **en avant** seulement ; warm-up 30 jours ignoré par instrument.
+- **Nettoyage** (appliqué dans `tools/build_panels.py`) : fusion inner bid/ask ; **barres à spread ≤ 0 supprimées** (1 barre en 1h, 0 en 4h après 2015) ; pas de doublon ; warm-up 30 jours ignoré par instrument ; aucune interpolation pour l'instant.
+- **Couverture** : paires ≥ 99 % des barres de la grille ; métaux (XAU/XAG) ≥ 94 % (pause quotidienne ~21–22 h UTC).
 - **Week-ends** : pas de barre samedi/dimanche ; les fenêtres qui traversent le week-end sont
   conservées, avec un drapeau `contient_weekend`.
 
