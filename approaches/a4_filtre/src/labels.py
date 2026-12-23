@@ -97,3 +97,17 @@ def barrier_sigma(ret: pd.DataFrame, window: int = 20, horizon: int = 14) -> pd.
     """σ = vol réalisée 20j (std ddof=1) × sqrt(H), causale (<= t)."""
     vol = ret.rolling(int(window), min_periods=int(window)).std(ddof=1)
     return vol * np.sqrt(float(horizon))
+
+
+def sign_labels(close: pd.DataFrame, side: pd.DataFrame, horizon: int = 14) -> pd.DataFrame:
+    """Label « succès P&L » : 1 si side·(close[t+H]/close[t] − 1) > 0, 0 sinon.
+
+    Variante de méta-labeling du ch.3 (bin = signe du rendement à la barrière
+    verticale). NaN si side == 0, horizon incomplet (t + H >= T) ou prix manquant.
+    """
+    c = pd.DataFrame(close).astype(float)
+    s = pd.DataFrame(side).reindex(index=c.index, columns=c.columns).astype(float)
+    fwd = c.shift(-int(horizon)) / c - 1.0
+    lab = np.where(np.sign(fwd) == s, 1.0, 0.0)
+    lab = np.where(np.isfinite(fwd) & (s != 0.0) & np.isfinite(c) & (c > 0.0), lab, np.nan)
+    return pd.DataFrame(lab, index=c.index, columns=c.columns)
