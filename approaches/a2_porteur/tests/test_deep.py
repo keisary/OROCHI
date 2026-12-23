@@ -120,6 +120,25 @@ def test_cap_bounds_weights():
     assert abs(w.sum()) < 1e-9 and abs(w.abs().sum() - 1.0) < 1e-9
 
 
+def test_v2_band_is_wired_and_reduces_turnover():
+    """strategy_weights_v2 route bien band>0 vers quantile_weights (pas de cast int)."""
+    rng = np.random.default_rng(11)
+    idx = pd.date_range("2024-01-01", periods=60, freq="D", tz="UTC")
+    syms = [f"S{i}" for i in range(12)]
+    closes = pd.DataFrame(100 * np.cumprod(1 + rng.normal(0, 0.02, (60, 12)), axis=0),
+                          index=idx, columns=syms)
+    funding = pd.DataFrame(rng.normal(0.0003, 0.001, (60, 12)), index=idx, columns=syms)
+    elig = pd.DataFrame(True, index=idx, columns=syms)
+    w0 = strategy_weights_v2(funding, closes, elig, window=3, lag=0, scheme="quantile",
+                             quantile=0.2, band=0.0)
+    w1 = strategy_weights_v2(funding, closes, elig, window=3, lag=0, scheme="quantile",
+                             quantile=0.2, band=0.15)
+    assert not w0.equals(w1)
+    t0 = w0.diff().abs().sum(axis=1).iloc[8:].mean()
+    t1 = w1.diff().abs().sum(axis=1).iloc[8:].mean()
+    assert t0 > 0 and t1 < t0
+
+
 def test_vol_target_causal_and_bounded():
     """Vol targeting : echelle dans [0, max_lev], causale (choc futur ne change pas t)."""
     rng = np.random.default_rng(4)

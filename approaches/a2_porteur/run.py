@@ -39,7 +39,7 @@ from socle.backtest.metrics import pbo_cscv, sharpe  # noqa: E402
 from socle.registry.trials import count_trials, load_chain, verify_chain  # noqa: E402
 
 DEFAULT_TRIALS = ROOT / "approaches" / "a2_porteur" / "trials.jsonl"
-PRIMARY_ID = "A2-E27"
+PRIMARY_ID = "A2-E33"
 SUBPERIODS = (("2020-09", "2022-06"), ("2022-07", "2024-06"), ("2024-07", "2026-05"))
 
 

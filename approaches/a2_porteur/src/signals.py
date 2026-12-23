@@ -265,6 +265,21 @@ def quantile_weights(z: pd.DataFrame, *, quantile: float = 0.2,
         raise ValueError(f"quantile doit etre dans (0, 0.5), recu {quantile!r}")
     if b < 0 or b >= 0.5 - q:
         raise ValueError(f"band doit etre dans [0, 0.5-quantile), recu {band!r}")
+    # chemin rapide (sans hysteresis ni invvol/cap) : boucle numpy sur les lignes
+    if b <= 0 and not invvol and cap is None:
+        arr = zf.to_numpy(dtype=float)
+        out_arr = np.zeros_like(arr)
+        for i in range(arr.shape[0]):
+            row = arr[i]
+            finite = np.flatnonzero(np.isfinite(row))
+            n = int(finite.size)
+            if n < 4:
+                continue
+            k = min(max(1, int(np.floor(n * q))), n // 2)
+            order = np.argsort(row[finite], kind="stable")
+            out_arr[i, finite[order[:k]]] = 0.5 / k
+            out_arr[i, finite[order[-k:]]] = -0.5 / k
+        return pd.DataFrame(out_arr, index=zf.index, columns=cols)
     for dt in zf.index:
         row = zf.loc[dt].dropna()
         n = int(len(row))
@@ -390,7 +405,7 @@ def strategy_weights_v2(funding: pd.DataFrame, closes: pd.DataFrame, elig: pd.Da
                      squeeze_cap=squeeze_cap, squeeze_lookback=squeeze_lookback, agg=agg)
     vol = realized_vol(closes, vol_window) if (scheme == "z_vol" or invvol) else None
     if scheme == "quantile":
-        if int(band) <= 0 and not invvol and cap is None:
+        if float(band) <= 0.0 and not invvol and cap is None:
             w = weights_from_z(z, scheme="quantile", quantile=quantile, threshold=threshold)
         else:
             if threshold is not None:
