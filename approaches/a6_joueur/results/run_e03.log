@@ -1,0 +1,37 @@
+[A6] preregistration deja presente : A6-E03
+[A6] n_trials=3 chain_ok=True
+[A6] panel (402447, 12) ; dataset T=2458 N=321 F=21
+[wf] 15/120 folds_termines=4 (106s)
+[wf] 30/120 folds_termines=6 (142s)
+[wf] 45/120 folds_termines=10 (178s)
+[wf] 60/120 folds_termines=12 (216s)
+[wf] 75/120 folds_termines=15 (279s)
+[wf] 90/120 folds_termines=18 (312s)
+[wf] 105/120 folds_termines=21 (346s)
+[wf] 120/120 folds_termines=24 (378s)
+[wf] fold  0 test 2020-09-14..2020-12-12 IS_sharpe [ 1.76  2.11  2.16 -0.05  1.74]
+[wf] fold  1 test 2020-12-13..2021-03-12 IS_sharpe [1.95 2.81 2.14 0.39 2.27]
+[wf] fold  2 test 2021-03-13..2021-06-10 IS_sharpe [1.6  1.79 1.93 1.11 1.84]
+[wf] fold  3 test 2021-06-11..2021-09-08 IS_sharpe [1.49 1.35 1.37 0.48 0.88]
+[wf] fold  4 test 2021-09-09..2021-12-07 IS_sharpe [1.52 1.6  0.92 0.32 1.39]
+[wf] fold  5 test 2021-12-08..2022-03-07 IS_sharpe [1.43 1.73 1.51 1.23 1.57]
+[wf] fold  6 test 2022-03-08..2022-06-05 IS_sharpe [0.96 0.91 0.01 0.6  1.08]
+[wf] fold  7 test 2022-06-06..2022-09-03 IS_sharpe [1.27 0.62 0.43 0.53 0.93]
+[wf] fold  8 test 2022-09-04..2022-12-02 IS_sharpe [ 0.29 -0.47  0.28 -0.15  0.16]
+[wf] fold  9 test 2022-12-03..2023-03-02 IS_sharpe [-1.3  -1.44 -1.19 -2.04 -1.9 ]
+[wf] fold 10 test 2023-03-03..2023-05-31 IS_sharpe [-1.35 -2.08 -1.06 -1.86 -1.85]
+[wf] fold 11 test 2023-06-01..2023-08-29 IS_sharpe [-1.32 -1.53 -0.97 -1.49 -1.4 ]
+[wf] fold 12 test 2023-08-30..2023-11-27 IS_sharpe [-0.69 -0.3  -1.01 -0.6  -0.99]
+[wf] fold 13 test 2023-11-28..2024-02-25 IS_sharpe [1.45 1.66 1.31 1.2  1.09]
+[wf] fold 14 test 2024-02-26..2024-05-25 IS_sharpe [2.43 2.57 1.79 2.07 2.22]
+[wf] fold 15 test 2024-05-26..2024-08-23 IS_sharpe [1.89 1.86 1.45 1.85 1.69]
+[wf] fold 16 test 2024-08-24..2024-11-21 IS_sharpe [1.74 1.65 1.42 1.52 1.9 ]
+[wf] fold 17 test 2024-11-22..2025-02-19 IS_sharpe [-0.11  0.63  0.41  0.36  0.91]
+[wf] fold 18 test 2025-02-20..2025-05-20 IS_sharpe [ 0.85  1.42  0.11  0.32 -0.15]
+[wf] fold 19 test 2025-05-21..2025-08-18 IS_sharpe [ 0.12  0.44  0.27  0.2  -0.11]
+[wf] fold 20 test 2025-08-19..2025-11-16 IS_sharpe [-0.08  0.46  0.14 -0.11 -0.27]
+[wf] fold 21 test 2025-11-17..2026-02-14 IS_sharpe [ 0.9   0.57 -0.44  0.15 -0.22]
+[wf] fold 22 test 2026-02-15..2026-05-15 IS_sharpe [0.64 0.35 0.6  0.6  0.5 ]
+[wf] fold 23 test 2026-05-16..2026-05-31 IS_sharpe [1.67 1.88 1.5  1.42 1.49]
+[A6] A6-E03: verdict=NO-GO sharpe=0.7999 t=1.91 dsr=0.8685 dsr_cum116=0.2393 dd=0.4240 x2=0.7610 turn=0.0725 (379.4s)
+[A6] -> reports\A6.json | verdict=NO-GO | n_trials=3 | chain_ok=True

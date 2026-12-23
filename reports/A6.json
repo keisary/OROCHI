@@ -1,18 +1,72 @@
 {
  "approach": "A6",
+ "version": "v2-deep",
  "verdict": "NO-GO",
- "n_trials": 2,
+ "n_trials": 3,
+ "n_trials_scope": "approaches/a6_joueur/trials.jsonl (A6-E01, E02 v0 + A6-E03 v2)",
+ "n_trials_cum": 116,
  "chain_ok": true,
- "sharpe_oos": 0.7983114681703379,
- "t": 1.908002615117392,
- "dsr": 0.9178935508724841,
- "max_dd": 0.6119044881029723,
- "sharpe_x2": 0.2621814527241658,
- "turnover": 0.6315397044360779,
- "best_trial": "A6-E01",
+ "sharpe_oos": 0.7999493381754771,
+ "t": 1.9119172028160885,
+ "dsr": 0.8685387737125293,
+ "dsr_cum": 0.23925356168579065,
+ "max_dd": 0.42400076802173375,
+ "sharpe_x2": 0.760978853333691,
+ "turnover": 0.07246399223508972,
+ "total_return": 3.094625001707983,
+ "dates": [
+  "2020-09-14",
+  "2026-05-30"
+ ],
+ "n_periods": 2085,
+ "subperiods": {
+  "S1_2020-09_2022-06": {
+   "n": 655,
+   "sharpe": 0.7279130640572289,
+   "t": 0.9751102724862484,
+   "total": 0.37418833028047627,
+   "max_dd": 0.2659866147018583
+  },
+  "S2_2022-07_2024-06": {
+   "n": 731,
+   "sharpe": 0.6298350991785258,
+   "t": 0.8913312136364062,
+   "total": 0.2622996735823495,
+   "max_dd": 0.2844310120701904
+  },
+  "S3_2024-07_2026-05": {
+   "n": 699,
+   "sharpe": 1.0341563508677651,
+   "t": 1.4311276053020843,
+   "total": 1.3605076260250275,
+   "max_dd": 0.3716523197736691
+  }
+ },
+ "seed_dispersion_summary": {
+  "min": 0.5326030109829422,
+  "median": 0.592786838496707,
+  "max": 0.6197567276873888,
+  "mean": 0.5883056407851394,
+  "std": 0.03426943217153127
+ },
+ "decomposition_bps_day": {
+  "gross": 4.568896538180189,
+  "fees": 0.43745312177820705,
+  "funding": -4.852454126379616,
+  "net": 8.983897542781595,
+  "sharpe_gross": 0.4074535195083485
+ },
+ "raw_no_overlay": {
+  "sharpe": 0.7946669056440612,
+  "t": 1.8992919362553784,
+  "max_dd": 0.42782645823304033,
+  "turnover": 0.07214925598165263,
+  "sharpe_x2": 0.7560736551568915
+ },
+ "best_trial": "A6-E03",
  "trials": [
   {
-   "id": "A6-E01",
+   "id": "A6-E03",
    "verdict": "NO-GO",
    "checks": {
     "sharpe_oos>=0.8": false,
@@ -20,57 +74,296 @@
     "dsr>=0.95": false,
     "max_dd<0.25": false,
     "sharpe_x2>=0.8": false,
+    "turnover<=1.0": true,
     "bat_tsmom_30": true,
     "bat_random_5_5": true,
-    "n_trials>=1": true
+    "subperiods>=2_positives": true,
+    "n_trials>=1": true,
+    "dsr_cum>=0.95": false
    },
    "n_periods": 2085,
    "dates": [
     "2020-09-14",
     "2026-05-30"
    ],
-   "sharpe_oos": 0.7983114681703379,
-   "t": 1.908002615117392,
-   "dsr": 0.9178935508724841,
-   "max_dd": 0.6119044881029723,
-   "turnover": 0.6315397044360779,
-   "total_return": 1.6829762874144865,
-   "sharpe_x2": 0.2621814527241658,
-   "t_x2": 0.6266262196877863,
-   "max_dd_x2": 0.7779577288707258,
-   "elapsed_s": 2430.1,
-   "n_folds": 24
-  },
-  {
-   "id": "A6-E02",
-   "verdict": "NO-GO",
-   "checks": {
-    "sharpe_oos>=0.8": false,
-    "t>=2": false,
-    "dsr>=0.95": false,
-    "max_dd<0.25": false,
-    "sharpe_x2>=0.8": false,
-    "bat_tsmom_30": false,
-    "bat_random_5_5": true,
-    "n_trials>=1": true
+   "sharpe_oos": 0.7999493381754771,
+   "t": 1.9119172028160885,
+   "dsr": 0.8685387737125293,
+   "max_dd": 0.42400076802173375,
+   "turnover": 0.07246399223508972,
+   "total_return": 3.094625001707983,
+   "sharpe_x2": 0.760978853333691,
+   "t_x2": 1.8187758789654647,
+   "max_dd_x2": 0.4357914393248774,
+   "total_return_x2": 2.737734891823954,
+   "mean_daily_bps": 8.983897542781595,
+   "vol_ann": 0.4099162842729889,
+   "subperiods": {
+    "S1_2020-09_2022-06": {
+     "n": 655,
+     "sharpe": 0.7279130640572289,
+     "t": 0.9751102724862484,
+     "total": 0.37418833028047627,
+     "max_dd": 0.2659866147018583
+    },
+    "S2_2022-07_2024-06": {
+     "n": 731,
+     "sharpe": 0.6298350991785258,
+     "t": 0.8913312136364062,
+     "total": 0.2622996735823495,
+     "max_dd": 0.2844310120701904
+    },
+    "S3_2024-07_2026-05": {
+     "n": 699,
+     "sharpe": 1.0341563508677651,
+     "t": 1.4311276053020843,
+     "total": 1.3605076260250275,
+     "max_dd": 0.3716523197736691
+    }
    },
-   "n_periods": 2085,
-   "dates": [
-    "2020-09-14",
-    "2026-05-30"
+   "yearly": {
+    "2020": {
+     "n": 109,
+     "sharpe": 4.091043086432338,
+     "total": 0.26051129301987164
+    },
+    "2021": {
+     "n": 365,
+     "sharpe": 0.8238725039064214,
+     "total": 0.26752264970179884
+    },
+    "2022": {
+     "n": 365,
+     "sharpe": -1.5653413156378773,
+     "total": -0.26974712107049625
+    },
+    "2023": {
+     "n": 365,
+     "sharpe": 1.3465528967769969,
+     "total": 0.32335736964223716
+    },
+    "2024": {
+     "n": 366,
+     "sharpe": 0.22255403464355789,
+     "total": 0.02486349339896976
+    },
+    "2025": {
+     "n": 365,
+     "sharpe": 0.18724725611695392,
+     "total": -0.0027802391861535547
+    },
+    "2026": {
+     "n": 150,
+     "sharpe": 2.620099507390797,
+     "total": 1.5948027351657643
+    }
+   },
+   "decomposition_bps_day": {
+    "gross": 4.568896538180189,
+    "fees": 0.43745312177820705,
+    "funding": -4.852454126379616,
+    "net": 8.983897542781595,
+    "sharpe_gross": 0.4074535195083485
+   },
+   "raw_no_overlay": {
+    "sharpe": 0.7946669056440612,
+    "t": 1.8992919362553784,
+    "max_dd": 0.42782645823304033,
+    "turnover": 0.07214925598165263,
+    "sharpe_x2": 0.7560736551568915
+   },
+   "seed_dispersion": [
+    {
+     "seed": 0,
+     "sharpe": 0.5326030109829422,
+     "t": 1.2729466859644558,
+     "max_dd": 0.23470829967967863,
+     "turnover": 0.046789102409763784,
+     "total_return": 0.37678652539946555
+    },
+    {
+     "seed": 1,
+     "sharpe": 0.6121569811403733,
+     "t": 1.463084481994416,
+     "max_dd": 0.2881044498075542,
+     "turnover": 0.04984505000336978,
+     "total_return": 0.4370046829911869
+    },
+    {
+     "seed": 2,
+     "sharpe": 0.5842246456182851,
+     "t": 1.396324863289917,
+     "max_dd": 0.25235131366653557,
+     "turnover": 0.049071019910871795,
+     "total_return": 0.4259874951420073
+    },
+    {
+     "seed": 3,
+     "sharpe": 0.6197567276873888,
+     "t": 1.4812482399561653,
+     "max_dd": 0.2913422002392605,
+     "turnover": 0.048693022537095565,
+     "total_return": 0.44473791349153213
+    },
+    {
+     "seed": 4,
+     "sharpe": 0.592786838496707,
+     "t": 1.4167889140452075,
+     "max_dd": 0.27668161233332045,
+     "turnover": 0.04800984741690545,
+     "total_return": 0.4188042099615128
+    }
    ],
-   "sharpe_oos": 0.5370088504339228,
-   "t": 1.2834768531102756,
-   "dsr": 0.7756818873523597,
-   "max_dd": 0.508945228186659,
-   "turnover": 0.8156133383818408,
-   "total_return": 0.8467472046448405,
-   "sharpe_x2": -0.1332609565301065,
-   "t_x2": -0.31850006380997614,
-   "max_dd_x2": 0.7803066864278676,
-   "elapsed_s": 2446.6,
-   "n_folds": 24
+   "seed_dispersion_summary": {
+    "min": 0.5326030109829422,
+    "median": 0.592786838496707,
+    "max": 0.6197567276873888,
+    "mean": 0.5883056407851394,
+    "std": 0.03426943217153127
+   },
+   "dsr_cum": 0.23925356168579065,
+   "n_trials_cum": 116,
+   "elapsed_s": 379.4,
+   "n_folds": 24,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7,
+    "iterations": 60
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   }
   }
  ],
- "notes": "PPO walk-forward 24 folds x 3 seeds (ensemble moyenne des poids deterministes). DEV <= 2026-05-31 ; hold-out non lu."
+ "checks": {
+  "sharpe_oos>=0.8": false,
+  "t>=2": false,
+  "dsr>=0.95": false,
+  "max_dd<0.25": false,
+  "sharpe_x2>=0.8": false,
+  "turnover<=1.0": true,
+  "bat_tsmom_30": true,
+  "bat_random_5_5": true,
+  "subperiods>=2_positives": true,
+  "n_trials>=1": true,
+  "dsr_cum>=0.95": false
+ },
+ "notes": "PPO v2 (21 features, prior momentum 0.5, lissage execution 0.2, 5 seeds/fold, vol targeting causal 10 %). Configuration choisie par validation interne nested (tune_inner.py, 15 configs, aucun OOS) ; A6-E03 = unique essai OOS v2. DEV <= 2026-05-31 ; hold-out non lu.",
+ "n_trials_v0": 2,
+ "n_trials_deep": 1,
+ "selection_inner": {
+  "criterion": "argmax val_sharpe_pooled (tie-break: turnover croissant) sur 12 folds x 2 seeds, fenetres 270/7/87 dans le train ; aucun OOS.",
+  "selected_id": "v2_sm0.2_pr0.5_vt10_it60",
+  "n_configs": 27,
+  "selected": {
+   "id": "v2_sm0.2_pr0.5_vt10_it60",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7,
+    "iterations": 60
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.5799589632317464,
+   "val_sharpe_fold_mean": 0.4472629328208706,
+   "val_sharpe_fold_med": 1.1806887495755451,
+   "val_sharpe_fold_pos": 8,
+   "val_turnover": 0.045685929885861565,
+   "val_maxdd_pooled": 0.2921397607888168
+  },
+  "anchor_inner_ref": {
+   "mom_raw": {
+    "val_sharpe_pooled": 0.947,
+    "val_t_days": 1.6,
+    "maxdd": 0.435,
+    "turnover": 0.165
+   },
+   "mom_VT10": {
+    "val_sharpe_pooled": 0.953,
+    "val_t_days": 1.61,
+    "maxdd": 0.163,
+    "turnover": 0.061
+   },
+   "mom_VT08": {
+    "val_sharpe_pooled": 0.98,
+    "val_t_days": 1.66,
+    "maxdd": 0.136,
+    "turnover": 0.05
+   },
+   "note": "ancre_inner.py, memes fenetres inner (12 folds, 1044 j) ; le PPO v2 reste sous l'ancre momentum+VT10 -> l'acteur n'ajoute pas de signal au prior."
+  }
+ },
+ "analysis": {
+  "trial": "A6-E03",
+  "sharpe_oos": 0.7999493401111387,
+  "dsr_by_n_trials": {
+   "1": 0.9783574019641189,
+   "3": 0.8685387749656546,
+   "47": 0.35942431661715835,
+   "83": 0.279636621428604,
+   "115": 0.24023794237670254,
+   "116": 0.23925356300933037
+  },
+  "drawdown": {
+   "max_dd": 0.42400077387770807,
+   "peak": "2021-11-23",
+   "trough": "2023-03-10"
+  },
+  "weights_stats": {
+   "mean_gross_lev": 0.9999999998105817,
+   "p95_gross_lev": 1.0000000077299773,
+   "mean_hhi": 0.03735423791260583,
+   "mean_max_abs_w": 0.08805422841144694,
+   "mean_n_long": 20.77937649880096,
+   "mean_n_short": 28.946762589928056
+  },
+  "feature_corr": {
+   "mom": 0.905,
+   "ret90": 0.878,
+   "ret60": 0.794,
+   "ret30": 0.531,
+   "vol30": 0.385,
+   "log_trades": 0.304,
+   "ret14": 0.269,
+   "vol7": 0.26,
+   "range": 0.259,
+   "log_qv": 0.179,
+   "age": -0.134,
+   "ret7": 0.133,
+   "volratio": -0.129,
+   "fund_mean30": -0.128,
+   "taker": 0.084,
+   "fund_mean7": -0.081,
+   "funding": -0.066,
+   "ret3": 0.058,
+   "beta_btc": 0.039,
+   "ret1": 0.02,
+   "qv_rel30": 0.014
+  },
+  "overlap_with_E01_mean_corr": -0.0377541712962676,
+  "overlap_with_mom_prior_mean_corr": 0.9045956970870104
+ },
+ "vt_effective": {
+  "seed_mean_gross_post_vt": 0.45,
+  "ensemble_gross_after_renorm": 1.0,
+  "note": "apply_vol_target par seed puis renorm_rows(|w|1=1) sur la moyenne des 5 seeds annule le levier VT (mean gross 1.0) ; le test E03 evalue de fait la politique ensemble sans VT effectif (raw_no_overlay ~= overlay)."
+ },
+ "decomposition_note": "funding stocke en cout (w.f) : -4.85 bps/j => +4.85 bps/j recus ; net = gross - fees - funding_cost = 4.57 - 0.44 + 4.85 = 8.98 bps/j."
 }
