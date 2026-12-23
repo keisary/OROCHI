@@ -1,5 +1,5 @@
 {
- "total_n_trials": 37,
+ "total_n_trials": 45,
  "approaches": [
   {
    "approach": "a1_classeur",
@@ -18,6 +18,18 @@
    "n_trials": 2,
    "chain_ok": true,
    "last_hash": "b2bc8c11cc27a906c10b3abde779e4af39408036ee6e3520c7a2155880e56a52"
+  },
+  {
+   "approach": "a4_filtre",
+   "n_trials": 2,
+   "chain_ok": true,
+   "last_hash": "bd5b6de779b257a4126ad9b172734c4073de12789907b73023bf45cf36519eb4"
+  },
+  {
+   "approach": "a5_monde",
+   "n_trials": 6,
+   "chain_ok": true,
+   "last_hash": "425bb2f6bc2232b507fbe395b317d0f9121dc4691f6eee56b58c14ffc8e999a2"
   },
   {
    "approach": "a7_reseau",
