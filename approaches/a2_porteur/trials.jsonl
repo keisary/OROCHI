@@ -1,5 +1,5 @@
 {
- "last_hash": "5e69166c16853c88f656329715814eb9470e5e70d4f21f0a16e3201220115db7",
+ "last_hash": "dfd6748a42154a495e006f1dbac3f61cdd681ac069f16f7cf4ed6682e1c08438",
  "entries": [
   {
    "id": "A2-E01",
@@ -319,6 +319,929 @@
    },
    "prev_hash": "51f634b0c4b06d224f022765d44e08525cfa33c4d61d41dca35e546bf8a125fb",
    "hash": "5e69166c16853c88f656329715814eb9470e5e70d4f21f0a16e3201220115db7"
+  },
+  {
+   "id": "A2-E15",
+   "hypothese": "Reference deep : E08 (quintiles 20%, lissage 7j, lag 1) re-evalue en convention realiste f_{t+1} ; attendu ~0.93, DD ~0.54.",
+   "features": "funding lisse 7j (lag 1) + quintiles 20% ; facturation f_{t+1}",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "reference-realiste",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 1,
+    "min_age": 0
+   },
+   "prev_hash": "5e69166c16853c88f656329715814eb9470e5e70d4f21f0a16e3201220115db7",
+   "hash": "9923dbbf3c238814b64257ca09760d0d06517a126a2b2795ad7596af631c0ec0"
+  },
+  {
+   "id": "A2-E16",
+   "hypothese": "Lag 0 : le funding du jour t (connu a la cloture, dernier fixing 16:00 UTC) est causal si la facturation est f_{t+1} ; rafraichit le signal de 24h.",
+   "features": "funding lisse 7j (lag 0) + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "signal-frais",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 0
+   },
+   "prev_hash": "9923dbbf3c238814b64257ca09760d0d06517a126a2b2795ad7596af631c0ec0",
+   "hash": "87a7b8b47180fd18a82f53b51aa6a96b22169df03b2898e5acb7e97121c0a8ac"
+  },
+  {
+   "id": "A2-E17",
+   "hypothese": "Exclure les listings < 90 jours (9.1% des obs, -11.3% du P&L, squeezes MYX/WIF) coupe la queue sans casser le coupon de funding.",
+   "features": "funding lisse 7j (lag 1) + min_age 90 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "age-listing",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 1,
+    "min_age": 90
+   },
+   "prev_hash": "87a7b8b47180fd18a82f53b51aa6a96b22169df03b2898e5acb7e97121c0a8ac",
+   "hash": "fe43dafb69ab5c5da34da0d2a696ca6713fc36514e68d53ad4a048c29d2b6285"
+  },
+  {
+   "id": "A2-E18",
+   "hypothese": "Combiner signal frais (lag 0) et age >= 90 jours.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "age+lag0",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90
+   },
+   "prev_hash": "fe43dafb69ab5c5da34da0d2a696ca6713fc36514e68d53ad4a048c29d2b6285",
+   "hash": "6a3daf4226959caf114bd62917995f1c75c985bf693dcceacbe2e5f183d3a8c4"
+  },
+  {
+   "id": "A2-E19",
+   "hypothese": "Elargir a 30% par jambe (15 noms) diversifie le risque idiosyncratique de squeeze au prix d'un spread de funding plus faible.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + quintiles 30%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "breadth",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90
+   },
+   "prev_hash": "6a3daf4226959caf114bd62917995f1c75c985bf693dcceacbe2e5f183d3a8c4",
+   "hash": "ab051cc8b3e13185455a4e0153b39f3e9b435980eace76c21f0b1d958316f9b3"
+  },
+  {
+   "id": "A2-E20",
+   "hypothese": "Ponderation inverse-vol intra-jambe : reduit le poids des noms les plus volatils du quintile.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + invvol (vol30) + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "ponderation",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "invvol": true
+   },
+   "prev_hash": "ab051cc8b3e13185455a4e0153b39f3e9b435980eace76c21f0b1d958316f9b3",
+   "hash": "97785732170e0d60fe51c53b804240da38d4c12fcc62aaf2fa179b071d84be7f"
+  },
+  {
+   "id": "A2-E21",
+   "hypothese": "Bande de no-trade 10% (entree 20%, sortie 30%) : baisse le turnover et les frais (5.9%/an en v0).",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + band 0.10 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "turnover",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "band": 0.1
+   },
+   "prev_hash": "97785732170e0d60fe51c53b804240da38d4c12fcc62aaf2fa179b071d84be7f",
+   "hash": "f6f9b558c96c161e443c47cbb132deee936e2dea3ffab02f609a4d964549b7ec"
+  },
+  {
+   "id": "A2-E22",
+   "hypothese": "Rebalance tous les 2 jours baisse le turnover sans perdre le signal.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + rebal 2 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "turnover",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 2,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90
+   },
+   "prev_hash": "f6f9b558c96c161e443c47cbb132deee936e2dea3ffab02f609a4d964549b7ec",
+   "hash": "47ac490209063a97a1a6442ed317d0a41b7fb0a20a3e4c658312742c8a2216e0"
+  },
+  {
+   "id": "A2-E23",
+   "hypothese": "Vol targeting 20% annualise (vol 30j du net, levier max 2) : coupe le DD en regime agite.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + vol_target 0.20 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "risque",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "vol_target": 0.2
+   },
+   "prev_hash": "47ac490209063a97a1a6442ed317d0a41b7fb0a20a3e4c658312742c8a2216e0",
+   "hash": "63c216030b38b41e1da9fbd047731ad1323a6f87e830c72df1e909e6f0ad6b23"
+  },
+  {
+   "id": "A2-E24",
+   "hypothese": "Vol targeting 15% annualise (plus prudent) : vise maxDD < 0.25.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + vol_target 0.15 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "risque",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "vol_target": 0.15
+   },
+   "prev_hash": "63c216030b38b41e1da9fbd047731ad1323a6f87e830c72df1e909e6f0ad6b23",
+   "hash": "7609fca9541b0a47759ac02dd8e7ca153f0a1e3c42398d1be7eabe6ff95e44ad"
+  },
+  {
+   "id": "A2-E25",
+   "hypothese": "Filtre squeeze : exclure les noms dont |r7| > 50% (run-up ou crash extreme).",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + squeeze_cap 0.5 (7j) + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "squeeze",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "squeeze_cap": 0.5,
+    "squeeze_lookback": 7
+   },
+   "prev_hash": "7609fca9541b0a47759ac02dd8e7ca153f0a1e3c42398d1be7eabe6ff95e44ad",
+   "hash": "0fe9d6e1ece3fc0407106d34f137c31ec04a433fc9cae9986442c90c206f40ea"
+  },
+  {
+   "id": "A2-E26",
+   "hypothese": "Filtre squeeze large : exclure les noms dont |r7| > 100%.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + squeeze_cap 1.0 (7j) + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "squeeze",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "squeeze_cap": 1.0,
+    "squeeze_lookback": 7
+   },
+   "prev_hash": "0fe9d6e1ece3fc0407106d34f137c31ec04a433fc9cae9986442c90c206f40ea",
+   "hash": "0765e7d216aa3409cbdd2838ccde9c05bc43e0c0cf7c16efe9e68483f5e493f8"
+  },
+  {
+   "id": "A2-E27",
+   "hypothese": "Variante principale v2 : signal frais lag 0 + listings >= 90j + bande de no-trade 10% + vol targeting 20%.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + band 0.10 + vol_target 0.20 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "combinaison-primaire",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "band": 0.1,
+    "vol_target": 0.2
+   },
+   "prev_hash": "0765e7d216aa3409cbdd2838ccde9c05bc43e0c0cf7c16efe9e68483f5e493f8",
+   "hash": "07b80de1e34d9cf72e21beca50664d2c2f2b108be1f57ee7a8217f4973da202a"
+  },
+  {
+   "id": "A2-E28",
+   "hypothese": "Variante diversifiee : quintiles 30% + invvol + cap 10% + vol targeting 20%.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + invvol + cap 0.10 + vol_target 0.20",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "combinaison",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "invvol": true,
+    "cap": 0.1,
+    "vol_target": 0.2
+   },
+   "prev_hash": "07b80de1e34d9cf72e21beca50664d2c2f2b108be1f57ee7a8217f4973da202a",
+   "hash": "e8756faf6b868d13e0086f5718aa1cc70f3a8167b85ddae0d78aec24309c864a"
+  },
+  {
+   "id": "A2-E29",
+   "hypothese": "Residualiser le funding sur le momentum 30j en schema quantile (contre-test de E06 qui utilisait -z).",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + residu momentum 30j + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "neutralite",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "residualize": true,
+    "mom_lookback": 30
+   },
+   "prev_hash": "e8756faf6b868d13e0086f5718aa1cc70f3a8167b85ddae0d78aec24309c864a",
+   "hash": "e9d5bc0b886b34b9f75024eade19a6d29bc6337874be83b6895e1af56bb37c91"
+  },
+  {
+   "id": "A2-E30",
+   "hypothese": "Mediane 7j du funding (au lieu de la moyenne) : robuste aux spikes de squeeze.",
+   "features": "funding median 7j (lag 0) + min_age 90 + quintiles 20%",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "signal",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.2,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "agg": "median"
+   },
+   "prev_hash": "e9d5bc0b886b34b9f75024eade19a6d29bc6337874be83b6895e1af56bb37c91",
+   "hash": "8f8ed8ab3bc44dac750a1a22cbcb5ca2262c60716aa37dd6e98b7e79c70fce91"
+  },
+  {
+   "id": "A2-E31",
+   "hypothese": "Nested walk-forward : grille 24 configs (window 3/7/14 x q 0.2/0.3 x min_age 0/90 x vol_target none/0.20), choisie sur les 180 derniers jours du train, appliquee au test suivant ; aucun choix sur le test.",
+   "features": "grille nested 24 configs, lag 0, convention f_{t+1}",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "nested",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "protocol": "nested",
+    "lag_funding": 0,
+    "train": 365,
+    "test": 90,
+    "embargo": 7,
+    "selection_days": 180,
+    "grid_full": true,
+    "grid": [
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 0,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     }
+    ]
+   },
+   "prev_hash": "8f8ed8ab3bc44dac750a1a22cbcb5ca2262c60716aa37dd6e98b7e79c70fce91",
+   "hash": "e12694d04d48145ed4af5b6928f1d8ead2f4e2d18ab6623d75ce5f6bbb6b6c4f"
+  },
+  {
+   "id": "A2-E32",
+   "hypothese": "Nested walk-forward restreint : min_age 90 impose par le diagnostic, grille 12 configs (window 3/7/14 x q 0.2/0.3 x vol_target none/0.20), selection sur 180 j du train.",
+   "features": "grille nested 12 configs (min_age 90 fixe), lag 0, convention f_{t+1}",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:05:00Z",
+   "famille": "nested",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "protocol": "nested",
+    "lag_funding": 0,
+    "train": 365,
+    "test": 90,
+    "embargo": 7,
+    "selection_days": 180,
+    "grid_full": false,
+    "grid": [
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 3,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 7,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.2,
+      "min_age": 90,
+      "vol_target": 0.2
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": null
+     },
+     {
+      "window": 14,
+      "quantile": 0.3,
+      "min_age": 90,
+      "vol_target": 0.2
+     }
+    ]
+   },
+   "prev_hash": "e12694d04d48145ed4af5b6928f1d8ead2f4e2d18ab6623d75ce5f6bbb6b6c4f",
+   "hash": "98cf1dd986955fa7269cc696b2d459bd0f817c5553ad66ff494d56e724dd2bf0"
+  },
+  {
+   "id": "A2-E33",
+   "hypothese": "Variante principale v2.1 : E19 (q30%, lag 0, age 90) + vol targeting 15 % ; E19 manque maxDD<0.25 de 8 bps (0.2508), la cible 15 % doit ramener le DD sous le seuil sans degrader le Sharpe.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + vol_target 0.15",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "risque-primaire",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "vol_target": 0.15
+   },
+   "prev_hash": "98cf1dd986955fa7269cc696b2d459bd0f817c5553ad66ff494d56e724dd2bf0",
+   "hash": "2d9d12f5eae563d6c08a03b5dc5dd601676ffeb548a4bcf3427a8997a01173d5"
+  },
+  {
+   "id": "A2-E34",
+   "hypothese": "E19 + vol targeting 20 %.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + vol_target 0.20",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "risque",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "vol_target": 0.2
+   },
+   "prev_hash": "2d9d12f5eae563d6c08a03b5dc5dd601676ffeb548a4bcf3427a8997a01173d5",
+   "hash": "1a9e7ffe6413126b3278c68552e8c9ebac387793d124016a757a5d222b11259d"
+  },
+  {
+   "id": "A2-E35",
+   "hypothese": "E19 + bande de no-trade 10 % (entree 30 %, sortie 40 %) : moins de frais, moins de turnover.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + band 0.10",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "turnover",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "band": 0.1
+   },
+   "prev_hash": "1a9e7ffe6413126b3278c68552e8c9ebac387793d124016a757a5d222b11259d",
+   "hash": "485b188464fd839f8d7f53ce24f2fbc3a0a8dc2d5e7e868c4f5f2803e197cc3a"
+  },
+  {
+   "id": "A2-E36",
+   "hypothese": "E19 + vol targeting 15 % + bande de no-trade 10 %.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + band 0.10 + vol_target 0.15",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "risque+turnover",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "band": 0.1,
+    "vol_target": 0.15
+   },
+   "prev_hash": "485b188464fd839f8d7f53ce24f2fbc3a0a8dc2d5e7e868c4f5f2803e197cc3a",
+   "hash": "078f15d2a034504453a416082543bb7d98bdd4b62259b0db10ad169a0db46c0f"
+  },
+  {
+   "id": "A2-E37",
+   "hypothese": "E19 + filtre squeeze |r7| > 50 %.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + squeeze_cap 0.5",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "squeeze",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "squeeze_cap": 0.5,
+    "squeeze_lookback": 7
+   },
+   "prev_hash": "078f15d2a034504453a416082543bb7d98bdd4b62259b0db10ad169a0db46c0f",
+   "hash": "69f1155adbc89e66da2fd2984a72c62685ba20c2e09650864a7276c2fa965b3b"
+  },
+  {
+   "id": "A2-E38",
+   "hypothese": "E19 + ponderation inverse-vol intra-jambe (q0.3, 15 noms par jambe).",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + invvol (vol30)",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "ponderation",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "invvol": true
+   },
+   "prev_hash": "69f1155adbc89e66da2fd2984a72c62685ba20c2e09650864a7276c2fa965b3b",
+   "hash": "336992482ae3b294a1ec85a11ea1e525be2a5427f95ae8782346c0374a874dcf"
+  },
+  {
+   "id": "A2-E39",
+   "hypothese": "E19 elargi a 40 % par jambe (20 noms) : diversification maximale du risque idiosyncratique.",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.4",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "breadth",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.4,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90
+   },
+   "prev_hash": "336992482ae3b294a1ec85a11ea1e525be2a5427f95ae8782346c0374a874dcf",
+   "hash": "f9b938b7428fd159dd4958fb0e5bcf843bad13768625c9e88051f42d4cf18473"
+  },
+  {
+   "id": "A2-E40",
+   "hypothese": "E19 + vol targeting 10 % (borne basse de la famille vol targeting de la variante principale).",
+   "features": "funding lisse 7j (lag 0) + min_age 90 + q0.3 + vol_target 0.10",
+   "modele": "regles cross-sectionnelles + overlay risque (parametres pre-enregistres)",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T03:35:00Z",
+   "famille": "risque",
+   "phase": "deep",
+   "params": {
+    "univers": "top50 volume quote median 30j, hist>=30j",
+    "proto": "walk-forward purge train365/test90/embargo7 ; OOS=union test",
+    "cout": "taker5bps+slippage1bp sur turnover ; funding realiste f_{t+1} facture",
+    "holdout": "exclu (ts <= 2026-05-31)",
+    "funding_convention": "next",
+    "scheme": "quantile",
+    "quantile": 0.3,
+    "rebal": 1,
+    "window": 7,
+    "lag_funding": 0,
+    "min_age": 90,
+    "vol_target": 0.1
+   },
+   "prev_hash": "f9b938b7428fd159dd4958fb0e5bcf843bad13768625c9e88051f42d4cf18473",
+   "hash": "dfd6748a42154a495e006f1dbac3f61cdd681ac069f16f7cf4ed6682e1c08438"
   }
  ]
 }
