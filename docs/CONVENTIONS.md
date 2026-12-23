@@ -55,7 +55,7 @@ Test obligatoire : **perturbation du futur → Δ = 0 exact**.
 - walk-forward purgé : train 2 ans / validation interne 3 mois / test 6 mois / embargo h barres ;
   folds chronologiques, OOS = union des fenêtres test ;
 - métriques : Sharpe (×√(252×bars/jour)), t, DSR (n_trials cumulés), maxDD, turnover, total ;
-- baselines : TSMOM_5j, TSMOM_20j, random_weights, equal-weight long ;
+- baselines : TSMOM_5j, TSMOM_20j (signe du rendement 5/20 j, quotidien, dollar-neutre), random_weights, equal-weight long ;
 - registre `registry/trials.jsonl` : chaîne SHA-256 (`preregister` avant évaluation, `verify_chain`).
 
 ## 5. Repro

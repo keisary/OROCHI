@@ -16,8 +16,8 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 | **M1** | Données | télécharger 1h ask + 4h bid/ask (25 instr.) ; QA | `data/panels/fx_1h.parquet`, `fx_4h.parquet`, `reports/DATA_QUALITY.md` | **G1** | ✅ fait (2026-12-23) |
 | **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | ✅ fait (2026-12-23) |
 | **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | ✅ fait (2026-12-23) |
-| **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | ⏭️ prochain |
-| **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | |
+| **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | ✅ fait (2026-12-23) |
+| **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | ⏭️ prochain |
 | **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | |
 | **M7** | **A3 — PPO-PF** | PPO portefeuille, exécution open_{t+1} | `approaches/a3_ppo_pf/`, `reports/A3-PPO-PF.json` | **G7** | |
 | **M8** | Hold-out (unique) | ouverture unique pour un survivant | `reports/HOLDOUT.json`, `reports/FINAL.md` | **G8** | |
@@ -83,7 +83,8 @@ Aucun candidat → hold-out jamais ouvert → bilan NO-GO final.
 - ✅ **M1** fait (2026-12-23) : 1h ask + 4h bid/ask téléchargés (25 instruments), panneaux `fx_1h` (1 856 977 lignes) et `fx_4h` (481 699 lignes, 2015→), `reports/DATA_QUALITY.md` : **G1 PASS** (paires ≥ 99 %, métaux 94,7–95,0 %, 0 spread ≤ 0, 0 doublon) ; 12 tests verts.
 - ✅ **M2** fait (2026-12-23) : `features/fx_features.py` — **96 features 1h / 100 features 4h** (6 familles), `docs/FEATURES.md`, 23 tests dont perturbation du futur (Δ = 0 exact) ; calcul 40 s (1h) + 10 s (4h) ; 35 tests verts ; **G2 PASS**.
 - ✅ **M3** fait (2026-12-23) : `labels/fx_labels.py` — 16 colonnes par TF (L1, L1cs, L3, L5 × 4 horizons) ; `data/labels/fx_{1h,4h}_labels.parquet` (11,2 s + 2,6 s) ; `docs/LABELS.md` ; 16 tests dont L3 vérifié cas par cas et purge/embargo ; 51 tests verts ; **G3 PASS**.
-- ➡️ **Prochaine action : M4 — Juge & baselines** (socle backtest/coûts/walk-forward/metrics/registre + S0).
+- ✅ **M4** fait (2026-12-23) : `socle/` (engine, costs, metrics DSR, walkforward purgé 9 folds, registre SHA-256) ; `tools/run_baselines.py` → `reports/S0-baselines.md|json` ; 24 tests socle ; 77 tests verts ; **G4 PASS**.
+- ➡️ **Prochaine action : M5 — A1 MHTN** (TCN multi-horizons, têtes L1/L3/L5, walk-forward purgé, ≤ 20 essais pré-enregistrés).
 
 ## Règles invariantes (rappel)
 

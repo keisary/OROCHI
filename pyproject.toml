@@ -24,6 +24,6 @@ ignore = [
     "PLR2004",  # magic values (constantes de fenêtres, tests)
     "C408",     # dict(...) lisible dans CFG
     "PLR0915", "PLR0913", "PLR0917", "PLR0912", "PLR0911",  # grande fonction de features
-    "RUF002",   # σ, − dans docstrings
+    "RUF001", "RUF002", "RUF003",   # σ, −, × : typographie française dans docstrings/commentaires
     "PLR0914",
 ]

@@ -6,8 +6,8 @@
 | M1 — Données | ✅ fait (2026-12-23) | `fx_1h` 1 856 977 l. · `fx_4h` 481 699 l. (2015→) ; `reports/DATA_QUALITY.md` G1 PASS ; 12 tests verts |
 | M2 — Features | ✅ fait (2026-12-23) | `features/fx_features.py` : 96 (1h) / 100 (4h) features ; `docs/FEATURES.md` ; 23 tests ; G2 PASS |
 | M3 — Labels | ✅ fait (2026-12-23) | `labels/fx_labels.py` : 16 cols (L1/L1cs/L3/L5) × 1h/4h ; 16 tests ; G3 PASS |
-| M4 — Juge & baselines | ⏭️ **prochaine** | socle backtest/coûts/walkforward/metrics/registre + S0 |
-| M5 — A1 MHTN | ⬜ | |
+| M4 — Juge & baselines | ✅ fait (2026-12-23) | `socle/` (5 modules) + `tools/run_baselines.py` + S0 ; 24 tests ; G4 PASS |
+| M5 — A1 MHTN | ⏭️ **prochaine** | TCN multi-horizons + têtes L1/L3/L5 |
 | M6 — A2 CGAT | ⬜ | |
 | M7 — A3 PPO-PF | ⬜ | |
 | M8 — Hold-out | ⬜ | |
@@ -27,3 +27,4 @@
 - 2026-12-23 — M2 : `features/fx_features.py` (6 familles, 96 features 1h / 100 features 4h), `data/features/fx_1h_features.parquet` (1 856 977 × 96, 40 s) et `fx_4h_features.parquet` (481 699 × 100, 10 s), `docs/FEATURES.md`, 23 tests (dont perturbation du futur) → **G2 PASS** (35 tests verts). Prochaine étape : M3.
 
 - 2026-12-23 — M3 : `labels/fx_labels.py` (L1, L1 cross-section, L3 triple-barrière k=1,5, L5 log-vol), `data/labels/fx_1h_labels.parquet` (1 856 977 × 16, 11,2 s) / `fx_4h_labels.parquet` (481 699 × 16, 2,6 s), `docs/LABELS.md`, 16 tests (L1/L5 recalculés, L3 cas par cas, purge/embargo, parquet) → **G3 PASS**.
+- 2026-12-23 — M4 : `socle/{config,costs,engine,metrics,walkforward,registry}.py` ; `tools/run_baselines.py` → `reports/S0-baselines.md|json` (S0 : tsmom_5j −1,58 / tsmom_20j −1,33 / random −4,15 / equal_weight −0,85 en 1h) ; `docs/JUDGE.md` ; 24 tests → **G4 PASS** (77 tests verts, ruff 0).
