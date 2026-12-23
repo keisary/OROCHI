@@ -81,7 +81,7 @@ non-baseline (0,176) en est à 1,3 ; E01 lui-même n'atteint pas 0,8.
 | XAUUSD | 1 499 | 9,3 | 0,92 | −0,3 | −0,03 | 2,51 | 8,8 |
 
 L'effet overnight est **massif et conforme à la littérature** (6-19 %/an bruts, Sharpe 0,43-0,92,
-intraday négatif sur 7 des 14 indices). Autres mesures brutes : corr 1re heure → dernière heure
+intraday négatif sur 8 des 14 indices). Autres mesures brutes : corr 1re heure → dernière heure
 ≈ −0,09 (USA500), −0,06 (USATECH), 0,00 (DEU) → **pas de momentum intraday à la Gao en 1h** ;
 corr(passé k h, 1 h suivante) ≈ |0,01| (k = 1-120 h, FX) ; autocorr overnight −0,10 à −0,17 ;
 corr(intraday t, overnight t+1) = −0,15 (USA500).

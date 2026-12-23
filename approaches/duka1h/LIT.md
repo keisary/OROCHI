@@ -117,12 +117,13 @@ robuste ; c'est le maillon faible de ce chantier.
     ~15 h/jour jusqu'en 2018 puis ~23 h/jour en 2019-2020 (changement de plage de
     cotation à documenter).
   - Décomposition **brute** overnight/intraday sur indices (fenêtre de séance
-    locale, DEV) : overnight annualisé positif et souvent > intraday — USA500
-    +6,1 %/an (Sharpe 0,48) vs intraday +5,7 % (0,44) ; USATECH +12,0 (0,88) vs
-    +9,0 (0,56) ; DEU +11,9 (0,90) vs −4,3 (−0,28) ; ESP +11,7 (0,88) vs −13,4
-    (−0,85) ; USSC2000 (2019-2020 seulement) +16,9 (0,81) vs −5,8 (−0,28).
-    Le spread médian DEV des indices est de 1,5-5,4 bps → 2 jambes/jour coûtent
-    ≈ 6-14 %/an : la prime overnight brute est **presque entièrement absorbée**.
+    locale, DEV, séances complètes) : overnight annualisé positif et souvent >
+    intraday — USA500 +6,1 %/an (Sharpe 0,48) vs intraday +5,6 % (0,43) ; USATECH
+    +12,0 (0,88) vs +8,8 (0,55) ; DEU +11,8 (0,90) vs −4,4 (−0,28) ; ESP +12,1
+    (0,90) vs −13,9 (−0,88) ; USSC2000 (2019-2020) +14,4 (0,69) vs −3,4 (−0,16) ;
+    intraday négatif sur 8 des 14 indices.
+    Le spread médian DEV des indices est de 1,5-7,6 bps → 2 jambes/jour coûtent
+    ≈ 6-22 %/an : la prime overnight brute est **presque entièrement absorbée**.
   - **Gao et al. en 1h** : corrélation premier-heure (09:00-10:00 ET) → dernière
     heure (15:00-16:00 ET) ≈ −0,09 (USA500), −0,06 (USATECH), 0,00 (DEU) — pas
     de momentum intraday détectable à cette résolution.
