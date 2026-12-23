@@ -75,7 +75,7 @@ Dtype : float32. Clé : (`ts`, `symbol`).
 `hod_sin`, `hod_cos` (sin/cos 2π·heure/24) ; `dow_1..dow_4` (lun–jeu, ven = réf) ;
 `sess_asia` (22–07 h UTC), `sess_london` (07–16), `sess_ny` (12–22), `sess_overlap` (12–16) ;
 `hours_from_week_open` (0 = dim 21:00 UTC), `hours_to_week_close` (120 − hwo) ;
-`is_last_bar_week` (vendredi 21 h), `is_first_bar_week` (dim ≥ 21 h), `is_rollover` (21 h), `month_end_flag`.
+`is_last_bar_week` (vendredi ≥ 20 h UTC — clôture été/hiver), `is_first_bar_week` (dim ≥ 21 h), `is_rollover` (21 h), `month_end_flag`.
 
 ## Famille 5 — Cross-section & force des devises (19)
 

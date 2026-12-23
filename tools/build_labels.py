@@ -3,12 +3,13 @@
 
 Usage : "$PY" tools/build_labels.py
 """
+
 from __future__ import annotations
 
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from labels.fx_labels import LABEL_H, SIGMA_W, build_labels  # noqa: E402
+from labels.fx_labels import LABEL_H, build_labels  # noqa: E402
 
 PANELS = ROOT / "data" / "panels"
 OUT = ROOT / "data" / "labels"
@@ -27,7 +28,7 @@ REPORTS = ROOT / "reports"
 
 def stats_tf(f: pd.DataFrame, tf: str) -> dict:
     hs = LABEL_H[tf]
-    out = {"rows": int(len(f)), "symbols": int(f["symbol"].nunique()), "horizons": {}}
+    out = {"rows": len(f), "symbols": int(f["symbol"].nunique()), "horizons": {}}
     for h in hs:
         l3 = f[f"l3_{h}"]
         vc = l3.value_counts(dropna=False)
@@ -50,7 +51,7 @@ def stats_tf(f: pd.DataFrame, tf: str) -> dict:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(exist_ok=True)
-    summary = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    summary = {"generated_utc": datetime.now(UTC).isoformat(timespec="seconds")}
     for tf in ("1h", "4h"):
         panel = pd.read_parquet(PANELS / f"fx_{tf}.parquet")
         t0 = time.time()
@@ -63,10 +64,21 @@ def main() -> int:
         st["size_mb"] = round(path.stat().st_size / 1e6, 1)
         st["n_cols"] = int(lab.shape[1])
         summary[tf] = st
-        print(f"{tf}: {len(lab):,} lignes, {lab.shape[1]-2} colonnes, {dt:.1f}s, {st['size_mb']} Mo")
+        print(f"{tf}: {len(lab):,} lignes, {lab.shape[1] - 2} colonnes, {dt:.1f}s, {st['size_mb']} Mo")
         for h, v in st["horizons"].items():
-            print("  h=", h, "l3 up/down/0/nan =", v["l3_up"], v["l3_down"], v["l3_zero"], v["l3_nan"],
-                  "| l1 std", v["l1_std"], "| l5 mean", v["l5_mean"])
+            print(
+                "  h=",
+                h,
+                "l3 up/down/0/nan =",
+                v["l3_up"],
+                v["l3_down"],
+                v["l3_zero"],
+                v["l3_nan"],
+                "| l1 std",
+                v["l1_std"],
+                "| l5 mean",
+                v["l5_mean"],
+            )
     (REPORTS / "LABELS_STATS.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     return 0
 

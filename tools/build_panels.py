@@ -12,27 +12,49 @@ Période pré-enregistrée : ts <= 2026-12-18 23:59:59 UTC (fin de la période)
 
 Usage : PY="...python-3.14.9..."; "$PY" tools/build_panels.py
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DUKA = Path("D:/SKULD/data/bars")
 OUT_DIR = ROOT / "data" / "panels"
-START = pd.Timestamp("2015-01-01 00:00:00", tz="UTC")   # 4h Dukascopy avant 2015 = degrade (zero-range massif) -> ecarte
+# 4h Dukascopy avant 2015 = degrade (zero-range massif, 15-24 instruments) -> ecarte
+START = pd.Timestamp("2015-01-01 00:00:00", tz="UTC")
 END = pd.Timestamp("2026-12-18 23:59:59", tz="UTC")
 
 CODES = [
-    "EUR-USD", "USD-JPY", "GBP-USD", "EUR-JPY", "USD-CHF", "EUR-CHF", "USD-CAD",
-    "GBP-JPY", "AUD-USD", "EUR-GBP", "EUR-AUD", "AUD-JPY", "EUR-CAD", "NZD-USD",
-    "CHF-JPY", "CAD-JPY", "USD-SGD", "GBP-CHF", "GBP-AUD", "GBP-CAD", "AUD-CAD",
-    "AUD-NZD", "EUR-NZD", "XAU-USD", "XAG-USD",
+    "EUR-USD",
+    "USD-JPY",
+    "GBP-USD",
+    "EUR-JPY",
+    "USD-CHF",
+    "EUR-CHF",
+    "USD-CAD",
+    "GBP-JPY",
+    "AUD-USD",
+    "EUR-GBP",
+    "EUR-AUD",
+    "AUD-JPY",
+    "EUR-CAD",
+    "NZD-USD",
+    "CHF-JPY",
+    "CAD-JPY",
+    "USD-SGD",
+    "GBP-CHF",
+    "GBP-AUD",
+    "GBP-CAD",
+    "AUD-CAD",
+    "AUD-NZD",
+    "EUR-NZD",
+    "XAU-USD",
+    "XAG-USD",
 ]
 
 
@@ -67,8 +89,9 @@ def build_one(tf: str, code: str) -> tuple[pd.DataFrame, int] | None:
     n_bad = int((out["spread"] <= 0).sum())
     out = out[out["spread"] > 0]
     out = out.reset_index().rename(columns={"index": "ts"})
-    return out[["ts", "symbol", "open", "high", "low", "close", "volume",
-                "bid_close", "ask_close", "spread", "spread_bps"]], n_bad
+    return out[
+        ["ts", "symbol", "open", "high", "low", "close", "volume", "bid_close", "ask_close", "spread", "spread_bps"]
+    ], n_bad
 
 
 def build(tf: str) -> tuple[pd.DataFrame, dict]:
@@ -80,8 +103,12 @@ def build(tf: str) -> tuple[pd.DataFrame, dict]:
             continue
         d, nb = res
         parts.append(d)
-        per[code] = {"rows": int(len(d)), "first": str(d["ts"].min()),
-                     "last": str(d["ts"].max()), "dropped_spread_nonpos": nb}
+        per[code] = {
+            "rows": len(d),
+            "first": str(d["ts"].min()),
+            "last": str(d["ts"].max()),
+            "dropped_spread_nonpos": nb,
+        }
     panel = pd.concat(parts, ignore_index=True)
     panel = panel.sort_values(["ts", "symbol"]).reset_index(drop=True)
     return panel, per
@@ -92,16 +119,22 @@ def main(argv=None) -> int:
     ap.add_argument("--tf", nargs="+", default=["1h", "4h"])
     args = ap.parse_args(argv)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    manifest = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "source": "Dukascopy via SKULD bars (bid+ask)", "end": str(END),
-                "panels": {}}
+    manifest = {
+        "generated_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "source": "Dukascopy via SKULD bars (bid+ask)",
+        "end": str(END),
+        "panels": {},
+    }
     for tf in args.tf:
         panel, per = build(tf)
         path = OUT_DIR / f"fx_{tf}.parquet"
         panel.to_parquet(path, index=False)
-        manifest["panels"][f"fx_{tf}"] = {"path": str(path), "rows": int(len(panel)),
-                                           "symbols": int(panel["symbol"].nunique()),
-                                           "per_code": per}
+        manifest["panels"][f"fx_{tf}"] = {
+            "path": str(path),
+            "rows": len(panel),
+            "symbols": int(panel["symbol"].nunique()),
+            "per_code": per,
+        }
         print(f"{tf}: {len(panel):,} lignes, {panel['symbol'].nunique()} symboles -> {path}")
     (OUT_DIR / "MANIFEST_FX.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     return 0

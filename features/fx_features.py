@@ -8,6 +8,7 @@ Familles :
   3. microstructure              4. temps / session
   5. cross-section & devises     6. multi-échelle 1h -> 4h (4h uniquement)
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -24,10 +25,23 @@ CFG: dict[str, dict] = {
         ma_ws=(24, 96, 168, 720),
         boll_ws=(24, 96, 168),
         vol_ws=(12, 24, 48, 96, 168),
-        sigma_w=96, atr_w=24, pk_ws=(24, 168), range_ws=(24, 168), mom_w=96,
-        vov_w=720, volz_w=6240, vol_ratio=(24, 168),
-        spread_med_w=24, spread_z_w=168, tv_w=168, rsi_w=14, ma_slope_div=4,
-        cs_ks=(4, 24, 168), strength_ks=(24, 168), beta_w=168, corr_w=168,
+        sigma_w=96,
+        atr_w=24,
+        pk_ws=(24, 168),
+        range_ws=(24, 168),
+        mom_w=96,
+        vov_w=720,
+        volz_w=6240,
+        vol_ratio=(24, 168),
+        spread_med_w=24,
+        spread_z_w=168,
+        tv_w=168,
+        rsi_w=14,
+        ma_slope_div=4,
+        cs_ks=(4, 24, 168),
+        strength_ks=(24, 168),
+        beta_w=168,
+        corr_w=168,
     ),
     "4h": dict(
         ret_ks=(1, 2, 3, 6, 12, 18, 42, 84, 180),
@@ -35,10 +49,23 @@ CFG: dict[str, dict] = {
         ma_ws=(6, 24, 42, 180),
         boll_ws=(6, 24, 42),
         vol_ws=(3, 6, 12, 24, 42),
-        sigma_w=24, atr_w=6, pk_ws=(6, 42), range_ws=(6, 42), mom_w=24,
-        vov_w=180, volz_w=1560, vol_ratio=(6, 42),
-        spread_med_w=6, spread_z_w=42, tv_w=42, rsi_w=14, ma_slope_div=4,
-        cs_ks=(1, 6, 42), strength_ks=(6, 42), beta_w=42, corr_w=42,
+        sigma_w=24,
+        atr_w=6,
+        pk_ws=(6, 42),
+        range_ws=(6, 42),
+        mom_w=24,
+        vov_w=180,
+        volz_w=1560,
+        vol_ratio=(6, 42),
+        spread_med_w=6,
+        spread_z_w=42,
+        tv_w=42,
+        rsi_w=14,
+        ma_slope_div=4,
+        cs_ks=(1, 6, 42),
+        strength_ks=(6, 42),
+        beta_w=42,
+        corr_w=42,
     ),
 }
 
@@ -50,10 +77,10 @@ def _per_symbol(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     g = g.sort_values("ts").reset_index(drop=True)
     o = g["open"].astype(float).to_numpy()
     h = g["high"].astype(float).to_numpy()
-    l = g["low"].astype(float).to_numpy()
+    lo = g["low"].astype(float).to_numpy()
     c = g["close"].astype(float).to_numpy()
     v = g["volume"].astype(float).to_numpy()
-    o, h, l, c, v = (pd.Series(x) for x in (o, h, l, c, v))
+    o, h, lo, c, v = (pd.Series(x) for x in (o, h, lo, c, v))
 
     out: dict[str, pd.Series] = {}
     ret1 = c.pct_change(fill_method=None)
@@ -81,7 +108,9 @@ def _per_symbol(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     dn = (-d).clip(lower=0.0)
     ag = up.ewm(alpha=1.0 / cfg["rsi_w"], adjust=False, min_periods=cfg["rsi_w"]).mean()
     al = dn.ewm(alpha=1.0 / cfg["rsi_w"], adjust=False, min_periods=cfg["rsi_w"]).mean()
-    out["rsi_14"] = 100.0 - 100.0 / (1.0 + ag / al.replace(0.0, np.nan))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rs = ag / al
+    out["rsi_14"] = 100.0 - 100.0 / (1.0 + rs)  # al == 0 -> rs = inf -> RSI = 100
 
     # --- 2. volatilité / range
     for W in cfg["vol_ws"]:
@@ -89,9 +118,9 @@ def _per_symbol(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     a, b = cfg["vol_ratio"]
     out["vol_ratio"] = out[f"vol_{a}"] / out[f"vol_{b}"]
     pc = c.shift(1)
-    tr = pd.concat([h - l, (h - pc).abs(), (l - pc).abs()], axis=1).max(axis=1)
+    tr = pd.concat([h - lo, (h - pc).abs(), (lo - pc).abs()], axis=1).max(axis=1)
     out["atr_norm"] = tr.rolling(cfg["atr_w"], min_periods=cfg["atr_w"]).mean() / c
-    hl = np.log(h / l) ** 2
+    hl = np.log(h / lo) ** 2
     oc = np.log(c / o) ** 2
     for W in cfg["pk_ws"]:
         out[f"parkinson_{W}"] = np.sqrt(hl.rolling(W, min_periods=W).mean() / (4.0 * LN2))
@@ -101,8 +130,8 @@ def _per_symbol(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out["kurt_W"] = ret1.rolling(cfg["mom_w"], min_periods=cfg["mom_w"]).kurt()
     out["tail_max_W"] = ret1.abs().rolling(cfg["mom_w"], min_periods=cfg["mom_w"]).max()
     for W in cfg["range_ws"]:
-        out[f"range_{W}"] = (h.rolling(W, min_periods=W).max() - l.rolling(W, min_periods=W).min()) / c
-    out["bar_range"] = (h - l) / c
+        out[f"range_{W}"] = (h.rolling(W, min_periods=W).max() - lo.rolling(W, min_periods=W).min()) / c
+    out["bar_range"] = (h - lo) / c
     out["gap"] = o / c.shift(1) - 1.0
     v_short = out[f"vol_{a}"]
     out["vol_of_vol"] = v_short.rolling(cfg["vov_w"], min_periods=cfg["vov_w"]).std()
@@ -120,11 +149,12 @@ def _per_symbol(g: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     lv = np.log1p(v)
     out["ticks"] = lv
     out["tickvol_z"] = (lv - lv.rolling(cfg["tv_w"], min_periods=cfg["tv_w"]).mean()) / lv.rolling(
-        cfg["tv_w"], min_periods=cfg["tv_w"]).std()
+        cfg["tv_w"], min_periods=cfg["tv_w"]
+    ).std()
     out["tickvol_rel"] = v / v.rolling(cfg["tv_w"], min_periods=cfg["tv_w"]).mean()
     vv = v.replace(0.0, np.nan)
     out["amihud"] = ret1.abs() / vv
-    out["kyle"] = (h - l) / np.sqrt(vv)
+    out["kyle"] = (h - lo) / np.sqrt(vv)
     out["spread_vol_corr"] = sp.rolling(cfg["tv_w"], min_periods=cfg["tv_w"]).corr(ret1.abs())
 
     res = pd.DataFrame(out)
@@ -152,10 +182,10 @@ def _time_features(ts: pd.Series) -> pd.DataFrame:
     hwo = ((dow + 1) % 7) * 24 + hour - 21.0  # 0 = dimanche 21:00 UTC
     out["hours_from_week_open"] = hwo.astype(float)
     out["hours_to_week_close"] = (120.0 - hwo).astype(float)
-    out["is_last_bar_week"] = ((dow == 4) & (hour == 21)).astype(float)
+    out["is_last_bar_week"] = ((dow == 4) & (hour >= 20)).astype(float)
     out["is_first_bar_week"] = ((dow == 6) & (hour >= 21)).astype(float)
     out["is_rollover"] = (hour == 21).astype(float)
-    per = pd.Series(t).dt.to_period("M")
+    per = pd.Series(t).dt.tz_localize(None).dt.to_period("M")
     last_of_month = pd.Series(t).groupby(per).transform("max")
     out["month_end_flag"] = (pd.Series(t).to_numpy() == last_of_month.to_numpy()).astype(float)
     return out
@@ -198,8 +228,7 @@ def _cross_section(long: pd.DataFrame, cfg: dict) -> pd.DataFrame:
                 frames.append(wfx[base_c])
             if quote_c:
                 frames.append(-wfx[quote_c])
-            strength[ccy] = (pd.concat(frames, axis=1).mean(axis=1) if frames
-                             else pd.Series(np.nan, index=wfx.index))
+            strength[ccy] = pd.concat(frames, axis=1).mean(axis=1) if frames else pd.Series(np.nan, index=wfx.index)
         S = pd.DataFrame(strength)  # ts x 8
         out[f"usd_strength_{k}"] = S["USD"].reindex(idx.index.get_level_values(0)).to_numpy()
 
@@ -213,8 +242,7 @@ def _cross_section(long: pd.DataFrame, cfg: dict) -> pd.DataFrame:
 
     # beta cross-section & corrélation à l'or (par symbole, sur sa propre séquence -> robuste aux trous)
     mkt = long.groupby("ts")["ret_1"].mean()
-    xau = (long.loc[long["symbol"] == "XAUUSD", ["ts", "ret_1"]]
-           .set_index("ts")["ret_1"].dropna())
+    xau = long.loc[long["symbol"] == "XAUUSD", ["ts", "ret_1"]].set_index("ts")["ret_1"].dropna()
     w = cfg["beta_w"]
     beta = pd.Series(index=long.index, dtype=float)
     corr = pd.Series(index=long.index, dtype=float)
@@ -255,8 +283,7 @@ def _multiscale(panel_1h: pd.DataFrame) -> pd.DataFrame:
     agg["h1_volume_share"] = agg["v_last"] / agg["v_sum"].replace(0, np.nan)
     agg["h1_session"] = (agg["ts_last"].dt.hour // 6).astype(float)
     agg = agg.rename(columns={"bucket": "ts"})
-    cols = ["ts", "symbol", "h1_ret_max", "h1_ret_min", "h1_vol", "h1_close_pos",
-            "h1_volume_share", "h1_session"]
+    cols = ["ts", "symbol", "h1_ret_max", "h1_ret_min", "h1_vol", "h1_close_pos", "h1_volume_share", "h1_session"]
     return agg[cols]
 
 
@@ -264,7 +291,10 @@ def _multiscale(panel_1h: pd.DataFrame) -> pd.DataFrame:
 #  Assemblage
 # --------------------------------------------------------------------------- #
 def build_features(panel: pd.DataFrame, tf: str, panel_1h: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Construit toutes les features d'un TF. panel : colonnes ts, symbol, open, high, low, close, volume, spread_bps."""
+    """Construit toutes les features d'un TF.
+
+    panel : colonnes ts, symbol, open, high, low, close, volume, spread_bps.
+    """
     if tf not in CFG:
         raise ValueError(f"tf inconnu: {tf}")
     cfg = CFG[tf]
@@ -287,4 +317,3 @@ def build_features(panel: pd.DataFrame, tf: str, panel_1h: pd.DataFrame | None =
     feat_cols = [c for c in long.columns if c not in ("ts", "symbol")]
     long[feat_cols] = long[feat_cols].astype(np.float32)
     return long
-

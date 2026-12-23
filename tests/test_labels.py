@@ -1,14 +1,13 @@
 """Tests des labels FX (phase M3 — porte G3)."""
+
 from __future__ import annotations
 
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 
-from labels.fx_labels import (LABEL_H, K_BARRIER, build_labels, purge_last_train_pos,
-                              purge_train_mask)
+from labels.fx_labels import K_BARRIER, LABEL_H, build_labels, purge_last_train_pos, purge_train_mask
 
 ROOT = Path(__file__).resolve().parents[1]
 PANELS = ROOT / "data" / "panels"
@@ -22,8 +21,9 @@ def _toy(n: int = 80, seed: int = 0, sigma: float = 0.002):
     hi = c * (1 + rng.uniform(0, 0.0015, n))
     lo = c * (1 - rng.uniform(0, 0.0015, n))
     ts = pd.date_range("2020-01-01", periods=n, freq="h", tz="UTC")
-    return pd.DataFrame({"ts": ts, "symbol": "EURUSD", "close": c, "high": hi, "low": lo,
-                         "open": c, "volume": 1.0, "spread_bps": 0.3})
+    return pd.DataFrame(
+        {"ts": ts, "symbol": "EURUSD", "close": c, "high": hi, "low": lo, "open": c, "volume": 1.0, "spread_bps": 0.3}
+    )
 
 
 def _manual_sigma(c: np.ndarray, w: int) -> np.ndarray:
@@ -102,7 +102,9 @@ def test_l3_matches_case_by_case():
     for seed in (0, 1, 2):
         toy = _toy(120, seed=seed, sigma=0.003)
         lab = build_labels(toy, "1h", hs=(1, 2, 4), sigma_w=5)
-        c = toy["close"].to_numpy(); hi = toy["high"].to_numpy(); lo = toy["low"].to_numpy()
+        c = toy["close"].to_numpy()
+        hi = toy["high"].to_numpy()
+        lo = toy["low"].to_numpy()
         s = _manual_sigma(c, 5)
         for h in (1, 2, 4):
             exp = _expected_l3(c, hi, lo, s, h)
@@ -133,8 +135,9 @@ def test_l3_ambiguous_bar_is_zero():
     df.loc[20, "low"] = c[19] * 0.5
     lab = build_labels(df, "1h", hs=(1,), sigma_w=5)
     i = 19
-    # si validé : le label doit être 0 (ambigu)
-    assert pd.isna(lab["l3_1"].iloc[i]) or lab["l3_1"].iloc[i] == 0.0
+    # sigma valide à i=19 (warm-up 5) -> le label doit être exactement 0 (ambigu)
+    assert not pd.isna(lab["l1_1"].iloc[i])
+    assert lab["l3_1"].iloc[i] == 0.0
 
 
 def test_l5_formula():
@@ -148,7 +151,7 @@ def test_l5_formula():
         for j in range(1, h + 1):
             sh = np.full(len(c), np.nan)
             sh[: len(c) - j] = ret1[j:]
-            acc += sh ** 2
+            acc += sh**2
         exp = np.log(np.sqrt(acc / h))
         assert np.allclose(lab[f"l5_{h}"].to_numpy(), exp, atol=1e-12, equal_nan=True)
 
@@ -170,8 +173,9 @@ def test_warmup_nan():
 
 def test_l1cs_zero_mean_per_date():
     p = pd.read_parquet(PANELS / "fx_1h.parquet")
-    p = p[(p["ts"] >= pd.Timestamp("2015-01-01", tz="UTC")) &
-          (p["ts"] < pd.Timestamp("2015-02-01", tz="UTC"))].reset_index(drop=True)
+    p = p[
+        (p["ts"] >= pd.Timestamp("2015-01-01", tz="UTC")) & (p["ts"] < pd.Timestamp("2015-02-01", tz="UTC"))
+    ].reset_index(drop=True)
     lab = build_labels(p, "1h")
     d = lab.dropna(subset=["l1cs_24"]).groupby("ts")["l1cs_24"].mean()
     assert np.allclose(d.to_numpy(), 0.0, atol=1e-6)
@@ -228,7 +232,7 @@ def test_full_parquet_distribution():
     share = vc / len(lab)
     assert share.get(1.0, 0) > 0.05 and share.get(-1.0, 0) > 0.05
     assert abs(share.get(1.0, 0) - share.get(-1.0, 0)) < 0.02
-    assert share[np.nan] if np.nan in share.index else True
+    assert share.get(np.nan, 0.0) < 0.02
     assert lab["l1_24"].isna().mean() < 0.02
     assert lab["l5_24"].isna().mean() < 0.02
     assert lab["l1_24"].std() > 1.0

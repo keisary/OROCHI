@@ -1,9 +1,9 @@
 {
- "generated_utc": "2026-12-23T18:24:31+00:00",
+ "generated_utc": "2026-12-23T18:56:03+00:00",
  "1h": {
   "rows": 1856977,
   "n_features": 96,
-  "seconds": 40.2,
+  "seconds": 30.0,
   "size_mb": 545.5,
   "nan_share_overall": 0.0052,
   "nan_top": {
@@ -20,7 +20,7 @@
  "4h": {
   "rows": 481699,
   "n_features": 100,
-  "seconds": 9.7,
+  "seconds": 8.4,
   "size_mb": 164.4,
   "nan_share_overall": 0.0051,
   "nan_top": {

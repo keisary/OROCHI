@@ -1,4 +1,5 @@
 """Tests des features FX (phase M2 — porte G2)."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from features.fx_features import CFG, CURRENCIES, METALS, build_features
+from features.fx_features import CFG, METALS, build_features
 
 ROOT = Path(__file__).resolve().parents[1]
 PANELS = ROOT / "data" / "panels"
@@ -35,10 +36,27 @@ def test_feature_count_1h(sub_feat):
 
 def test_columns_present(sub_feat):
     cols = set(sub_feat.columns)
-    for c in ("ret_1", "ret_720", "mom_sharpe_24", "ma_gap_24", "boll_z_168", "rsi_14",
-              "vol_96", "parkinson_168", "gk_24", "spread_bps", "tickvol_z", "amihud",
-              "hod_sin", "sess_london", "cs_rank_ret_24", "usd_strength_24",
-              "strength_diff_168", "beta_cs", "corr_xau"):
+    for c in (
+        "ret_1",
+        "ret_720",
+        "mom_sharpe_24",
+        "ma_gap_24",
+        "boll_z_168",
+        "rsi_14",
+        "vol_96",
+        "parkinson_168",
+        "gk_24",
+        "spread_bps",
+        "tickvol_z",
+        "amihud",
+        "hod_sin",
+        "sess_london",
+        "cs_rank_ret_24",
+        "usd_strength_24",
+        "strength_diff_168",
+        "beta_cs",
+        "corr_xau",
+    ):
         assert c in cols, c
 
 
@@ -46,15 +64,13 @@ def test_4h_has_multiscale_and_1h_not(sub_feat):
     assert "h1_ret_max" not in sub_feat.columns
     ms = {"h1_ret_max", "h1_ret_min", "h1_vol", "h1_close_pos", "h1_volume_share", "h1_session"}
     d4 = pd.read_parquet(PANELS / "fx_4h.parquet")
-    d4 = d4[(d4["ts"] >= pd.Timestamp("2020-01-01", tz="UTC")) &
-            (d4["ts"] < pd.Timestamp("2020-04-01", tz="UTC"))].reset_index(drop=True)
-    d1 = d4["ts"]
-    sel = []
-    for t in d1.unique():
-        sel.append((pd.Timestamp(t) - pd.Timedelta(hours=4), pd.Timestamp(t)))
+    d4 = d4[
+        (d4["ts"] >= pd.Timestamp("2020-01-01", tz="UTC")) & (d4["ts"] < pd.Timestamp("2020-04-01", tz="UTC"))
+    ].reset_index(drop=True)
     p1 = pd.read_parquet(PANELS / "fx_1h.parquet")
-    p1 = p1[(p1["ts"] >= pd.Timestamp("2019-12-20", tz="UTC")) &
-            (p1["ts"] < pd.Timestamp("2020-04-01", tz="UTC"))].reset_index(drop=True)
+    p1 = p1[
+        (p1["ts"] >= pd.Timestamp("2019-12-20", tz="UTC")) & (p1["ts"] < pd.Timestamp("2020-04-01", tz="UTC"))
+    ].reset_index(drop=True)
     f4 = build_features(d4, "4h", panel_1h=p1)
     assert ms.issubset(set(f4.columns))
     assert f4.shape[1] - 2 == 100
@@ -104,10 +120,9 @@ def test_vols_nonnegative(sub_feat):
 
 def test_vol_ratio_identity(sub_feat):
     a, b = CFG["1h"]["vol_ratio"]
-    x = sub_feat[["vol_24", "vol_168"]] if (a == 24 and b == 168) else None
-    assert x is not None
-    m = x.dropna()
-    assert np.allclose(sub_feat.loc[m.index, "vol_ratio"], m["vol_24"] / m["vol_168"], rtol=1e-5)
+    m = sub_feat[[f"vol_{a}", f"vol_{b}"]].dropna()
+    assert len(m) > 0
+    assert np.allclose(sub_feat.loc[m.index, "vol_ratio"], m[f"vol_{a}"] / m[f"vol_{b}"], rtol=1e-5)
 
 
 # ---------------------------------------------------------------- cross-section
@@ -143,9 +158,11 @@ def test_usd_strength_definition(sub_feat):
         if s in METALS or len(s) != 6:
             continue
         if s.startswith("USD"):
-            usd += r["ret_24"]; n += 1
+            usd += r["ret_24"]
+            n += 1
         elif s.endswith("USD"):
-            usd -= r["ret_24"]; n += 1
+            usd -= r["ret_24"]
+            n += 1
     exp = usd / n
     got = row["usd_strength_24"].iloc[0]
     assert abs(got - exp) < 1e-4
@@ -225,3 +242,50 @@ def test_feature_parquet_schema():
     assert f["symbol"].nunique() == 25
     assert str(f["ret_1"].dtype) == "float32"
     assert not f.duplicated(["ts", "symbol"]).any()
+
+
+def test_rsi_all_up_is_100():
+    """Série strictement croissante : aucune perte -> RSI = 100 (et non NaN)."""
+    n = 40
+    c = 100 * 1.001 ** np.arange(n)
+    ts = pd.date_range("2020-01-01", periods=n, freq="h", tz="UTC")
+    df = pd.DataFrame(
+        {
+            "ts": ts,
+            "symbol": "EURUSD",
+            "close": c,
+            "high": c * 1.001,
+            "low": c * 0.999,
+            "open": c,
+            "volume": 1.0,
+            "spread_bps": 0.3,
+        }
+    )
+    f = build_features(df, "1h")
+    x = f["rsi_14"].iloc[20:]
+    assert x.notna().all()
+    assert np.allclose(x.to_numpy(), 100.0)
+
+
+def test_multiscale_matches_manual():
+    """Les features h1_* d'une barre 4h = agrégat exact des 4 barres 1h du bucket."""
+    d4 = pd.read_parquet(PANELS / "fx_4h.parquet")
+    d4 = d4[
+        (d4["ts"] >= pd.Timestamp("2020-01-01", tz="UTC")) & (d4["ts"] < pd.Timestamp("2020-02-01", tz="UTC"))
+    ].reset_index(drop=True)
+    p1 = pd.read_parquet(PANELS / "fx_1h.parquet")
+    p1 = p1[
+        (p1["ts"] >= pd.Timestamp("2019-12-01", tz="UTC")) & (p1["ts"] < pd.Timestamp("2020-02-01", tz="UTC"))
+    ].reset_index(drop=True)
+    f4 = build_features(d4, "4h", panel_1h=p1)
+    ts0 = pd.Timestamp("2020-01-15 08:00", tz="UTC")
+    a = p1[p1["symbol"] == "EURUSD"].sort_values("ts").reset_index(drop=True)
+    a["ret1"] = a["close"].pct_change(fill_method=None)
+    b = a[(a["ts"] >= ts0) & (a["ts"] < ts0 + pd.Timedelta(hours=4))]
+    assert len(b) == 4
+    row = f4[(f4["symbol"] == "EURUSD") & (f4["ts"] == ts0)].iloc[0]
+    assert abs(row["h1_ret_max"] - b["ret1"].max()) < 1e-6
+    assert abs(row["h1_ret_min"] - b["ret1"].min()) < 1e-6
+    assert abs(row["h1_vol"] - b["ret1"].std()) < 1e-6
+    assert abs(row["h1_volume_share"] - b["volume"].iloc[-1] / b["volume"].sum()) < 1e-6
+    assert row["h1_session"] == b["ts"].iloc[-1].hour // 6

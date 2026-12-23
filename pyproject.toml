@@ -12,3 +12,18 @@ markers = [
     "network: tests qui touchent le reseau (deselectionnes par defaut avec -m 'not network')",
     "data: tests qui lisent des donnees locales volumineuses",
 ]
+
+
+[tool.ruff]
+line-length = 120
+exclude = ["archive"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "SIM", "I", "UP", "RUF", "C4", "PL"]
+ignore = [
+    "PLR2004",  # magic values (constantes de fenêtres, tests)
+    "C408",     # dict(...) lisible dans CFG
+    "PLR0915", "PLR0913", "PLR0917", "PLR0912", "PLR0911",  # grande fonction de features
+    "RUF002",   # σ, − dans docstrings
+    "PLR0914",
+]

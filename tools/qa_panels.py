@@ -9,12 +9,12 @@ Critères de la porte G1 :
 
 Usage : "$PY" tools/qa_panels.py
 """
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,17 +29,25 @@ def qa_tf(tf: str) -> dict:
     df["ts"] = pd.to_datetime(df["ts"], utc=True)
     grid = pd.DatetimeIndex(sorted(df["ts"].unique()))
     grid_dev = grid[grid <= DEV_END]
-    out = {"tf": tf, "rows": int(len(df)), "symbols": int(df["symbol"].nunique()),
-           "first": str(df["ts"].min()), "last": str(df["ts"].max()),
-           "dupes": int(df.duplicated(["ts", "symbol"]).sum()), "per": {}}
+    out = {
+        "tf": tf,
+        "rows": len(df),
+        "symbols": int(df["symbol"].nunique()),
+        "first": str(df["ts"].min()),
+        "last": str(df["ts"].max()),
+        "dupes": int(df.duplicated(["ts", "symbol"]).sum()),
+        "per": {},
+    }
     for sym, g in df.groupby("symbol"):
         dev = g[g["ts"] <= DEV_END]
         exp = len(grid_dev[(grid_dev >= dev["ts"].min()) & (grid_dev <= dev["ts"].max())]) if len(dev) else 0
         gaps = g["ts"].diff().dt.total_seconds().div(3600).dropna()
         out["per"][sym] = {
-            "rows": int(len(g)), "rows_dev": int(len(dev)),
+            "rows": len(g),
+            "rows_dev": len(dev),
             "rows_holdout": int((g["ts"] > DEV_END).sum()),
-            "first": str(g["ts"].min()), "last": str(g["ts"].max()),
+            "first": str(g["ts"].min()),
+            "last": str(g["ts"].max()),
             "coverage_dev": round(len(dev) / exp, 4) if exp else None,
             "spread_bps_med": round(float(g["spread_bps"].median()), 2),
             "spread_bps_p95": round(float(g["spread_bps"].quantile(0.95)), 2),
@@ -59,7 +67,9 @@ def qa_tf(tf: str) -> dict:
         for s, v in out["per"].items()
     )
     out["g1_pass"] = bool(
-        out["symbols"] == 25 and out["dupes"] == 0 and cov_ok
+        out["symbols"] == 25
+        and out["dupes"] == 0
+        and cov_ok
         and all(v["n_spread_nonpos"] == 0 and v["n_nan_ohlc"] == 0 for v in out["per"].values())
     )
     return out
@@ -70,22 +80,42 @@ def main() -> int:
     res = {tf: qa_tf(tf) for tf in ("1h", "4h")}
     (REPORTS / "DATA_QUALITY.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 
-    lines = ["# DATA_QUALITY — panneaux FX 1h et 4h", "",
-             f"DEV ≤ 2021-12-31 · HOLDOUT 2022-01-01 → 2026-12-18 · fin de panneau {END.date()}", ""]
+    lines = [
+        "# DATA_QUALITY — panneaux FX 1h et 4h",
+        "",
+        f"DEV ≤ 2021-12-31 · HOLDOUT 2022-01-01 → 2026-12-18 · fin de panneau {END.date()}",
+        "",
+    ]
     for tf in ("1h", "4h"):
         r = res[tf]
-        lines += [f"## {tf} — {r['rows']:,} lignes · {r['symbols']} symboles · {r['first'][:10]} → {r['last'][:10]} · doublons={r['dupes']}",
-                  "",
-                  "| symbole | lignes | DEV | holdout | couv. DEV | spread médian (bps) | p95 | min | nonpos | NaN | zero-range | max gap (h) |",
-                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        lines += [
+            f"## {tf} — {r['rows']:,} lignes · {r['symbols']} symboles · "
+            f"{r['first'][:10]} → {r['last'][:10]} · doublons={r['dupes']}",
+            "",
+            "| symbole | lignes | DEV | holdout | couv. DEV | spread médian (bps) | p95 | min | "
+            "nonpos | NaN | zero-range | max gap (h) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
         for s, v in r["per"].items():
-            lines.append(f"| {s} | {v['rows']:,} | {v['rows_dev']:,} | {v['rows_holdout']:,} | "
-                         f"{v['coverage_dev']:.2%} | {v['spread_bps_med']} | {v['spread_bps_p95']} | "
-                         f"{v['spread_min']} | {v['n_spread_nonpos']} | {v['n_nan_ohlc']} | {v['zero_range']} | {v['max_gap_h']} |")
-        lines += ["", f"**G1 {tf} : {'PASS' if r['g1_pass'] else 'FAIL'}** (couverture DEV min {r['min_coverage_dev']:.2%})", ""]
+            lines.append(
+                f"| {s} | {v['rows']:,} | {v['rows_dev']:,} | {v['rows_holdout']:,} | "
+                f"{v['coverage_dev']:.2%} | {v['spread_bps_med']} | {v['spread_bps_p95']} | "
+                f"{v['spread_min']} | {v['n_spread_nonpos']} | {v['n_nan_ohlc']} | "
+                f"{v['zero_range']} | {v['max_gap_h']} |"
+            )
+        verdict = "PASS" if r["g1_pass"] else "FAIL"
+        lines += ["", f"**G1 {tf} : {verdict}** (couverture DEV min {r['min_coverage_dev']:.2%})", ""]
     (REPORTS / "DATA_QUALITY.md").write_text("\n".join(lines), encoding="utf-8")
-    print(json.dumps({tf: {"rows": res[tf]["rows"], "symbols": res[tf]["symbols"],
-                            "min_cov": res[tf]["min_coverage_dev"], "g1": res[tf]["g1_pass"]} for tf in res}, indent=1))
+    brief = {
+        tf: {
+            "rows": res[tf]["rows"],
+            "symbols": res[tf]["symbols"],
+            "min_cov": res[tf]["min_coverage_dev"],
+            "g1": res[tf]["g1_pass"],
+        }
+        for tf in res
+    }
+    print(json.dumps(brief, indent=1))
     return 0 if all(r["g1_pass"] for r in res.values()) else 1
 
 

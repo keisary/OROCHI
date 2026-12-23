@@ -9,6 +9,7 @@ Pour chaque TF et chaque horizon h (barres) :
 Les séries sont traitées PAR INSTRUMENT sur sa propre séquence de barres (gère les trous des métaux).
 Purge : voir purge_last_train_pos(test_start_pos, h) -> dernière position train autorisée.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -58,7 +59,7 @@ def _labels_symbol(g: pd.DataFrame, sigma_w: int, hs: tuple[int, ...]) -> pd.Dat
         for j in range(1, h + 1):
             sh = np.full(n, np.nan)
             sh[: n - j] = ret1[j:]
-            acc += sh ** 2
+            acc += sh**2
         fv = np.sqrt(acc / h)
         with np.errstate(divide="ignore", invalid="ignore"):
             l5 = np.log(np.where(fv > 0, fv, np.nan))
@@ -66,8 +67,9 @@ def _labels_symbol(g: pd.DataFrame, sigma_w: int, hs: tuple[int, ...]) -> pd.Dat
     return pd.DataFrame(out)
 
 
-def build_labels(panel: pd.DataFrame, tf: str, hs: tuple[int, ...] | None = None,
-                 sigma_w: int | None = None) -> pd.DataFrame:
+def build_labels(
+    panel: pd.DataFrame, tf: str, hs: tuple[int, ...] | None = None, sigma_w: int | None = None
+) -> pd.DataFrame:
     """Construit les labels d'un TF. panel : ts, symbol, close, high, low."""
     hs = tuple(hs) if hs is not None else LABEL_H[tf]
     w = int(sigma_w) if sigma_w is not None else SIGMA_W[tf]

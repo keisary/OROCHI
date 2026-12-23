@@ -1,4 +1,5 @@
 """Tests des panneaux FX (phase M1 — portes G1)."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,14 +13,34 @@ PANELS = ROOT / "data" / "panels"
 DEV_END = pd.Timestamp("2021-12-31 23:59:59", tz="UTC")
 END = pd.Timestamp("2026-12-18 23:59:59", tz="UTC")
 START = pd.Timestamp("2015-01-01 00:00:00", tz="UTC")
-COLS = ["ts", "symbol", "open", "high", "low", "close", "volume",
-        "bid_close", "ask_close", "spread", "spread_bps"]
+COLS = ["ts", "symbol", "open", "high", "low", "close", "volume", "bid_close", "ask_close", "spread", "spread_bps"]
 METALS = {"XAUUSD", "XAGUSD"}
 ALL_SYMBOLS = {
-    "EURUSD", "USDJPY", "GBPUSD", "EURJPY", "USDCHF", "EURCHF", "USDCAD", "GBPJPY",
-    "AUDUSD", "EURGBP", "EURAUD", "AUDJPY", "EURCAD", "NZDUSD", "CHFJPY", "CADJPY",
-    "USDSGD", "GBPCHF", "GBPAUD", "GBPCAD", "AUDCAD", "AUDNZD", "EURNZD",
-    "XAUUSD", "XAGUSD",
+    "EURUSD",
+    "USDJPY",
+    "GBPUSD",
+    "EURJPY",
+    "USDCHF",
+    "EURCHF",
+    "USDCAD",
+    "GBPJPY",
+    "AUDUSD",
+    "EURGBP",
+    "EURAUD",
+    "AUDJPY",
+    "EURCAD",
+    "NZDUSD",
+    "CHFJPY",
+    "CADJPY",
+    "USDSGD",
+    "GBPCHF",
+    "GBPAUD",
+    "GBPCAD",
+    "AUDCAD",
+    "AUDNZD",
+    "EURNZD",
+    "XAUUSD",
+    "XAGUSD",
 }
 
 

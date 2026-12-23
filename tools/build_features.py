@@ -3,15 +3,15 @@
 
 Usage : PY="...python-3.14.9..."; "$PY" tools/build_features.py
 """
+
 from __future__ import annotations
 
 import json
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def main() -> int:
     REPORTS.mkdir(exist_ok=True)
     p1 = pd.read_parquet(PANELS / "fx_1h.parquet")
     p4 = pd.read_parquet(PANELS / "fx_4h.parquet")
-    summary = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    summary = {"generated_utc": datetime.now(UTC).isoformat(timespec="seconds")}
 
     for tf, panel, extra in (("1h", p1, None), ("4h", p4, p1)):
         t0 = time.time()
@@ -40,12 +40,14 @@ def main() -> int:
         f.to_parquet(path, index=False, compression="zstd")
         na = f.drop(columns=["ts", "symbol"]).isna().mean()
         summary[tf] = {
-            "rows": int(len(f)), "n_features": int(f.shape[1] - 2),
-            "seconds": round(dt, 1), "size_mb": round(path.stat().st_size / 1e6, 1),
+            "rows": len(f),
+            "n_features": int(f.shape[1] - 2),
+            "seconds": round(dt, 1),
+            "size_mb": round(path.stat().st_size / 1e6, 1),
             "nan_share_overall": round(float(na.mean()), 4),
             "nan_top": {k: round(float(v), 3) for k, v in na.sort_values(ascending=False).head(8).items()},
         }
-        print(f"{tf}: {len(f):,} lignes, {f.shape[1]-2} features, {dt:.1f}s, {summary[tf]['size_mb']} Mo -> {path}")
+        print(f"{tf}: {len(f):,} lignes, {f.shape[1] - 2} features, {dt:.1f}s, {summary[tf]['size_mb']} Mo -> {path}")
         del f
     (REPORTS / "FEATURES_BUILD.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     return 0
