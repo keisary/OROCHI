@@ -1,0 +1,362 @@
+{
+ "last_hash": "e592425c86cdd719e2621edbe1b0936786a133c2a42861178bd4e2c942cae4aa",
+ "entries": [
+  {
+   "id": "E01",
+   "hypothese": "Baseline buy&hold USA500 : la prime actions est le point de comparaison.",
+   "features": "close_1h",
+   "modele": "long 1.0 continu, un seul aller",
+   "params": {
+    "symbol": "USA500.IDXUSD"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "GENESIS",
+   "hash": "895ad0ad3e3ca7f9e72d8c008ec2553a6e50be1cc20b406118a5aedd92c93f54"
+  },
+  {
+   "id": "E02",
+   "hypothese": "Baseline TSMOM 12m daily sur 14 indices (MOP 2012) : le trend lent est-il positif en DEV ?",
+   "features": "rendement 252 ancres",
+   "modele": "signe/n_actifs, rebalancement quotidien a l'ancre",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 252
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "895ad0ad3e3ca7f9e72d8c008ec2553a6e50be1cc20b406118a5aedd92c93f54",
+   "hash": "7f2ce531b4de5b7a4086225a662d136198da00c119515cbf3c08fb11d14fbd50"
+  },
+  {
+   "id": "E03",
+   "hypothese": "Baseline TSMOM 12m daily sur 78 instruments tradables.",
+   "features": "rendement 252 ancres",
+   "modele": "signe/n_actifs, rebalancement quotidien a l'ancre",
+   "params": {
+    "universe": "all78",
+    "lookback_anchors": 252
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "7f2ce531b4de5b7a4086225a662d136198da00c119515cbf3c08fb11d14fbd50",
+   "hash": "a8bbcf62839d38d9b1cd7c569423392b99a34066a3ba3206d4e2f71fd207fb80"
+  },
+  {
+   "id": "E04",
+   "hypothese": "H1 overnight drift (Cliff-Cooper-Gulen 2008) : long panier indices US 16:00->09:00 ET, expo 1.0.",
+   "features": "fenetre de seance ET",
+   "modele": "poids overnight egal-pondere, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "a8bbcf62839d38d9b1cd7c569423392b99a34066a3ba3206d4e2f71fd207fb80",
+   "hash": "6feede21c5bec69a24444324d60b4f42f6cf7fdd578f78d560d30151f50a78d3"
+  },
+  {
+   "id": "E05",
+   "hypothese": "H1 overnight drift, candidat principal a priori : meme signal a expo 0.5 (turnover <= 1.0/j).",
+   "features": "fenetre de seance ET",
+   "modele": "poids overnight egal-pondere, expo 0.5",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "6feede21c5bec69a24444324d60b4f42f6cf7fdd578f78d560d30151f50a78d3",
+   "hash": "76c071395d6588e783a0f96f1055b66198ecda1554d66b63bc99b7679a4c829f"
+  },
+  {
+   "id": "E06",
+   "hypothese": "H1 overnight drift etendu aux 14 indices (fenetres locales), expo 0.5.",
+   "features": "fenetres de seance locales",
+   "modele": "poids overnight egal-pondere, expo 0.5",
+   "params": {
+    "basket": "idx14",
+    "exposure": 0.5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "76c071395d6588e783a0f96f1055b66198ecda1554d66b63bc99b7679a4c829f",
+   "hash": "d1a4f042aa8f099bc1be7f7d8235678e5ea956d622ffe9499c2cda3776f20425"
+  },
+  {
+   "id": "E07",
+   "hypothese": "H1 tug of war (Lou-Polk-Skouras 2019) : long overnight + short intraday panier US.",
+   "features": "fenetre overnight / intraday ET",
+   "modele": "long 1.0 overnight, short 1.0 intraday",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "d1a4f042aa8f099bc1be7f7d8235678e5ea956d622ffe9499c2cda3776f20425",
+   "hash": "4b04e84eb5931f769eb8de72876c6fb1d63528aa51724db6ad67885bb98c7d27"
+  },
+  {
+   "id": "E08",
+   "hypothese": "H1 overnight conditionnel : long la nuit seulement si l'intraday du jour est negatif (reversal).",
+   "features": "signe du rendement intraday de la veille",
+   "modele": "panier US, expo 0.5, filtre intraday<0",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5,
+    "cond": "prev_intra_neg"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "4b04e84eb5931f769eb8de72876c6fb1d63528aa51724db6ad67885bb98c7d27",
+   "hash": "aa5c1107ea3c2363bb8591266f0bcb4a14e476e74eeaf98b8f8ef50eb24e1d45"
+  },
+  {
+   "id": "E09",
+   "hypothese": "H1 overnight + filtre de tendance : long la nuit si close > SMA200 des ancres.",
+   "features": "SMA200",
+   "modele": "panier US, expo 0.5, filtre tendance",
+   "params": {
+    "basket": "us",
+    "exposure": 0.5,
+    "trend": 200
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "aa5c1107ea3c2363bb8591266f0bcb4a14e476e74eeaf98b8f8ef50eb24e1d45",
+   "hash": "75aceff18288a380242cbcde1ca2f0c17b5468d14f3bed587cf6ee3372b85ba7"
+  },
+  {
+   "id": "E10",
+   "hypothese": "H1 + risk overlay : overnight 14 indices expo 0.5 avec vol targeting 10% (EWMA 0.94, cap 2x).",
+   "features": "fenetres locales + EWMA vol",
+   "modele": "vol targeting causal",
+   "params": {
+    "basket": "idx14",
+    "exposure": 0.5,
+    "vol_target": 0.1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "75aceff18288a380242cbcde1ca2f0c17b5468d14f3bed587cf6ee3372b85ba7",
+   "hash": "e8c8604431f93fc62407fe07720b0163947b7ce29e74215241b928e8930a7a94"
+  },
+  {
+   "id": "E11",
+   "hypothese": "H1 nested walk-forward : selection dans le train parmi E04/E05/E06/E09 (train 252 / test 63).",
+   "features": "series nettes des 4 configs",
+   "modele": "nested WF purged_splits, choix Sharpe train max",
+   "params": {
+    "configs": [
+     "E04",
+     "E05",
+     "E06",
+     "E09"
+    ],
+    "train": 252,
+    "test": 63
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "e8c8604431f93fc62407fe07720b0163947b7ce29e74215241b928e8930a7a94",
+   "hash": "effacdf946c624f79e9caa23b189546fa3163324cb015294f23624e5ce1829d3"
+  },
+  {
+   "id": "E12",
+   "hypothese": "H2 Gao et al. 2018 en 1h : signe du rendement 09:00-10:00 ET -> position 15:00-16:00 ET, panier US.",
+   "features": "rendement premiere heure",
+   "modele": "long/short derniere heure, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0,
+    "mode": "long_short"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "effacdf946c624f79e9caa23b189546fa3163324cb015294f23624e5ce1829d3",
+   "hash": "96e857083a64ba681e57f5b99bea63c23b5971a58ef8a5a2c6ec8c314e0c6e97"
+  },
+  {
+   "id": "E13",
+   "hypothese": "H2 Gao long-only : long la derniere heure si premiere heure > 0.",
+   "features": "rendement premiere heure",
+   "modele": "long-only derniere heure, expo 1.0",
+   "params": {
+    "basket": "us",
+    "exposure": 1.0,
+    "mode": "long_only"
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "96e857083a64ba681e57f5b99bea63c23b5971a58ef8a5a2c6ec8c314e0c6e97",
+   "hash": "bb819a60e080885724865983bf099a6b3065f3bcc79c050a40073dfc7e75b17a"
+  },
+  {
+   "id": "E14",
+   "hypothese": "H2 session : momentum d'ouverture de Londres sur FX majeurs (06:00-08:00 -> 08:00-16:00 UTC).",
+   "features": "rendement 06-08 UTC",
+   "modele": "long/short session Londres, expo 1.0",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "bb819a60e080885724865983bf099a6b3065f3bcc79c050a40073dfc7e75b17a",
+   "hash": "af0949174b2f4cc0971fade62c5d48d7956d413087f418170fc53f9c5475c00e"
+  },
+  {
+   "id": "E15",
+   "hypothese": "H2 session : momentum d'ouverture de NY sur FX majeurs (12:00-14:00 -> 14:00-20:00 UTC).",
+   "features": "rendement 12-14 UTC",
+   "modele": "long/short session NY, expo 1.0",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "af0949174b2f4cc0971fade62c5d48d7956d413087f418170fc53f9c5475c00e",
+   "hash": "87db2e2f3d9773956924e8ca0038302c2a920482366b7f92eac23ac4ab306667"
+  },
+  {
+   "id": "E16",
+   "hypothese": "H3 TSMOM intraday FX : signe du rendement 24 h, detention 24 h, 53 paires.",
+   "features": "rendement 1 ancre",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "87db2e2f3d9773956924e8ca0038302c2a920482366b7f92eac23ac4ab306667",
+   "hash": "a7a79ba190031108c584a728133a1d8fc1813411525d6258e0ce6388a36f0a21"
+  },
+  {
+   "id": "E17",
+   "hypothese": "H3 TSMOM intraday FX : signe du rendement 120 h, detention 24 h.",
+   "features": "rendement 5 ancres",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "a7a79ba190031108c584a728133a1d8fc1813411525d6258e0ce6388a36f0a21",
+   "hash": "b589cc2361771ed7358d73f6c00cbf24323da9f78a138336ccaac29424d2a922"
+  },
+  {
+   "id": "E18",
+   "hypothese": "H3 TSMOM indices : signe du rendement 120 h, detention 24 h.",
+   "features": "rendement 5 ancres",
+   "modele": "signe/n_actifs, quotidien",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "b589cc2361771ed7358d73f6c00cbf24323da9f78a138336ccaac29424d2a922",
+   "hash": "67a9cb7433246e02d0bf88863a65da28b76e547aa08ffe6d700e024b5c969cd0"
+  },
+  {
+   "id": "E19",
+   "hypothese": "H3 reversal court terme FX : -signe du rendement 24 h, detention 24 h.",
+   "features": "rendement 1 ancre",
+   "modele": "-signe/n_actifs, quotidien",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 1
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "67a9cb7433246e02d0bf88863a65da28b76e547aa08ffe6d700e024b5c969cd0",
+   "hash": "fd0d44e0619a29bbb64abb02427e7006a2741ef4187920637f0b0fe4a880c94e"
+  },
+  {
+   "id": "E20",
+   "hypothese": "H4 XSMOM indices 5 j : long top3 / short bottom3, rebalancement hebdo (5 ancres).",
+   "features": "rendement 5 ancres",
+   "modele": "top/bottom 3, poids 1/3",
+   "params": {
+    "universe": "idx14",
+    "lookback_anchors": 5,
+    "rebal": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "fd0d44e0619a29bbb64abb02427e7006a2741ef4187920637f0b0fe4a880c94e",
+   "hash": "9d29d7f3861423b61f6a2b116250b2402f0ee024c1017831bbdf6ea7416ab4db"
+  },
+  {
+   "id": "E21",
+   "hypothese": "H4 XSMOM FX 21 j : long top10 / short bottom10, rebalancement hebdo.",
+   "features": "rendement 21 ancres",
+   "modele": "top/bottom 10, poids 1/10",
+   "params": {
+    "universe": "fx53",
+    "lookback_anchors": 21,
+    "rebal": 5
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "9d29d7f3861423b61f6a2b116250b2402f0ee024c1017831bbdf6ea7416ab4db",
+   "hash": "f5cd4ae5f1224f18d6051be46c6039146e75d821eb507fa35dc1268692b95319"
+  },
+  {
+   "id": "E22",
+   "hypothese": "H5 short gap week-end FX majeurs (10 paires), -1/10 sur la 1re barre apres le week-end.",
+   "features": "premiere barre du dimanche",
+   "modele": "short 1 barre/semaine",
+   "params": {
+    "universe": "fx_majors",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "f5cd4ae5f1224f18d6051be46c6039146e75d821eb507fa35dc1268692b95319",
+   "hash": "07eaa93b9b9cdb715f623b41242f98ef4aa79903efbe802872107c72c744e96f"
+  },
+  {
+   "id": "E23",
+   "hypothese": "H5 overnight drift XAUUSD (fenetre ET 16:00->09:00), expo 1.0.",
+   "features": "fenetre de seance ET",
+   "modele": "long overnight, expo 1.0",
+   "params": {
+    "symbol": "XAUUSD",
+    "exposure": 1.0
+   },
+   "metrique": "sharpe_net_dev",
+   "seuil": 0.8,
+   "date_utc": "2026-12-23T09:43:28Z",
+   "prev_hash": "07eaa93b9b9cdb715f623b41242f98ef4aa79903efbe802872107c72c744e96f",
+   "hash": "e592425c86cdd719e2621edbe1b0936786a133c2a42861178bd4e2c942cae4aa"
+  }
+ ]
+}
