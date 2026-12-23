@@ -1,0 +1,93 @@
+# OROCHI — Roadmap de travail (v2 · FX intraday 1h/4h)
+
+Mise à jour : 2026-12-23 · dépôt `D:/OROCHI` — **branche `main` seule** (branches v1 supprimées),
+ancien projet crypto archivé dans `archive/v1_crypto/`.
+
+**But** : un système de trading systématique **IA** sur 25 instruments FX+métaux, TF **1h & 4h**,
+horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (2022-01-01 → 2026-12-18).
+
+---
+
+## Vue d'ensemble
+
+| # | Phase | Contenu | Livrable | Gate | Statut |
+|---|---|---|---|---|---|
+| **M0** | Nettoyage & refonte | branches v1 supprimées ; archive v1 ; docs v2 | `README.md`, `docs/` | — | ✅ fait |
+| **M1** | Données | télécharger 1h ask + 4h bid/ask (25 instr.) ; QA | `data/panels/fx_1h.parquet`, `fx_4h.parquet`, `reports/DATA_QUALITY.md` | **G1** | ⏭️ prochain |
+| **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | |
+| **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | |
+| **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | |
+| **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | |
+| **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | |
+| **M7** | **A3 — PPO-PF** | PPO portefeuille, exécution open_{t+1} | `approaches/a3_ppo_pf/`, `reports/A3-PPO-PF.json` | **G7** | |
+| **M8** | Hold-out (unique) | ouverture unique pour un survivant | `reports/HOLDOUT.json`, `reports/FINAL.md` | **G8** | |
+
+---
+
+## Les portes (gates) — critère de sortie de chaque phase
+
+**G1 — Données**
+- 25 instruments présents (23 paires + XAUUSD + XAGUSD) ;
+- ≥ 99 % des barres attendues par instrument sur DEV (2015-01-01 → 2021-12-31 pour 1h ; 2003-05-04 → 2021-12-31 pour 4h) ;
+- aucune barre à spread ≤ 0 ou NaN critique après nettoyage ; trous documentés ;
+- `max(ts)` du panneau DEV = 2021-12-31 (hold-out physiquement absent des fichiers d'approche).
+
+**G2 — Features**
+- test de perturbation du futur : Δ = 0 exactement pour toutes les features ;
+- 25 instruments × toutes les features calculées ; NaN de warm-up gérés (30 j) ;
+- `docs/FEATURES.md` (nom, formule, fenêtre, causalité) ; ≥ 20 tests ; calcul < 5 min.
+
+**G3 — Labels**
+- label à t+h = mid_{t+h}/mid_t − 1 exact sur données jouet ; L3 (triple-barrière) vérifié au cas près ;
+- purge/embargo = h (+1) vérifiés : aucune ligne train dont le label chevauche le test ;
+- distribution des labels documentée (classes L3, sous-échantillonnage 1/h).
+
+**G4 — Juge & baselines**
+- tests verts ; net = gross − frais(turnover) − (0 funding) calculé à la main vérifié ;
+- walk-forward purgé (train 2 ans / valid 3 mois / test 6 mois / embargo h) — folds chronologiques ;
+- baselines S0 calculés sur DEV : **TSMOM_5j, TSMOM_20j, random_weights, equal-weight long** ;
+- registre `trials.jsonl` : chaîne SHA-256 valide ; `n_trials` part de 0 pour OROCHI v2.
+
+**G5 / G6 / G7 — Approches (une par phase)**
+Un essai **pré-enregistré** passe **tous** les seuils d'`OBJECTIVE.md` :
+Sharpe net ≥ 0,80 · t ≥ 2,0 · DSR ≥ 0,95 · maxDD < 25 % · Sharpe ×2 ≥ 0,80 · bat les baselines ·
+≥ 3 variantes/seeds conformes · ≥ 2/3 sous-périodes positives · turnover ≤ 1,0/j · reproductible ·
+`REVIEW.md` concordant (0 bloquant).
+**Sinon** : ≤ 20 essais pré-enregistrés ou 4 jours (A1/A2) / 5 jours (A3) → NO-GO documenté, phase suivante.
+
+**G8 — Hold-out**
+Ouvert **une seule fois**, pour un candidat unique, protocole commité avant exécution :
+CONFIRMÉ si Sharpe > 0 et rendement total > 0 · FORT si Sharpe ≥ 0,8 · ÉCHEC sinon.
+Aucun candidat → hold-out jamais ouvert → bilan NO-GO final.
+
+---
+
+## Séquencement et charge
+
+| Phase | Durée (j-personne) |
+|---|---|
+| M1 Données | 1 |
+| M2 Features | 2 |
+| M3 Labels | 0,5 |
+| M4 Juge & baselines | 1 |
+| M5 A1 MHTN | 3–4 |
+| M6 A2 CGAT | 3–4 |
+| M7 A3 PPO-PF | 4–5 |
+| M8 Hold-out | 0,5 |
+| **Total** | **~15–18** |
+
+---
+
+## Ce qui est en cours / prochaine action
+
+- ✅ **M0** fait (2026-12-23) : branches v1 supprimées (il ne reste que `main`), archive v1 dans
+  `archive/v1_crypto/`, docs v2 écrits.
+- ➡️ **Prochaine action : M1 — Données** : télécharger `1h ask` + `4h bid/ask` (25 instruments) via
+  `D:/SKULD/scripts/download_data.py`, construire `fx_1h` / `fx_4h`, rédiger `reports/DATA_QUALITY.md`.
+
+## Règles invariantes (rappel)
+
+- Pas de code avant validation de l'étape par l'orchestrateur ; chaque essai **pré-enregistré** avant
+  évaluation ; registre SHA-256 ; hold-out jamais lu par les builders ; seul l'orchestrateur écrit sur
+  `main`, merge après tests verts + rejeu identique + revue indépendante.
+- Détail des conventions : `docs/CONVENTIONS.md` — critères : `docs/OBJECTIVE.md`.

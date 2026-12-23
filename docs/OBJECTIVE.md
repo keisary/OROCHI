@@ -1,64 +1,59 @@
-# OROCHI — objectif et critères d'acceptation (v2, 2026-12-23)
+# OBJECTIVE v2 — OROCHI FX intraday
 
-## L'objectif (le seul, à garder au centre de chaque décision)
+## Le but
 
-Construire un système de trading crypto-perps (Binance USDT-M, univers liquide top-50)
-qui **gagne de l'argent après coûts, hors échantillon, de façon statistiquement
-défendable** — donc déployable en réel. Tout le reste (élégance, littérature,
-architecture) n'est là que pour servir cet objectif. S'il ne rapporte rien, il ne compte pas.
+Gagner de l'argent avec un **système de trading systématique IA**, **net de coûts**, validé
+**hors échantillon**, sans discrétion et sans dépendre de clients ou de ressources extérieures.
+Le cœur du projet est l'**IA** : chaque approche porte un modèle entraîné (les règles pures de
+statistique/probabilité ne sont pas des approches).
 
-## Ce que la v0 (screening) a établi — et ce qu'elle n'a PAS établi
+## Périmètre figé
 
-- 9 approches, 47 essais pré-enregistrés, 0 GO ; 4 battent `tsmom_30` (0.741) en Sharpe net :
-  A2 1.068, A4 0.996, A1 0.992, A6 0.798. Les tueurs : **maxDD (0.45–0.73)** et **coûts ×2**.
-- Ce n'est PAS un verdict sur les familles : 2–4 essais par approche, ~35 min par builder,
-  aucun réglage d'hyperparamètres, 1 seed, pas d'ablation, pas de couche de risque.
-- Les briques non rentables peuvent resservir (détecteur de régime, filtres, features) :
-  une approche qui échoue à gagner peut être bonne à détecter les changements de régime
-  → réutilisable dans un système composite (H-MoE, gating de régime, ensemble conditionnel).
+| élément | valeur |
+|---|---|
+| Marché | FX (23 paires) + métaux : **XAUUSD, XAGUSD** → **25 instruments** |
+| TF | **1h** et **4h** (le 1d est couvert par un autre projet) |
+| Horizon de détention | **1 h → 48 h** |
+| Split | **DEV ≤ 2021-12-31** ; **HOLDOUT 2022-01-01 → 2026-12-18** |
+| Horizons de label | 1h : h ∈ {1, 4, 8, 24} barres ; 4h : h ∈ {1, 2, 6, 12} barres |
+| Labels | **L1** rendement forward normalisé (z, variante cross-section) ; **L3** triple-barrière (k=1,5) ; **L5** log-vol future |
+| Coûts | Σ |Δw_i| × (½ spread_bps + 0,5 bp slippage) ; stress **×2** |
+| Approches | **A1 — MHTN** (temporel) · **A2 — CGAT** (graphe devises) · **A3 — PPO-PF** (RL) |
 
-## Critères d'acceptation (définition de « satisfaisant »)
+## Critères d'acceptation (pré-enregistrés)
 
-Un candidat — approche seule **ou** système composite — est RETENU s'il vérifie, sur la
-période de dev (≤ 2026-05-31, OOS walk-forward purgé 365/90/7, net de coûts 5+1 bps + funding) :
+Un essai « survit » s'il satisfait **tous** ces seuils sur l'OOS **DEV** (walk-forward purgé), net :
 
-1. **Seuils** : Sharpe net ≥ 0.8 ; t ≥ 2 ; DSR ≥ 0.95 (sur le `n_trials` TOTAL cumulé) ;
-   maxDD < 0.25 ; Sharpe à coûts ×2 ≥ 0.8 ; bat `tsmom_30` (0.741) et `random_5_5` (−0.239).
-2. **Réplication** : ≥ 3 seeds (ou ≥ 3 variantes pré-enregistrées) avec dispersion rapportée.
-3. **Robustesse de période** : positif dans au moins 2 des 3 sous-périodes
-   (2020-09→2022-06, 2022-06→2024-06, 2024-06→2026-05).
-4. **Turnover** ≤ 1.0 / jour (sinon le ×2 coûts le tuera).
-5. **Reproductible** (`run.py`, seeds fixées) et revu (`REVIEW.md` sans bloquant).
+| critère | seuil |
+|---|---|
+| Sharpe net annualisé | ≥ 0,80 |
+| t-statistique | ≥ 2,0 |
+| DSR (n_trials cumulés OROCHI v2, depuis 0) | ≥ 0,95 |
+| maxDD | < 25 % |
+| Sharpe à coûts ×2 | ≥ 0,80 |
+| baselines battues | TSMOM_5j, TSMOM_20j, random_weights |
+| stabilité | ≥ 3 variantes/seeds conformes |
+| sous-périodes positives | ≥ 2/3 (1h : 2015-16 / 2017-18 / 2019-21 ; 4h : 2003-08 / 2009-14 / 2015-21) |
+| turnover | ≤ 1,0 / jour |
+| reproductibilité | même seed → même JSON (au bit près) |
+| revue | `REVIEW.md` concordant, 0 bloquant |
 
-Si un candidat passe : le hold-out 2026-06-01 → 2026-12-21 est ouvert **une seule fois**,
-pour lui seul → OROCHI v1 (étape suivante : paper trading réel).
+**Attention** : le DSR est calculé avec le **n_trials cumulé** du projet (tous essais, échecs compris).
 
-## Règles de décision (continuer / arrêter / pivoter)
+## Hold-out
 
-- Chaque chantier a un budget : ≤ 40 essais pré-enregistrés OU 2 jours (premier des deux).
-  Au-delà sans remplir les critères → chantier « non concluant », documenté (LIT.md,
-  essais, chiffres), et on passe au suivant.
-- Une approche qui échoue n'est pas jetée : documenter ce pour quoi elle est bonne
-  (régime, filtre, feature) → brique du système composite.
-- Ont droit à un chantier profond : **A2, A4, A1, A6** (les 4 qui battent la baseline).
-  Les autres (A3, A5, A7, A8, A9) alimentent le chantier **composite** (briques, features,
-  sorties réutilisables).
-- Le chantier **système composite** (H-MoE / gating de régime / combinaisons) est un chantier
-  de plein droit : briques = signaux des approches + détecteur de régime (vol, tendance,
-  HMM sur rendements), allocation conditionnelle, méta-modèle qui choisit l'expert par régime.
+Ouvert **une seule fois**, pour un candidat unique, après un protocole commité (`docs/HOLDOUT.md`).
+Lecture : **CONFIRMÉ** si Sharpe net > 0 et total > 0 · **FORT** si Sharpe ≥ 0,80 · **ÉCHEC** sinon.
 
-## Règles de travail (deep-lab)
+## Budgets et règle d'arrêt
 
-1. **Littérature d'abord** (`approaches/<aN>/LIT.md`) : ce que dit la littérature sur l'effet,
-   les cas où ça marche/échoue, les hyperparamètres typiques — PUIS diagnostic de l'échec v0
-   au regard de la littérature.
-2. **Données** ensuite : ce que nos données permettent, ce qui manque, features à construire.
-3. **Implémentation profonde** : nested walk-forward pour les hyperparamètres (jamais de choix
-   sur le test), ≥ 3 seeds, ablations composant par composant, risk overlay (vol targeting,
-   cap de drawdown, plafond de concentration).
-4. **Checkpoint après chaque étape** : `approaches/<aN>/CHECKPOINT.md` (état, chiffres,
-   décision, prochaine étape) + commit immédiat → reprise possible après coupure.
-5. **Essai pré-enregistré** dans `trials.jsonl` avant chaque évaluation ; chaîne vérifiée.
-6. **429 sur un sub-agent → attendre 5 min → relancer.** 403 billing → checkpoint + main.
-7. Hold-out jamais lu avant la phase finale. Interdits : push, merge sur main
-   (orchestrateur seul), modifier `socle/` sans demande écrite.
+- ≤ **20 essais pré-enregistrés** par approche ; ≤ **60** sur le projet ;
+- ≤ 4 jours par approche (5 pour A3) ;
+- après **3 approches sans candidat** → bilan négatif documenté, arrêt.
+
+## Ce qui est interdit
+
+- lire le hold-out avant l'ouverture officielle ; re-entraîner sur le hold-out ;
+- sélectionner un essai sur le test (la sélection d'hyperparamètres se fait en nested, dans le train) ;
+- modifier un essai après l'avoir vu ; ignorer un essai échoué dans `n_trials` ;
+- publier un chiffre sans rejeu ni revue.

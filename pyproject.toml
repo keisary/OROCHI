@@ -1,7 +1,7 @@
 [project]
 name = "orochi"
 version = "0.1.0"
-description = "OROCHI — laboratoire de trading : socle commun, 9 approches en parallele"
+description = "OROCHI — FX intraday (25 instruments, 1h/4h) : 3 approches IA (MHTN, CGAT, PPO-PF)"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
