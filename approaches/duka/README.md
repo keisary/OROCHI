@@ -1,5 +1,4 @@
 # DUKA — Trend multi-actifs (Dukascopy 1d)
-
 **Idée.** Le time-series momentum (Moskowitz-Ooi-Pedersen 2012 ; Hurst-Ooi-Pedersen 2017)
 est une prime lente, diversifiée et à faible turnover. Test hors crypto sur le panel
 Dukascopy `duka_1d` (93 instruments CFD : FX, indices, métaux, énergies, obligations ;
@@ -22,5 +21,4 @@ cas E23 (non-FX, lents, mensuel) 0,338 brut 0,348, DSR 0,142, vol réalisée 2,4
 pas d'edge exploitable sur l'univers low-cost Dukascopy 2003-2018 (75 % FX, pas de taux/commodités),
 et les coûts tuent le turnover du multi-horizons.
 **Reproduire.** `"$PY" -m approaches.duka.run --out reports/DUKA.json` (~23 s) ;
-tests : `"$PY" -m pytest approaches/duka/tests -q` (16 verts) ; détails : `REPORT.md`, `LIT.md`,
-`PREREGISTRATION.md`, `CHECKPOINT.md`.
+tests : `"$PY" -m pytest approaches/duka/tests -q` (16 verts) ; détails dans `REPORT.md`, `LIT.md`, `PREREGISTRATION.md`, `CHECKPOINT.md`.
