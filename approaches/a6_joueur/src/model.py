@@ -44,11 +44,15 @@ class ActorCritic(nn.Module):
     def __init__(self, n_features: int = N_FEATURES, hidden: int = 24,
                  n_hidden_layers: int = 1, linear_actor: bool = False,
                  init_log_std: float = -1.2, init_alpha: float = 2.0,
-                 head_init_std: float = 0.05):
+                 head_init_std: float = 0.05, prior_scale: float = 0.0,
+                 prior_idx: int = -1, prior_blend: float = 0.0):
         super().__init__()
         self.n_features = int(n_features)
         self.hidden = int(hidden)
         self.linear_actor = bool(linear_actor)
+        self.prior_scale = float(prior_scale)
+        self.prior_idx = int(prior_idx)
+        self.prior_blend = float(prior_blend)
         layers: list[nn.Module] = [nn.Linear(self.n_features, self.hidden), nn.Tanh()]
         for _ in range(int(n_hidden_layers) - 1):
             layers += [nn.Linear(self.hidden, self.hidden), nn.Tanh()]
@@ -94,6 +98,8 @@ class ActorCritic(nn.Module):
         s = self.actor_head(h).squeeze(-1)
         if self.linear_actor:
             s = s + self.lin(x).squeeze(-1)
+        if self.prior_scale != 0.0 and self.prior_idx >= 0:
+            s = s + self.prior_scale * x[..., self.prior_idx]
         return s + self.alpha * w_prev
 
     def scores(self, x: torch.Tensor, w_prev: torch.Tensor) -> torch.Tensor:
@@ -112,6 +118,22 @@ class ActorCritic(nn.Module):
         return self._pool_value(self.encode(x), mask)
 
     # --- actions ---------------------------------------------------------
+    def _prior_w(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """Portefeuille prior : feature x[..., prior_idx] centree, |w|1 = 1, dollar-neutre."""
+        m = mask.to(x.dtype)
+        s = x[..., self.prior_idx] * m
+        cnt = m.sum(dim=-1, keepdim=True).clamp(min=1.0)
+        s = (s - s.sum(dim=-1, keepdim=True) / cnt) * m
+        den = s.abs().sum(dim=-1, keepdim=True)
+        return torch.where(den > 1e-8, s / den.clamp(min=1e-8), torch.zeros_like(s))
+
+    def to_weights(self, z: torch.Tensor, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        """Poids executes : (1-blend) * poids PPO(z) + blend * poids prior."""
+        w = scores_to_weights(z, mask)
+        if self.prior_blend > 0.0 and self.prior_idx >= 0:
+            w = (1.0 - self.prior_blend) * w + self.prior_blend * self._prior_w(x, mask)
+        return w
+
     def sample(self, x: torch.Tensor, w_prev: torch.Tensor, mask: torch.Tensor,
                generator: torch.Generator | None = None):
         """Echantillonne z ~ N(scores, sigma^2), retourne (z, w, logp)."""
@@ -120,10 +142,10 @@ class ActorCritic(nn.Module):
         eps = torch.randn(mean.shape, generator=generator, device=mean.device, dtype=mean.dtype)
         z = mean + std * eps
         logp = gaussian_logp(z, mean, self.log_std, mask)
-        w = scores_to_weights(z, mask)
+        w = self.to_weights(z, x, mask)
         return z, w, logp
 
     @torch.no_grad()
     def act(self, x: torch.Tensor, w_prev: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         """Action deterministe (moyenne) : poids cibles [..., N]."""
-        return scores_to_weights(self.scores(x, w_prev), mask)
+        return self.to_weights(self.scores(x, w_prev), x, mask)
