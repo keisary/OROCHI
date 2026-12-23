@@ -182,11 +182,14 @@ def run_inner_grid(feature_set: str, configs: list[dict], folds: list[int], seed
         by_k = {}
         for r in rows:
             by_k.setdefault(r["k"], []).append(r)
-        for k, lst in by_k.items():
+        fold_sh = []
+        for k in sorted(by_k):
+            lst = by_k[k]
             rr = np.concatenate([x["r_raw"] for x in lst])
             ro = np.concatenate([x["r_out"] for x in lst])
             sh_fold_raw.append(sharpe(rr))
             sh_fold_out.append(sharpe(ro))
+            fold_sh.append([int(k), round(float(sharpe(ro)), 3)])
         results[ci].update({
             "val_sharpe_pooled_raw": float(sharpe(r_raw)),
             "val_sharpe_pooled": float(sharpe(r_out)),
@@ -200,6 +203,7 @@ def run_inner_grid(feature_set: str, configs: list[dict], folds: list[int], seed
             "val_mean_rnet_bps": float(r_out.mean() * 1e4) if len(r_out) else 0.0,
             "val_maxdd_pooled": float(max_drawdown(np.cumprod(1.0 + r_out))) if len(r_out) else 0.0,
             "val_maxdd_pooled_raw": float(max_drawdown(np.cumprod(1.0 + r_raw))) if len(r_raw) else 0.0,
+            "val_fold_sharpes": fold_sh,
             "n_folds": len(by_k), "n_tasks": len(rows),
         })
         if verbose:

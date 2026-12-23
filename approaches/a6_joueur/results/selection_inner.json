@@ -1,0 +1,263 @@
+{
+ "criterion": "argmax val_sharpe_pooled (tie-break: turnover croissant) sur 12 folds x 2 seeds, fenetres 270/7/87 dans le train ; aucun OOS.",
+ "n_configs": 27,
+ "selected_id": "v2_sm0.2_pr0.5_vt10_it60",
+ "selected": {
+  "id": "v2_sm0.2_pr0.5_vt10_it60",
+  "source": "tune_inner_v2.json",
+  "ppo_kwargs": {
+   "smooth": 0.2,
+   "prior_scale": 0.5,
+   "prior_idx": 7,
+   "iterations": 60
+  },
+  "overlay": {
+   "vt_target": 0.1,
+   "vt_lookback": 30,
+   "vt_cap": 2.0,
+   "vt_floor": 0.2
+  },
+  "val_sharpe_pooled": 0.5799589632317464,
+  "val_sharpe_fold_mean": 0.4472629328208706,
+  "val_sharpe_fold_med": 1.1806887495755451,
+  "val_sharpe_fold_pos": 8,
+  "val_turnover": 0.045685929885861565,
+  "val_maxdd_pooled": 0.2921397607888168
+ },
+ "top10": [
+  {
+   "id": "v2_sm0.2_pr0.5_vt10_it60",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7,
+    "iterations": 60
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.5799589632317464,
+   "val_sharpe_fold_mean": 0.4472629328208706,
+   "val_sharpe_fold_med": 1.1806887495755451,
+   "val_sharpe_fold_pos": 8,
+   "val_turnover": 0.045685929885861565,
+   "val_maxdd_pooled": 0.2921397607888168
+  },
+  {
+   "id": "v2_sm0.2_pr0.5_vt10",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.5648078604797582,
+   "val_sharpe_fold_mean": 0.4428272847833162,
+   "val_sharpe_fold_med": 1.264215713280176,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.04424405695962247,
+   "val_maxdd_pooled": 0.3135640559659076
+  },
+  {
+   "id": "v2_sm0.2_pr0.5_vt08",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7
+   },
+   "overlay": {
+    "vt_target": 0.08,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.559819968366599,
+   "val_sharpe_fold_mean": 0.4260429495524005,
+   "val_sharpe_fold_med": 1.2811999206126279,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.035465373733890186,
+   "val_maxdd_pooled": 0.20374394897865947
+  },
+  {
+   "id": "v2_sm0.2_pr0.5_cap08_vt10",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 0.5,
+    "prior_idx": 7,
+    "cap": 0.08
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.5014533772243693,
+   "val_sharpe_fold_mean": 0.4067833306889009,
+   "val_sharpe_fold_med": 1.0077841958766698,
+   "val_sharpe_fold_pos": 8,
+   "val_turnover": 0.04675803828278995,
+   "val_maxdd_pooled": 0.2981197362972793
+  },
+  {
+   "id": "v2_sm0.2_linear_vt10",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "linear_actor": true
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.4648135917981209,
+   "val_sharpe_fold_mean": 0.29895309553724736,
+   "val_sharpe_fold_med": -0.06880516749491657,
+   "val_sharpe_fold_pos": 6,
+   "val_turnover": 0.07823679149965297,
+   "val_maxdd_pooled": 0.3458999380497797
+  },
+  {
+   "id": "s2_pr2.0_cap08",
+   "source": "tune_inner_v2_stage2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 2.0,
+    "prior_idx": 7,
+    "cap": 0.08
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.45468370070525854,
+   "val_sharpe_fold_mean": 0.28007451414256307,
+   "val_sharpe_fold_med": 0.9725431039404622,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.0457350573665847,
+   "val_maxdd_pooled": 0.31579403941222156
+  },
+  {
+   "id": "v2_sm0.2_pr1.0_vt10",
+   "source": "tune_inner_v2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 1.0,
+    "prior_idx": 7
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.4261119939371514,
+   "val_sharpe_fold_mean": 0.2547257985296739,
+   "val_sharpe_fold_med": 0.9895132991679827,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.04193332030103215,
+   "val_maxdd_pooled": 0.32384667667533773
+  },
+  {
+   "id": "s2_pr2.0_sm0.3",
+   "source": "tune_inner_v2_stage2.json",
+   "ppo_kwargs": {
+    "smooth": 0.3,
+    "prior_scale": 2.0,
+    "prior_idx": 7
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.4179337585803515,
+   "val_sharpe_fold_mean": 0.22091865506685351,
+   "val_sharpe_fold_med": 0.9219267608426184,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.04921598393530935,
+   "val_maxdd_pooled": 0.3177459643774143
+  },
+  {
+   "id": "s2_pr1.5",
+   "source": "tune_inner_v2_stage2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 1.5,
+    "prior_idx": 7
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.359486279151786,
+   "val_sharpe_fold_mean": 0.17633572731486338,
+   "val_sharpe_fold_med": 0.9768886716806904,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.0424452577208124,
+   "val_maxdd_pooled": 0.2742575222627272
+  },
+  {
+   "id": "s2_pr2.0_it60",
+   "source": "tune_inner_v2_stage2.json",
+   "ppo_kwargs": {
+    "smooth": 0.2,
+    "prior_scale": 2.0,
+    "prior_idx": 7,
+    "iterations": 60
+   },
+   "overlay": {
+    "vt_target": 0.1,
+    "vt_lookback": 30,
+    "vt_cap": 2.0,
+    "vt_floor": 0.2
+   },
+   "val_sharpe_pooled": 0.35101052325580573,
+   "val_sharpe_fold_mean": 0.15765888267600373,
+   "val_sharpe_fold_med": 0.9958276097140468,
+   "val_sharpe_fold_pos": 7,
+   "val_turnover": 0.043710103084668474,
+   "val_maxdd_pooled": 0.327134301232765
+  }
+ ],
+ "anchor_inner_ref": {
+  "mom_raw": {
+   "val_sharpe_pooled": 0.947,
+   "val_t_days": 1.6,
+   "maxdd": 0.435,
+   "turnover": 0.165
+  },
+  "mom_VT10": {
+   "val_sharpe_pooled": 0.953,
+   "val_t_days": 1.61,
+   "maxdd": 0.163,
+   "turnover": 0.061
+  },
+  "mom_VT08": {
+   "val_sharpe_pooled": 0.98,
+   "val_t_days": 1.66,
+   "maxdd": 0.136,
+   "turnover": 0.05
+  },
+  "note": "ancre_inner.py, memes fenetres inner (12 folds, 1044 j) ; le PPO v2 reste sous l'ancre momentum+VT10 -> l'acteur n'ajoute pas de signal au prior."
+ }
+}

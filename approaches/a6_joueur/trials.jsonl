@@ -1,5 +1,5 @@
 {
- "last_hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e",
+ "last_hash": "33eaa3b5f52e7c2bd874ae01d76a71ec6fa110d33d075b8d7381d2e4305f26af",
  "entries": [
   {
    "id": "A6-E01",
@@ -24,6 +24,33 @@
    "date_utc": "2026-12-22T23:59:47+00:00",
    "prev_hash": "8bd4437f66e6fc49364f58e9fa7af222366d3a4d71499e82c9c4d32607b7861a",
    "hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e"
+  },
+  {
+   "id": "A6-E03",
+   "hypothese": "PPO profond v2 (21 features causales dont momentum composite, lissage d'execution kappa, prior momentum, 5 seeds ensemblistes par fold) + vol targeting causal 10 % apprend une politique cross-sectionnelle market-neutral robuste multi-regime : Sharpe net OOS >= 0.8, t >= 2, DSR >= 0.95, maxDD < 0.25, Sharpe x2 >= 0.8, turnover <= 1, positif dans >= 2/3 sous-periodes.",
+   "features": "21 features cross-section z-scorees par date (bornes +-5, 0 hors univers) : ret1, ret3, ret7, ret14, ret30, ret60, ret90, mom (ret30+ret60+ret90), vol7, vol30, volratio, range, taker (taker_buy_base/volume), log_trades, log_qv, qv_rel30, funding, fund_mean7, fund_mean30, age, beta_btc (30 j)",
+   "modele": "PPO maison : encodeur MLP par actif (21 -> 24, tanh), tete acteur (init std 0.05) -> tanh -> poids |w|1=1 dollar-neutres + alpha*w_prev (init 2.0), prior fixe sur la feature mom (coefficient 0.5), critique pooling (moyenne, ecart-type), sigma appris ; 60 iterations, lr 3e-3, clip 0.2, gamma 0.99, GAE 0.95, 4 epochs PPO, reward scale 100, risk_aversion 1.0 (var_scale 1.0) ; execution lissage kappa=0.2 ; 5 seeds par fold, poids = moyenne des politiques deterministes renormalisee |w|1=1 ; overlay vol targeting causal cible 10 % annualise (30 j, levier [0.2, 2.0], warmup 60 j)",
+   "metrique": "sharpe net OOS (walk-forward purge 365/90/7, 24 folds, 5 seeds/fold) + tous seuils OBJECTIVE",
+   "seuil": "Sharpe OOS >= 0.8 ; t >= 2 ; DSR >= 0.95 (n_trials total) ; maxDD < 0.25 ; Sharpe x2 >= 0.8 ; turnover <= 1.0 ; >= 2/3 sous-periodes positives ; bat tsmom_30 (0.741) et random_5_5 (-0.239)",
+   "split": "DEV <= 2026-05-31 ; hold-out 2026-06-01..2026-12-21 interdit",
+   "selection": "nested inner uniquement : argmax val_sharpe_pooled sur 27 configs / 12 folds x 2 seeds (270/7/87 dans le train) -> v2_sm0.2_pr0.5_vt10_it60 (0.580 ; 2e 0.565) ; results/selection_inner.json ; aucun OOS utilise",
+   "params": {
+    "ppo_kwargs": {
+     "smooth": 0.2,
+     "prior_scale": 0.5,
+     "prior_idx": 7,
+     "iterations": 60
+    },
+    "overlay": {
+     "vt_target": 0.1,
+     "vt_lookback": 30,
+     "vt_cap": 2.0,
+     "vt_floor": 0.2
+    }
+   },
+   "date_utc": "2026-12-23T08:32:58+00:00",
+   "prev_hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e",
+   "hash": "33eaa3b5f52e7c2bd874ae01d76a71ec6fa110d33d075b8d7381d2e4305f26af"
   }
  ]
 }

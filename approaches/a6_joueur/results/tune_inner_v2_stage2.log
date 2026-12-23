@@ -1,0 +1,32 @@
+[inner] 1/288 (53s)
+[inner] 29/288 (90s)
+[inner] 57/288 (126s)
+[inner] 85/288 (161s)
+[inner] 113/288 (196s)
+[inner] 141/288 (310s)
+[inner] 169/288 (367s)
+[inner] 197/288 (412s)
+[inner] 225/288 (450s)
+[inner] 253/288 (484s)
+[inner] 281/288 (506s)
+[inner]   s2_pr1.5 pooled  0.359 (raw  0.407) fold_mean  0.176 med  0.977 pos 7/12 turn 0.042
+[inner]   s2_pr2.0 pooled  0.328 (raw  0.394) fold_mean  0.139 med  0.976 pos 7/12 turn 0.043
+[inner]   s2_pr3.0 pooled  0.290 (raw  0.388) fold_mean  0.093 med  0.957 pos 7/12 turn 0.045
+[inner] s2_pr2.0_sm0.3 pooled  0.418 (raw  0.474) fold_mean  0.221 med  0.922 pos 7/12 turn 0.049
+[inner] s2_pr2.0_vt08 pooled  0.313 (raw  0.394) fold_mean  0.110 med  0.888 pos 7/12 turn 0.035
+[inner] s2_pr2.0_cap08 pooled  0.455 (raw  0.456) fold_mean  0.280 med  0.973 pos 7/12 turn 0.046
+[inner] s2_pr2.0_it20 pooled  0.333 (raw  0.408) fold_mean  0.139 med  0.994 pos 7/12 turn 0.043
+[inner] s2_pr2.0_it60 pooled  0.351 (raw  0.414) fold_mean  0.158 med  0.996 pos 7/12 turn 0.044
+[inner] s2_pr2.0_lr1e-3 pooled  0.320 (raw  0.381) fold_mean  0.134 med  0.823 pos 7/12 turn 0.043
+[inner] s2_pr2.0_head02 pooled  0.305 (raw  0.408) fold_mean  0.115 med  0.916 pos 7/12 turn 0.043
+[inner] s2_pr2.0_alpha0 pooled  0.343 (raw  0.413) fold_mean  0.151 med  0.992 pos 7/12 turn 0.044
+[inner] s2_pr2.0_alpha0_it20 pooled  0.344 (raw  0.424) fold_mean  0.147 med  0.979 pos 7/12 turn 0.044
+[tune] -> approaches/a6_joueur/results/tune_inner_v2_stage2.json (509.0s)
+  s2_pr2.0_cap08               pooled  0.455 fold_mean  0.280 pos 7/12 dd 0.316 turn 0.046
+  s2_pr2.0_sm0.3               pooled  0.418 fold_mean  0.221 pos 7/12 dd 0.318 turn 0.049
+  s2_pr1.5                     pooled  0.359 fold_mean  0.176 pos 7/12 dd 0.274 turn 0.042
+  s2_pr2.0_it60                pooled  0.351 fold_mean  0.158 pos 7/12 dd 0.327 turn 0.044
+  s2_pr2.0_alpha0_it20         pooled  0.344 fold_mean  0.147 pos 7/12 dd 0.332 turn 0.044
+  s2_pr2.0_alpha0              pooled  0.343 fold_mean  0.151 pos 7/12 dd 0.330 turn 0.044
+  s2_pr2.0_it20                pooled  0.333 fold_mean  0.139 pos 7/12 dd 0.329 turn 0.043
+  s2_pr2.0                     pooled  0.328 fold_mean  0.139 pos 7/12 dd 0.329 turn 0.043

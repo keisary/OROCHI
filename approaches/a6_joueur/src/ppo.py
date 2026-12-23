@@ -46,6 +46,7 @@ DEFAULTS = dict(
     turn_penalty=0.0,    # penalite turnover additionnelle = turn_penalty * turnover
     prior_scale=0.0,     # prior fixe sur une feature (ex. momentum composite)
     prior_idx=-1,        # index de la feature du prior
+    prior_blend=0.0,     # melange de portefeuilles : w = (1-b)*w_ppo + b*w_prior (feature prior_idx)
 )
 
 ENV_KEYS = ("smooth", "cap", "var_scale", "hhi_penalty", "dd_penalty", "turn_penalty")
@@ -74,7 +75,8 @@ def train_ppo(fold: FoldTensors, seed: int = 0, device: str = "cpu",
                         linear_actor=cfg["linear_actor"],
                         init_log_std=cfg["init_log_std"], init_alpha=cfg["init_alpha"],
                         head_init_std=cfg["head_init_std"],
-                        prior_scale=cfg["prior_scale"], prior_idx=cfg["prior_idx"]).to(device)
+                        prior_scale=cfg["prior_scale"], prior_idx=cfg["prior_idx"],
+                        prior_blend=cfg["prior_blend"]).to(device)
     opt = torch.optim.Adam(actor.parameters(), lr=cfg["lr"])
     env = PortfolioEnv(fold, cost_bps=cost_bps, risk_aversion=risk_aversion, **env_kwargs)
     history = []
@@ -95,7 +97,7 @@ def train_ppo(fold: FoldTensors, seed: int = 0, device: str = "cpu",
                 mean = actor.scores(x, w_prev)
                 z = mean + std * torch.randn(mean.shape, generator=gen,
                                              device=mean.device, dtype=mean.dtype)
-                w = scores_to_weights(z, m)
+                w = actor.to_weights(z, x, m)
                 xs.append(x); ms.append(m); wps.append(w_prev); means.append(mean); zs.append(z)
                 (x, m, w_prev), r, done, info = env.step(w)
                 rews.append(r * cfg["reward_scale"])

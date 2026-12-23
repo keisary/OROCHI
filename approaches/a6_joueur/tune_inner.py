@@ -27,6 +27,25 @@ VT08 = {"vt_target": 0.08, "vt_lookback": 30, "vt_cap": 2.0, "vt_floor": 0.2}
 MOM = 7  # index de "mom" dans FEATURE_NAMES_V2
 
 
+def grid_stage2() -> list[dict]:
+    """Etape 2 (nested inner aussi) : prior momentum renforce, regularisation, svt 8-10 %."""
+    base = {"smooth": 0.2, "prior_scale": 2.0, "prior_idx": MOM}
+    g = []
+    g.append({"id": "s2_pr1.5", "ppo_kwargs": {**base, "prior_scale": 1.5}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0", "ppo_kwargs": dict(base), "overlay": VT10})
+    g.append({"id": "s2_pr3.0", "ppo_kwargs": {**base, "prior_scale": 3.0}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_sm0.3", "ppo_kwargs": {**base, "smooth": 0.3}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_vt08", "ppo_kwargs": dict(base), "overlay": VT08})
+    g.append({"id": "s2_pr2.0_cap08", "ppo_kwargs": {**base, "cap": 0.08}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_it20", "ppo_kwargs": {**base, "iterations": 20}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_it60", "ppo_kwargs": {**base, "iterations": 60}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_lr1e-3", "ppo_kwargs": {**base, "lr": 1e-3}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_head02", "ppo_kwargs": {**base, "head_init_std": 0.02}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_alpha0", "ppo_kwargs": {**base, "init_alpha": 0.0}, "overlay": VT10})
+    g.append({"id": "s2_pr2.0_alpha0_it20", "ppo_kwargs": {**base, "init_alpha": 0.0, "iterations": 20}, "overlay": VT10})
+    return g
+
+
 def grid() -> list[dict]:
     g = []
     g.append({"id": "v2_base", "ppo_kwargs": {}, "overlay": None})
@@ -53,10 +72,13 @@ def main(argv=None):
     ap.add_argument("--folds", default="0,2,4,6,8,10,12,14,16,18,20,22")
     ap.add_argument("--seeds", default="0,1")
     ap.add_argument("--feature-set", default="v2")
+    ap.add_argument("--stage", type=int, default=1)
     ap.add_argument("--ids", default=None, help="sous-ensemble d'ids (reprise)")
-    ap.add_argument("--out", default=str(RES / "tune_inner_v2.json"))
+    ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
-    cfg = grid()
+    cfg = grid() if args.stage == 1 else grid_stage2()
+    if args.out is None:
+        args.out = str(RES / ("tune_inner_v2.json" if args.stage == 1 else "tune_inner_v2_stage2.json"))
     if args.ids:
         want = set(args.ids.split(","))
         cfg = [c for c in cfg if c["id"] in want]
