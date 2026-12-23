@@ -106,3 +106,18 @@ balance`) : les reviewers subagents A4/A5/A6 n'ont pas pu tourner. REVIEW.md de 
 avant la coupure) et A5/A6 ont été produits par l'orchestrateur ; A6 a été terminé par
 l'orchestrateur (tests, run.py, pré-enregistrement, run complet 80 min CUDA, rapport).
 Aucun chiffre OOS n'a servi à choisir un paramètre.
+
+## Suite v3/v4 (2026-12-23) — Dukascopy daily puis intraday 1h : NO-GO
+
+- **Dukascopy daily** (23 essais, cumul 139 ; holdout 2019-2026 intact) : NO-GO. Univers low-cost réduit à
+  48 instruments (36 FX, 9 indices, XAU/LIGHT/BRENT) ; baseline TSMOM 12 m E01 −0,115 ; candidat a priori E03 −0,482 ;
+  meilleur cas E23 0,338 (trend lent non-FX, 12 instruments, DD 6,8 %). Sur 2003-2018 le trend est ~0 brut, les
+  coûts font le reste ; données Dukascopy corrompues sur quelques séries (nettoyage documenté).
+- **Dukascopy intraday 1h** (23 essais, cumul 162 ; holdout 2021-2026 intact) : NO-GO. L'overnight drift des indices
+  existe brut (6–19 %/an, Sharpe 0,43–0,92 — la littérature est confirmée) mais 2 jambes/jour coûtent 6,2–21,6 %/an
+  au spread proxy → E05 net −0,037 (brut 0,455) ; meilleur non-baseline E09 0,176 (overnight + filtre SMA200) ;
+  la meilleure « stratégie » nette est le buy&hold USA500 (0,536). Bugs attrapés avant tout chiffre retenu :
+  look-ahead barre 23:00, moteur close-to-close ratant le gap d'ouverture.
+- **État final** : **162 essais pré-enregistrés, 12 approches/chantiers, 0 survivant**. Hold-outs : crypto consommé
+  (échec A2-E38), Dukascopy daily 2019-2026 et Dukascopy 1h 2021-2026 **intacts** (jamais ouverts).
+- **Conclusion** : aucun edge robuste après coûts n'a été trouvé sur les données et méthodes essayées à ce jour.
