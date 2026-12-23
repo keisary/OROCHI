@@ -14,8 +14,8 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 |---|---|---|---|---|---|
 | **M0** | Nettoyage & refonte | branches v1 supprimées ; archive v1 ; docs v2 | `README.md`, `docs/` | — | ✅ fait |
 | **M1** | Données | télécharger 1h ask + 4h bid/ask (25 instr.) ; QA | `data/panels/fx_1h.parquet`, `fx_4h.parquet`, `reports/DATA_QUALITY.md` | **G1** | ✅ fait (2026-12-23) |
-| **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | ⏭️ prochain |
-| **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | |
+| **M2** | Features | ~110 features causales (6 familles + multi-échelle) | `features/`, `docs/FEATURES.md`, `tests/` | **G2** | ✅ fait (2026-12-23) |
+| **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | ⏭️ prochain |
 | **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | |
 | **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | |
 | **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | |
@@ -81,7 +81,8 @@ Aucun candidat → hold-out jamais ouvert → bilan NO-GO final.
 ## Ce qui est en cours / prochaine action
 
 - ✅ **M1** fait (2026-12-23) : 1h ask + 4h bid/ask téléchargés (25 instruments), panneaux `fx_1h` (1 856 977 lignes) et `fx_4h` (481 699 lignes, 2015→), `reports/DATA_QUALITY.md` : **G1 PASS** (paires ≥ 99 %, métaux 94,7–95,0 %, 0 spread ≤ 0, 0 doublon) ; 12 tests verts.
-- ➡️ **Prochaine action : M2 — Features** (catalogue ~110 features, tests, `docs/FEATURES.md`).
+- ✅ **M2** fait (2026-12-23) : `features/fx_features.py` — **96 features 1h / 100 features 4h** (6 familles), `docs/FEATURES.md`, 23 tests dont perturbation du futur (Δ = 0 exact) ; calcul 40 s (1h) + 10 s (4h) ; 35 tests verts ; **G2 PASS**.
+- ➡️ **Prochaine action : M3 — Labels** (L1 / L3 / L5 pour 8 couples TF×h, purge/embargo, tests).
 
 ## Règles invariantes (rappel)
 

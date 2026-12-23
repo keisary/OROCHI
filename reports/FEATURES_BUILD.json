@@ -1,0 +1,37 @@
+{
+ "generated_utc": "2026-12-23T18:24:31+00:00",
+ "1h": {
+  "rows": 1856977,
+  "n_features": 96,
+  "seconds": 40.2,
+  "size_mb": 545.5,
+  "nan_share_overall": 0.0052,
+  "nan_top": {
+   "strength_diff_168": 0.078,
+   "base_strength_168": 0.078,
+   "strength_diff_24": 0.077,
+   "base_strength_24": 0.077,
+   "corr_xau": 0.047,
+   "vol_z_1y": 0.021,
+   "ma_slope_720": 0.012,
+   "vol_of_vol": 0.01
+  }
+ },
+ "4h": {
+  "rows": 481699,
+  "n_features": 100,
+  "seconds": 9.7,
+  "size_mb": 164.4,
+  "nan_share_overall": 0.0051,
+  "nan_top": {
+   "base_strength_42": 0.081,
+   "strength_diff_42": 0.081,
+   "strength_diff_6": 0.08,
+   "base_strength_6": 0.08,
+   "h1_close_pos": 0.022,
+   "h1_vol": 0.022,
+   "vol_z_1y": 0.021,
+   "ma_slope_180": 0.012
+  }
+ }
+}
