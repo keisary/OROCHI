@@ -1,0 +1,29 @@
+{
+ "last_hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e",
+ "entries": [
+  {
+   "id": "A6-E01",
+   "hypothese": "Un agent PPO (acteur-critique par actif, 3 seeds ensemblistes par fold) apprenant des poids market-neutral sur le top-50 perps avec recompense nette (couts 6 bps + funding, aversion au risque 1) bat tsmom_30 (0.741) et tous les seuils COMMON en OOS.",
+   "features": "9 features cross-section z-scorees par date : ret1, ret3, ret7, ret30, vol7, vol30 (log), funding_z, taker_z (taker_buy_base/volume), qv_z (log quote volume)",
+   "modele": "PPO maison : encodeur MLP par actif (hidden 24, tanh), tete acteur -> tanh -> poids |w|1 dollar-neutres (alpha persistance init 2.0), critique pooling (moyenne, ecart-type), sigma appris ; 40 iterations, lr 3e-3, clip 0.2, gamma 0.99, GAE 0.95, 4 epochs PPO, reward scale 100, risk aversion 1.0",
+   "metrique": "sharpe net OOS (walk-forward purge 365/90/7, 24 folds, 3 seeds/fold)",
+   "seuil": "Sharpe OOS >= 0.8 ; t >= 2 ; DSR >= 0.95 ; maxDD < 0.25 ; Sharpe x2 >= 0.8 ; bat tsmom_30 (0.741) et random (-0.239)",
+   "split": "DEV <= 2026-05-31 ; hold-out 2026-06-01..2026-12-21 interdit",
+   "date_utc": "2026-12-22T23:59:47+00:00",
+   "prev_hash": "GENESIS",
+   "hash": "8bd4437f66e6fc49364f58e9fa7af222366d3a4d71499e82c9c4d32607b7861a"
+  },
+  {
+   "id": "A6-E02",
+   "hypothese": "Variante de reglage dev : persistance reduite (init_alpha 0.5), lr 0.01, sigma annealed vers log_std_end=-2.3 -> moins de turnover, meilleur Sharpe net.",
+   "features": "identiques a A6-E01",
+   "modele": "identiques a A6-E01 sauf init_alpha=0.5, lr=0.01, log_std_end=-2.3",
+   "metrique": "sharpe net OOS (walk-forward purge 365/90/7, 24 folds, 3 seeds/fold)",
+   "seuil": "identiques a A6-E01",
+   "split": "DEV <= 2026-05-31 ; hold-out 2026-06-01..2026-12-21 interdit",
+   "date_utc": "2026-12-22T23:59:47+00:00",
+   "prev_hash": "8bd4437f66e6fc49364f58e9fa7af222366d3a4d71499e82c9c4d32607b7861a",
+   "hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e"
+  }
+ ]
+}
