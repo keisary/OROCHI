@@ -27,10 +27,14 @@ from approaches.a6_joueur.src.walkforward import _renorm_rows, evaluate_oos  # n
 from socle.backtest.walkforward import purged_splits  # noqa: E402
 
 _DS = None
+_SEEDS = (0, 1, 2)
+_DEVICE = "cpu"
 
 
-def _init():
-    global _DS
+def _init(seeds, device="cpu"):
+    global _DS, _SEEDS, _DEVICE
+    _SEEDS = tuple(int(s) for s in seeds)
+    _DEVICE = str(device)
     torch.set_num_threads(1)
     panel = D.load_panel()
     _DS = D.build_dataset(panel)
@@ -41,11 +45,11 @@ def _run_fold(k: int):
     T, N, F = ds.features.shape
     splits = list(purged_splits(T, D.PROTO["train"], D.PROTO["test"], D.PROTO["embargo"]))
     trs, tre, tes, tee = splits[k]
-    train_fold = make_fold_tensors(ds, trs, tre, "cpu")
-    test_fold = make_fold_tensors(ds, tes, tee, "cpu")
+    train_fold = make_fold_tensors(ds, trs, tre, _DEVICE)
+    test_fold = make_fold_tensors(ds, tes, tee, _DEVICE)
     seed_ws, train_sharpes, train_means = [], [], []
-    for s in (0, 1, 2):
-        actor, _ = train_ppo(train_fold, seed=int(s), device="cpu", n_features=F, verbose=False)
+    for s in _SEEDS:
+        actor, _ = train_ppo(train_fold, seed=int(s), device=_DEVICE, n_features=F, verbose=False)
         w_test, _rw, r_test, t_test, _si = rollout_deterministic(actor, test_fold)
         w_full = slots_to_full_weights(w_test, test_fold).cpu().numpy().astype(np.float64)
         seed_ws.append(w_full)
@@ -65,6 +69,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 4) - 4))
     ap.add_argument("--out", default=str(ROOT / "approaches/a6_joueur/results/diag_e01.npz"))
+    ap.add_argument("--seeds", default="0,1,2")
+    ap.add_argument("--device", default="cpu")
     args = ap.parse_args(argv)
     t0 = time.time()
     panel = D.load_panel()
@@ -77,7 +83,8 @@ def main(argv=None):
     covered = np.zeros(T, dtype=bool)
     seed_ws = [None] * nfold
     fold_diag = [None] * nfold
-    with ProcessPoolExecutor(max_workers=args.workers, initializer=_init) as ex:
+    seeds = tuple(int(s) for s in args.seeds.split(","))
+    with ProcessPoolExecutor(max_workers=args.workers, initializer=_init, initargs=(seeds, args.device)) as ex:
         for res in ex.map(_run_fold, range(nfold)):
             k = res["k"]
             tes, tee = res["tes"], res["tee"]
@@ -90,9 +97,12 @@ def main(argv=None):
     print("[diag] E01 replay summary:", {k: round(v, 4) if isinstance(v, float) else v for k, v in ev["summary"].items()})
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    seed_arr = np.empty(len(seed_ws), dtype=object)
+    for i, a in enumerate(seed_ws):
+        seed_arr[i] = a
     np.savez_compressed(
         out, weights=weights.astype(np.float32), covered=covered,
-        seed_weights=np.stack(seed_ws).astype(np.float32),
+        seed_weights=seed_arr,
         fold_diag=np.array(fold_diag, dtype=object),
         dates=np.array([str(d.date()) for d in ds.dates]),
         symbols=np.array(ds.symbols),

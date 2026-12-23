@@ -37,7 +37,18 @@ DEFAULTS = dict(
     max_grad_norm=0.5,
     log_std_min=-3.0,
     log_std_max=0.5,
+    # --- deep-dive v2 ---
+    smooth=1.0,          # 1.0 = pas de lissage ; w_exec = w_prev + smooth*(w_tgt - w_prev)
+    cap=None,            # plafond |w_i| <= cap (projection) ; None = pas de plafond
+    var_scale=1.0,       # penalite variance = risk_aversion * var_scale * r_net^2 (1.0 = v0)
+    hhi_penalty=0.0,     # penalite concentration = hhi_penalty * sum(w^2)
+    dd_penalty=0.0,      # penalite drawdown = dd_penalty * dd_t
+    turn_penalty=0.0,    # penalite turnover additionnelle = turn_penalty * turnover
+    prior_scale=0.0,     # prior fixe sur une feature (ex. momentum composite)
+    prior_idx=-1,        # index de la feature du prior
 )
+
+ENV_KEYS = ("smooth", "cap", "var_scale", "hhi_penalty", "dd_penalty", "turn_penalty")
 
 
 def train_ppo(fold: FoldTensors, seed: int = 0, device: str = "cpu",
@@ -50,6 +61,7 @@ def train_ppo(fold: FoldTensors, seed: int = 0, device: str = "cpu",
     if unknown:
         raise TypeError(f"hyperparametres inconnus: {sorted(unknown)}")
     cfg.update(kwargs)
+    env_kwargs = {k: cfg[k] for k in ENV_KEYS}
 
     torch.manual_seed(int(seed))
     np.random.seed(int(seed))
@@ -61,9 +73,10 @@ def train_ppo(fold: FoldTensors, seed: int = 0, device: str = "cpu",
                         n_hidden_layers=cfg["n_hidden_layers"],
                         linear_actor=cfg["linear_actor"],
                         init_log_std=cfg["init_log_std"], init_alpha=cfg["init_alpha"],
-                        head_init_std=cfg["head_init_std"]).to(device)
+                        head_init_std=cfg["head_init_std"],
+                        prior_scale=cfg["prior_scale"], prior_idx=cfg["prior_idx"]).to(device)
     opt = torch.optim.Adam(actor.parameters(), lr=cfg["lr"])
-    env = PortfolioEnv(fold, cost_bps=cost_bps, risk_aversion=risk_aversion)
+    env = PortfolioEnv(fold, cost_bps=cost_bps, risk_aversion=risk_aversion, **env_kwargs)
     history = []
     T = env.T
 

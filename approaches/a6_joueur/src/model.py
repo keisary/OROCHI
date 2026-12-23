@@ -44,11 +44,14 @@ class ActorCritic(nn.Module):
     def __init__(self, n_features: int = N_FEATURES, hidden: int = 24,
                  n_hidden_layers: int = 1, linear_actor: bool = False,
                  init_log_std: float = -1.2, init_alpha: float = 2.0,
-                 head_init_std: float = 0.05):
+                 head_init_std: float = 0.05, prior_scale: float = 0.0,
+                 prior_idx: int = -1):
         super().__init__()
         self.n_features = int(n_features)
         self.hidden = int(hidden)
         self.linear_actor = bool(linear_actor)
+        self.prior_scale = float(prior_scale)
+        self.prior_idx = int(prior_idx)
         layers: list[nn.Module] = [nn.Linear(self.n_features, self.hidden), nn.Tanh()]
         for _ in range(int(n_hidden_layers) - 1):
             layers += [nn.Linear(self.hidden, self.hidden), nn.Tanh()]
@@ -94,6 +97,8 @@ class ActorCritic(nn.Module):
         s = self.actor_head(h).squeeze(-1)
         if self.linear_actor:
             s = s + self.lin(x).squeeze(-1)
+        if self.prior_scale != 0.0 and self.prior_idx >= 0:
+            s = s + self.prior_scale * x[..., self.prior_idx]
         return s + self.alpha * w_prev
 
     def scores(self, x: torch.Tensor, w_prev: torch.Tensor) -> torch.Tensor:
