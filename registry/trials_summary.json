@@ -1,11 +1,11 @@
 {
- "total_n_trials": 110,
+ "total_n_trials": 115,
  "approaches": [
   {
    "approach": "a1_classeur",
-   "n_trials": 4,
+   "n_trials": 9,
    "chain_ok": true,
-   "last_hash": "c1c1ccc8b7863f2fbc3d2e890d5b79a72bf4cb89b55454fd9e57edd626264a72"
+   "last_hash": "0d5fc936ea9ab2d13eadf113661521cc17a7d4debe94e35c67d69eb32027ddcc"
   },
   {
    "approach": "a2_porteur",
