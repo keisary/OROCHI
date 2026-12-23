@@ -1,5 +1,5 @@
 {
- "total_n_trials": 47,
+ "total_n_trials": 110,
  "approaches": [
   {
    "approach": "a1_classeur",
@@ -9,9 +9,9 @@
   },
   {
    "approach": "a2_porteur",
-   "n_trials": 14,
+   "n_trials": 41,
    "chain_ok": true,
-   "last_hash": "5e69166c16853c88f656329715814eb9470e5e70d4f21f0a16e3201220115db7"
+   "last_hash": "0a80870d394a6fdac837b35e15baf143e56a5dbca1e487f32bfc427ed671b020"
   },
   {
    "approach": "a3_trend",
@@ -54,6 +54,12 @@
    "n_trials": 4,
    "chain_ok": true,
    "last_hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46"
+  },
+  {
+   "approach": "systeme",
+   "n_trials": 36,
+   "chain_ok": true,
+   "last_hash": "eaeed72ec9051882da9f522373c21f367090e52163f957a0b948e6416f6e0b87"
   }
  ]
 }

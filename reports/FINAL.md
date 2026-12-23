@@ -1,3 +1,26 @@
+> **MISE À JOUR 2026-12-23 — v2 deep + hold-out A2-E38 (verdict final)**
+
+Après la v0 (0/9 GO), la v2 a produit un **candidat GO** : **A2-E38** (carry funding, fenêtre 7 j,
+lag 0, quintiles 30 %, âge ≥ 90 j, inv-vol, convention f_{t+1}) — dev : Sharpe 1.892, t 4.52,
+DSR(40) 0.991, DSR(n=114) 0.976, maxDD 0.194, ×2 1.523 ; review indépendant GO concordant.
+
+**Hold-out ouvert UNE fois** (protocole `docs/HOLDOUT-A2.md`, commit `b8d68e8` avant exécution ;
+`reports/A2-HOLDOUT.json`) — période 2026-06-01 → 2026-12-20 (203 jours) :
+
+| | Sharpe net | t | maxDD | total | ×2 |
+|---|---|---|---|---|---|
+| **A2-E38 (hold-out)** | **0.15** | 0.11 | 0.078 | **+0.62 %** | -0.29 |
+| tsmom_30 même période | 1.66 | 1.24 | 0.154 | +40.3 % | — |
+
+→ **CANDIDAT NON CONFIRMÉ** : le edge carry de la période dev ne s'est pas reproduit sur le
+hold-out (Sharpe 0.15, +0.6 % en 7 mois, sous tsmom_30 à 1.66). **OROCHI v1 : aucun système
+déployable.** Hold-out consommé (règle : une seule ouverture).
+
+Autres résultats v2 : composite SYS-E32 (1.584, DSR cum 0.909 → NO-GO littéral), A1 deep NO-GO
+(0.622), A4 deep NO-GO (pas de nouvel essai), A6 deep interrompu (CHECKPOINT). n_trials cumulé : 115.
+
+---
+
 # OROCHI — rapport final (2026-12-23)
 
 ## Verdict global

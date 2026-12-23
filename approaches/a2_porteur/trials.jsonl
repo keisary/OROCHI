@@ -1,5 +1,5 @@
 {
- "last_hash": "dfd6748a42154a495e006f1dbac3f61cdd681ac069f16f7cf4ed6682e1c08438",
+ "last_hash": "0a80870d394a6fdac837b35e15baf143e56a5dbca1e487f32bfc427ed671b020",
  "entries": [
   {
    "id": "A2-E01",
@@ -1242,6 +1242,17 @@
    },
    "prev_hash": "f9b938b7428fd159dd4958fb0e5bcf843bad13768625c9e88051f42d4cf18473",
    "hash": "dfd6748a42154a495e006f1dbac3f61cdd681ac069f16f7cf4ed6682e1c08438"
+  },
+  {
+   "id": "A2-HOLDOUT",
+   "hypothese": "Le candidat A2-E38 (params figes) confirme sur le hold-out 2026-06-01 -> 2026-12-20 : Sharpe net > 0 et rendement total > 0.",
+   "modele": "A2-E38 (carry funding, fenetre 7j, lag 0, quintiles 30%, age>=90, invvol, rebal 1, f_{t+1})",
+   "metrique": "sharpe net hold-out ; rendement total ; maxDD",
+   "seuil": "> 0 (confirmation forte si >= 0.8)",
+   "split": "hold-out 2026-06-01 -> 2026-12-21, ouvert une seule fois",
+   "date_utc": "2026-12-23T08:17:37+00:00",
+   "prev_hash": "dfd6748a42154a495e006f1dbac3f61cdd681ac069f16f7cf4ed6682e1c08438",
+   "hash": "0a80870d394a6fdac837b35e15baf143e56a5dbca1e487f32bfc427ed671b020"
   }
  ]
 }
