@@ -1,28 +1,33 @@
 # DUKA1H — CHECKPOINT
 
-## Étape 1-2 : LIT + PREREGISTRATION + trials pré-enregistrés (2026-12-23)
+## Étape 1-2 : LIT + PREREGISTRATION + trials (2026-12-23)
+`LIT.md` (8 réf.), `PREREGISTRATION.md`, `trials.jsonl` (23 essais, chaîne valide ; cumul 162).
+Commit `DUKA1H: LIT + PREREGISTRATION + 23 essais pre-enregistres`.
 
-**État** : `LIT.md` (8 références, diagnostic DEV brut), `PREREGISTRATION.md`
-(nettoyage, spread proxy DEV, juge, 23 essais) et `trials.jsonl` (23 essais, chaîne
-SHA-256 valide, n_trials chantier = 23 ; cumul projet 139 + 23 = **162**).
+## Étape 3 : code + tests (2026-12-23)
+- `src/` : config, data (DEV tronqué, nettoyage, spread proxy DEV), sessions (fenêtres locales,
+  masques overnight/intraday/exit), costs, weights (moteur deux couches gap+corps), risk
+  (vol targeting EWMA causal), evaluate (agrégation jour UTC, métriques, nested WF), diagnostics,
+  experiments. `run.py` : ~28 s.
+- `tests/` : 18 tests verts dont 4 no-lookahead (perturbation des prix futurs → poids passés
+  inchangés ; `daily_close` ne lit rien après 22:00 UTC ; Gao n'utilise que la 1re heure).
+- Deux bugs corrigés avant tout résultat retenu : (a) `daily_close` incluait la barre 23:00
+  (look-ahead 2 h → TSMOM FX 24 h affichait un faux Sharpe 2,13) ; (b) le moteur close-to-close
+  ratait le gap d'ouverture quand la 1re barre de séance est à 09:00 ET → moteur deux couches.
+- Erratum pré-enregistrement : univers FX 53 → 47 paires (les paires crypto 6 lettres et
+  XAUUSD/XAGUSD étaient comptées comme FX) ; documenté dans `PREREGISTRATION.md`.
 
-**Chiffres clés (audit DEV, brut, sans coûts)** — 79 instruments présents en
-2015-2020, 78 avec spread proxy (XAGAUD exclu), 42 549 heures, 2,37 M barres :
-- Overnight indices (fenêtre de séance locale, DEV) : USA500 +6,1 %/an (Sharpe 0,48)
-  vs intraday +5,7 % (0,44) ; USATECH +12,0 (0,88) vs +9,0 (0,56) ; DEU +11,9 (0,90)
-  vs −4,3 (−0,28) ; ESP +11,7 (0,88) vs −13,4 (−0,85) ; USSC2000 (2019-20) +16,9
-  (0,81) vs −5,8 (−0,28).
-- Coût 2 jambes/jour (spread proxy DEV) : USA500 3,3 bps → 8,3 %/an ; DEU 5,8 bps
-  → 14,5 %/an ; USATECH 3,7 → 9,3 %/an.
-- Gao 1h (première heure ET → dernière heure ET) : corr USA500 −0,09, USATECH
-  −0,06, DEU 0,00 → pas de momentum intraday à cette résolution.
-- TSMOM horaire FX : corr(passé k h, 1 h suivante) ≈ |0,01| pour k=1-240 h.
-- Overnight : autocorr −0,10 à −0,17 ; corr(intraday t, overnight t+1) = −0,15
-  (USA500) ; conditionnel intraday<0 : 3,9 bps/nuit tradée vs coût 3,3 bps.
-- Gap week-end : majeurs FX −2 à −6 bps (t −2 à −3,7) mais coût 2-4 bps.
+## Étape 4 : évaluation DEV (2026-12-23)
+23 essais évalués, DEV seule. **VERDICT NO-GO** (n_trials total = 162).
+- Candidat E05 (overnight US expo 0,5) : Sharpe net −0,037, t −0,11, DSR 0,003, maxDD 0,238,
+  ×2 −0,530, turnover 0,684 ; brut 0,455. Échoue 5 seuils / 6.
+- Meilleur essai non-baseline : E09 (overnight + SMA200) 0,176 (brut 0,752, maxDD 0,126,
+  2/3 sous-périodes, turnover 0,538). Baseline E01 buy&hold USA500 : 0,536.
+- Décomposition brute : overnight indices 6,1-18,7 %/an (Sharpe 0,43-0,92), intraday négatif
+  sur 7/14 indices ; coûts AR 6,2-21,6 %/an → la prime est absorbée.
+- Gao 1h : corr ≈ −0,09 ; sessions FX, TSMOM 1-120 h, XSMOM : bruts ≈ 0 ou négatifs.
 
-**Décision** : passer à l'implémentation (`src/`, `tests/`, `run.py`) et évaluer les
-23 essais sur DEV seule. Aucun chiffre net n'a encore été calculé.
-
-**Prochaine étape** : code + ≥ 8 tests (no-lookahead), run DEV, ablations,
-REPORT.md + reports/DUKA1H.json + reports/DUKA1H.md.
+## Décision / prochaine étape
+Chantier clos : non concluant, rapport `REPORT.md`, `reports/DUKA1H.json`, `reports/DUKA1H.md`.
+Briques pour le composite : décomposition overnight/intraday, filtre SMA200 sur l'overnight,
+reversal conditionnel, gap week-end FX. Hold-out 2021-2026 intact.

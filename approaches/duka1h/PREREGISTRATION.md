@@ -50,9 +50,14 @@ date > DEV_END apparaît).
   UTC). Le poids décidé à l'ancre s'applique des barres `≥ ancre` jusqu'à l'ancre
   suivante (détention ~24 h). Un signal n'utilise que des closes d'ancre ≤ ancre
   courante (décalage d'au moins 1 barre).
-- FX : les paires à 6 lettres (EURUSD, USDJPY, …), **53 paires** en DEV. Majeurs
+- FX : les paires à 6 lettres (EURUSD, USDJPY, …), **47 paires** en DEV. Majeurs
   (10) : EURUSD, USDJPY, GBPUSD, AUDUSD, USDCHF, USDCAD, NZDUSD, EURGBP, EURJPY,
   GBPJPY.
+  *Erratum 2026-12-23 (avant tout run évalué)* : la première rédaction comptait
+  « 53 paires à 6 lettres » ; ce filtre attrapait aussi 4 paires crypto
+  (BTCUSD, ETHUSD, LTCUSD, TRXUSD) et les métaux XAUUSD/XAGUSD. L'univers FX est
+  corrigé en **47 paires** (deux codes de devises). Aucun seuil, aucune hypothèse,
+  aucun essai n'est modifié.
 - Indices (14) : USA500, USA30, USATECH, USSC2000, DEU, FRA, GBR, JPN, HKG, AUS,
   CHE, EUS, ESP, ITA (.IDX*). Panier US = USA500, USA30, USATECH, USSC2000.
 
