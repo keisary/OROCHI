@@ -64,6 +64,7 @@ class DatasetV2:
     X_v0: pd.DataFrame
     beta: pd.DataFrame
     cutoff: str | None
+    fund7: pd.DataFrame | None = None
     _labels: dict = field(default_factory=dict)
     _label_arrays: dict = field(default_factory=dict)
 
@@ -90,7 +91,7 @@ def make_dataset(panel: pd.DataFrame, cutoff: str | None = CUTOFF, top: int = 50
     mask = oos_mask(len(dates))
     return DatasetV2(panel=panel, closes=closes, funding_w=funding_w, eligible=elig,
                      dates=dates, mask=mask, n_rows=int(len(panel)), X=X, X_v0=X_v0,
-                     beta=feats_v2["beta_btc"], cutoff=cutoff)
+                     beta=feats_v2["beta_btc"], cutoff=cutoff, fund7=fund7)
 
 
 def label_matrix(ds: DatasetV2, h: int, net: bool = False) -> pd.DataFrame:

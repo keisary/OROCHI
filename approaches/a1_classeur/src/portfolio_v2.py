@@ -40,6 +40,8 @@ class PortSpec:
     beta_neutral: bool = False
     min_names: int = 4
     smooth: int = 1               # moyenne mobile trailee des scores (1 = aucune)
+    fund_excl_short: float = 0.0  # exclut de la jambe short les noms dont le rang de
+    fund_excl_all: float = 0.0    # fund_mean_7 est < q ; idem tout le portefeuille
 
     def as_dict(self) -> dict:
         return {k: v for k, v in self.__dict__.items()}
@@ -126,8 +128,42 @@ def _beta_hedge(w: np.ndarray, beta_row: np.ndarray, btc_idx: int | None) -> np.
 
 
 # ----------------------------------------------------------------------------- pass 1
+def _renorm_sides(w: np.ndarray) -> np.ndarray:
+    """Renormalise chaque jambe a +/-0.5 (dollar-neutre, |w|_1 = 1)."""
+    out = w.copy()
+    pos = out > 0
+    neg = out < 0
+    if pos.any():
+        s = out[pos].sum()
+        if s > 0:
+            out[pos] = out[pos] / s * 0.5
+    if neg.any():
+        s = -out[neg].sum()
+        if s > 0:
+            out[neg] = out[neg] / s * 0.5
+    return out
+
+
+def _apply_funding_filter(w: np.ndarray, fund_row: np.ndarray, spec: "PortSpec") -> np.ndarray:
+    """Exclut les noms a funding trop negatif (cout de short) puis renormalise les jambes."""
+    if spec.fund_excl_short <= 0 and spec.fund_excl_all <= 0:
+        return w
+    ok = np.isfinite(fund_row) & (w != 0)
+    if ok.sum() < 4:
+        return w
+    fr = np.full_like(w, np.nan)
+    fr[ok] = pd.Series(fund_row[ok]).rank(method="average").to_numpy() / (ok.sum() + 1.0)
+    out = w.copy()
+    if spec.fund_excl_all > 0:
+        out[(fr < spec.fund_excl_all) & (w != 0)] = 0.0
+    elif spec.fund_excl_short > 0:
+        out[(fr < spec.fund_excl_short) & (w < 0)] = 0.0
+    return _renorm_sides(out)
+
+
 def held_weights(scores: pd.DataFrame, eligible: pd.DataFrame, spec: PortSpec,
-                 beta: pd.DataFrame | None = None) -> pd.DataFrame:
+                 beta: pd.DataFrame | None = None,
+                 funding: pd.DataFrame | None = None) -> pd.DataFrame:
     """Poids tenus AVANT vol targeting (rebalance, bande, alpha, cap, hedge beta)."""
     idx, cols = scores.index, scores.columns
     if int(spec.smooth) > 1:
@@ -137,6 +173,9 @@ def held_weights(scores: pd.DataFrame, eligible: pd.DataFrame, spec: PortSpec,
     B = None
     if beta is not None:
         B = beta.reindex(index=idx, columns=cols).to_numpy(dtype=float)
+    F = None
+    if funding is not None and (spec.fund_excl_short > 0 or spec.fund_excl_all > 0):
+        F = funding.reindex(index=idx, columns=cols).to_numpy(dtype=float)
     btc_idx = cols.get_loc("BTCUSDT") if "BTCUSDT" in cols else None
     T, N = S.shape
     H = np.zeros((T, N))
@@ -147,6 +186,8 @@ def held_weights(scores: pd.DataFrame, eligible: pd.DataFrame, spec: PortSpec,
         ok = np.isfinite(s) & m
         if int(ok.sum()) >= spec.min_names:
             tgt = _base_target(s, m, spec.mode, spec.min_names)
+            if F is not None:
+                tgt = _apply_funding_filter(tgt, F[t], spec)
             if spec.cap is not None:
                 tgt = _cap_weights(tgt, spec.cap, ok)
             if spec.beta_neutral and B is not None:
@@ -191,9 +232,10 @@ def vol_scale(held: pd.DataFrame, closes: pd.DataFrame, spec: PortSpec) -> pd.Se
 
 
 def build_weights(scores: pd.DataFrame, eligible: pd.DataFrame, closes: pd.DataFrame,
-                  spec: PortSpec, beta: pd.DataFrame | None = None) -> pd.DataFrame:
+                  spec: PortSpec, beta: pd.DataFrame | None = None,
+                  funding: pd.DataFrame | None = None) -> pd.DataFrame:
     """Poids finaux (DataFrame ts x symbol) : pass 1 + vol targeting."""
-    held = held_weights(scores, eligible, spec, beta=beta).reindex(
+    held = held_weights(scores, eligible, spec, beta=beta, funding=funding).reindex(
         index=closes.index, columns=closes.columns).fillna(0.0)
     k = vol_scale(held, closes, spec)
     w = held.mul(k, axis=0)
