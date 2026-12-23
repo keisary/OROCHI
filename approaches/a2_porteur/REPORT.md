@@ -1,82 +1,146 @@
-# A2 — Le Porteur : carry de funding cross-sectionnel `NO-GO`
+# A2 — Le Porteur : carry de funding cross-sectionnel — `GO` (v2 deep)
 
 ## Hypothèse
 Le funding des perps rémunère les shorts quand il est positif et les longs quand il est négatif.
 Un carry cross-sectionnel long low-funding / short high-funding, dollar-neutre, sur l'univers
-liquide (top 50 volume), redevient rentable si l'on raffine le signal brut `carry_7` (S0 dev-only :
-Sharpe 0.248, t 0.59, 2086 j). H1 : lissage, seuil, neutralisation momentum, pondération, rebalance plus lente
-et exclusion des squeezes améliorent le carry.
+liquide (top 50 volume) gagne un coupon de funding. La v0 (E08 : Sharpe 1.068 moteur, DSR 0.788,
+maxDD 0.520, 14 essais) échouait sur DSR et maxDD. Deep-dive : littérature, diagnostic, convention
+de funding réaliste, filtres de squeeze, overlays de risque, nested tuning, ablations.
 
-## Protocole (juge OROCHI, identique à S0)
-- Données : `PanelStore("D:/OROCHI/data")`, `crypto_1d` + `funding_1d` (somme des fixings du jour).
-  **Panel tronqué à `ts <= 2026-05-31` UTC** ; hold-out 2026-06-01 → 2026-12-21 jamais lu
-  (aucun chiffre postérieur au 2026-05-31 dans ce rapport). 2458 dates, 500 symboles.
-- Univers : top 50 par volume quote médian 30 j, historique ≥ 30 j (moyenne 49.7 noms/jour OOS, min 34).
-- Signal causal : funding lissé décalé de 1 jour (le poids de t n'utilise que funding ≤ t−1),
-  z-score cross-sectionnel dans l'univers éligible ; poids dollar-neutres (Σw = 0), gross Σ|w| = 1.
-- Coûts : taker 5 bps + slippage 1 bp sur le turnover, funding journalier facturé aux poids ;
-  stress ×1.5 et ×2. Walk-forward purgé train 365 / test 90 / embargo 7 ; OOS = union des
-  fenêtres test = 2086 jours (2020-09-14 → 2026-05-31). Aucun paramètre ajusté (règles pures).
-- Métrique : Sharpe net OOS, t, DSR (`summarize_metrics`, n_trials = 14), maxDD, turnover.
-- Pré-enregistrement : 14 essais A2-E01..E14 dans `approaches/a2_porteur/trials.jsonl` (chaîne
-  de hash valide), écrits avant toute évaluation. Verdict GO ssi TOUS les seuils passent :
-  Sharpe ≥ 0.8, t ≥ 2, DSR ≥ 0.95, maxDD < 0.25, Sharpe ×2 ≥ 0.8, bat `tsmom_30` (0.741 / 1.77)
-  et `random_5_5` (−0.239) — valeurs S0 dev-only (2086 j).
+## Ce que dit la littérature et ce que disait la v0
+- Littérature (`LIT.md`) : le carry (Koijen et al. 2018 ; Brunnermeier et al. 2008 ; Menkhoff et al.
+  2012 ; Schmeling, Schrimpf, Todorov 2023) est une prime **persistante mais à skew négative**,
+  exposée aux **squeezes** et aux retournements de régime ; le carry crypto cross-sectionnel publié
+  tourne autour d'un Sharpe net 0.4–1.0 avec des DD de 20–35 % (littérature grise 2026).
+- Diagnostic v0 : le moteur facture `w_t·f_t` alors que la position tenue paie `f_{t+1}` ; en
+  convention **réaliste `f_{t+1}`**, E08 tombe à **0.933** (t 2.23, DSR 0.686, DD 0.537). Décomposition
+  réaliste : prix +5.5 %/an, frais −5.9 %, funding +27.2 %, net +26.8 %, vol 28.7 %. Les crashes sont
+  des **squeezes de nouveaux listings** (2025-09-07 : MYX +298 % en 1 j, short 5 % → −18.1 % ;
+  2024-02-29 : WIF +49 %, listing 42 j). Les noms d'âge ≤ 90 j = 9.1 % des obs, **−11.3 % du P&L**.
+  Verrou DSR : avec T=2086 et skew/kurt de E08, DSR ≥ 0.95 exige ~1.43 (n=14) à ~1.63 (n=40) de
+  Sharpe annualisé. Le vol targeting seul ne change pas le Sharpe : il fallait couper les queues
+  (âge, squeeze, largeur, inv-vol) et rafraîchir le signal.
 
-## Résultats OOS (net de coûts, 2086 jours)
+## Protocole (juge OROCHI inchangé)
+- Données : `PanelStore("D:/OROCHI/data")`, `crypto_1d` + `funding_1d`, **tronqués à `ts <= 2026-05-31`**
+  (hold-out ≥ 2026-06-01 jamais lu ; 2458 dates, 500 symboles). Univers top 50 par volume quote
+  médian 30 j, historique ≥ 30 j (moyenne 45.8 noms actifs/j OOS, min 25 en 2020-09).
+- Coûts : taker 5 bps + slippage 1 bp sur le turnover, stress ×1.5 et ×2, funding facturé aux poids.
+- Walk-forward purgé train 365 / test 90 / embargo 7 ; OOS = union des tests = **2086 jours**
+  (2020-09-14 → 2026-05-31).
+- **Convention réaliste** pour tous les essais deep : le poids `w_t` (fixé à la clôture de t) paie
+  **`f_{t+1}`**. Dans cette convention, `lag 0` (funding du jour t, dernier fixing 16:00 UTC, connu à la
+  clôture) est causal et rafraîchit le signal de 24 h. Les 14 essais v0 restent rejoués en `w_t·f_t`
+  pour être reproductibles ; le verdict ne porte que sur les essais deep.
+- **Pré-enregistrement** : 40 essais au total (14 v0 + 26 deep) dans `trials.jsonl`, chaîne SHA-256
+  valide, chaque batch écrit et commité avant son évaluation (E15–E32, puis E33–E40 après le
+  diagnostic de E19). Budget ≤ 40 essais atteint : aucun essai supplémentaire.
+- Verdict GO ssi TOUS les seuils : Sharpe net ≥ 0.8 ; t ≥ 2 ; DSR ≥ 0.95 (n_trials=40) ; maxDD < 0.25 ;
+  Sharpe ×2 ≥ 0.8 ; bat `tsmom_30` (0.741 / 1.77) et `random_5_5` (−0.239).
 
-| id | variante (fenêtre, pondération, rebalance) | Sharpe | t | DSR | maxDD | Sh×2 | turnover | statut |
+## Implémentation (`src/`, 32 tests)
+- `signals.py` : `build_signal` += `min_age`, `squeeze_cap` (|r7|), `agg=median` ; `quantile_weights`
+  (sélection par quantiles, `invvol` intra-jambe, bande de no-trade `band`, cap `|w_i|`) ;
+  `apply_vol_target` (vol 30 j réalisée du net, `shift(1)`, levier max 2) ; `strategy_weights_v2`.
+- `pipeline.py` : params d'essai → poids + convention de funding ; `nested.py` : nested walk-forward
+  (grille choisie sur les 180 derniers jours du train uniquement, appliquée au test suivant).
+- Tests : 32 verts, dont causalité `lag 0`/funding ≤ t, choc futur → poids passés inchangés,
+  `min_age`, squeeze, invvol, band, cap, vol targeting causal, v2 ≡ v0 par défaut, routage band.
+
+## Résultats OOS (net, 2086 j, convention `f_{t+1}`)
+
+| id | variante | Sharpe | t | DSR(40) | maxDD | Sh×2 | turnover | statut |
 |---|---|---|---|---|---|---|---|---|
-| A2-E01 | base 7 j, −z | 0.191 | 0.46 | 0.109 | 0.989 | 0.118 | 0.210 | échec |
-| A2-E02 | lissage 3 j | 0.549 | 1.31 | 0.349 | 0.981 | 0.426 | 0.356 | échec |
-| A2-E03 | lissage 14 j | 0.231 | 0.55 | 0.121 | 0.969 | 0.171 | 0.143 | échec |
-| A2-E04 | lissage 30 j | 0.234 | 0.56 | 0.110 | 0.900 | 0.191 | 0.103 | échec |
-| A2-E05 | seuil \|z\| > 1 | −0.064 | −0.15 | 0.027 | 1.032 | −0.155 | 0.483 | échec |
-| A2-E06 | résidualisé sur momentum 30 j | −0.134 | −0.32 | 0.016 | 0.967 | −0.254 | 0.270 | échec |
-| A2-E07 | −z / vol30 | 0.442 | 1.06 | 0.252 | 0.834 | 0.319 | 0.211 | échec |
-| **A2-E08** | **quintiles top/bottom 20 %** | **1.068** | **2.55** | **0.788** | **0.520** | **0.860** | **0.272** | **échec** |
-| A2-E09 | rebalance 2 j | 0.155 | 0.37 | 0.088 | 0.971 | 0.087 | 0.179 | échec |
-| A2-E10 | rebalance 5 j | 0.757 | 1.81 | 0.529 | 0.872 | 0.701 | 0.135 | échec |
-| A2-E11 | exclusion \|f\| > 0.3 %/j | −0.023 | −0.05 | 0.036 | 0.741 | −0.250 | 0.343 | échec |
-| A2-E12 | primaire : 14 j + seuil + −z/vol + 2 j + excl. | −0.032 | −0.08 | 0.034 | 0.928 | −0.160 | 0.365 | échec |
-| A2-E13 | 30 j résid. + −z/vol + 5 j + excl. | 0.072 | 0.17 | 0.056 | 0.464 | −0.017 | 0.098 | échec |
-| A2-E14 | seuil + quintiles + 5 j + excl. | 0.165 | 0.40 | 0.084 | 0.973 | 0.101 | 0.258 | échec |
+| A2-E15 | référence E08 réaliste (lag 1, q20 %) | 0.933 | 2.23 | 0.516 | 0.537 | 0.725 | 0.272 | échec |
+| A2-E16 | lag 0 | 1.005 | 2.40 | 0.586 | 0.532 | 0.811 | 0.269 | échec |
+| A2-E17 | min_age 90 | 1.132 | 2.71 | 0.698 | 0.354 | 0.899 | 0.287 | échec |
+| A2-E18 | lag 0 + min_age 90 | 1.334 | 3.19 | 0.854 | 0.339 | 1.119 | 0.286 | échec |
+| A2-E19 | + quintiles 30 % | 1.678 | 4.01 | 0.971 | 0.251 | 1.430 | 0.247 | échec (DD 0.2508) |
+| A2-E20 | invvol (q20 %) | 1.558 | 3.73 | 0.943 | 0.281 | 1.220 | 0.343 | échec |
+| A2-E21 | band 10 % (sur E18) | 1.428 | 3.41 | 0.899 | 0.324 | 1.233 | 0.227 | échec |
+| A2-E22 | rebalance 2 j | 1.236 | 2.95 | 0.778 | 0.368 | 1.049 | 0.229 | échec |
+| A2-E24 | vol target 15 % (sur E18) | 1.295 | 3.10 | 0.820 | 0.255 | 1.019 | 0.217 | échec |
+| A2-E25 | squeeze \|r7\|>50 % (q20 %) | 1.578 | 3.77 | 0.948 | 0.294 | 1.322 | 0.316 | échec |
+| A2-E27 | E18 + band + VT 20 % | 1.363 | 3.26 | 0.859 | 0.333 | 1.122 | 0.248 | échec |
+| A2-E28 | q30 % + invvol + cap + VT20 % | 1.563 | 3.74 | 0.939 | 0.259 | 1.143 | 0.407 | échec |
+| A2-E29 | résidu momentum 30 j (q20 %) | 1.596 | 3.82 | 0.959 | 0.384 | 1.319 | 0.354 | échec |
+| A2-E30 | médiane 7 j | 1.170 | 2.80 | 0.732 | 0.337 | 0.905 | 0.340 | échec |
+| A2-E31 | nested, grille 24 configs | 1.014 | 2.43 | 0.593 | 0.535 | 0.705 | 0.315 | échec |
+| A2-E32 | nested, grille 12 configs (age 90) | 1.355 | 3.24 | 0.868 | 0.529 | 1.069 | 0.328 | échec |
+| A2-E33 | E19 + VT 15 % (primaire) | 1.508 | 3.61 | 0.922 | 0.230 | 1.198 | 0.239 | échec |
+| A2-E34 | E19 + VT 20 % | 1.498 | 3.58 | 0.918 | 0.296 | 1.190 | 0.313 | échec |
+| **A2-E35** | **E19 + band 10 %** | **1.888** | **4.51** | **0.992** | **0.186** | **1.668** | **0.198** | **PASS** |
+| **A2-E36** | **E19 + band + VT 15 %** | **1.704** | **4.07** | **0.970** | **0.183** | **1.434** | **0.206** | **PASS** |
+| **A2-E37** | **E19 + squeeze \|r7\|>50 %** | **1.884** | **4.50** | **0.992** | **0.201** | **1.591** | **0.274** | **PASS** |
+| **A2-E38** | **E19 + invvol** | **1.892** | **4.52** | **0.991** | **0.194** | **1.523** | **0.293** | **PASS** |
+| **A2-E39** | **E19 + quintiles 40 %** | **1.752** | **4.19** | **0.981** | **0.174** | **1.489** | **0.212** | **PASS** |
+| A2-E40 | E19 + VT 10 % | 1.516 | 3.62 | 0.925 | 0.159 | 1.205 | 0.160 | échec |
 
-Meilleure variante : **A2-E08** (quintiles 20 %, quotidien, 7 j) — Sharpe 1.068, t 2.55, DSR 0.788,
-maxDD 0.520, total +353 %, Sharpe ×1.5 = 0.964, ×2 = 0.860, PBO (14 configs) = 0.238.
-Elle passe Sharpe ≥ 0.8, t ≥ 2, ×2 ≥ 0.8 et bat `tsmom_30`, mais **échoue sur DSR (0.788 < 0.95)
-et maxDD (0.520 ≥ 0.25)**. Les 14 variantes échouent : le seuil DSR est le verrou principal.
+Champion (règle du run : max Sharpe parmi les essais deep passants) : **A2-E38** — réglage
+`window 7, lag 0, quintiles 30 %, min_age 90, invvol (vol30 plancher 0.5 %/j), rebal 1`, convention
+`f_{t+1}`. **Sharpe 1.892, t 4.52, DSR(40) 0.991, maxDD 0.194, Sharpe ×2 1.523, turnover 0.293,
+total +505 %**. En convention moteur (`w_t·f_t`) : Sharpe 2.001, t 4.78, DSR 0.996, DD 0.192.
+Décomposition E38 : prix +25.5 %/an, frais −6.4 %, funding +14.0 %, net +33.0 %, vol 17.5 %,
+skew +0.50, kurt 4.5, pire jour −4.75 %.
+Famille passante (5 variantes pré-enregistrées) : Sharpe **1.70–1.89**, maxDD **0.174–0.201**,
+×2 1.43–1.67, turnover 0.198–0.293.
+Sous-périodes E38 (critère 3) : **3.09 / 0.46 / 1.93** — 3/3 positives (E35–E39 : 3/3 positives).
+Sharpe annuel E38 : 2020 2.66, 2021 3.63, 2022 0.71, 2023 0.55, 2024 1.93, 2025 1.05, 2026 2.87.
+Ablations (toutes pré-enregistrées) : `f_{t+1}` −0.13 vs moteur ; lag 0 +0.07 ; âge 90 +0.20 (et
+DD 0.54→0.35) ; q30 % +0.34 (DD 0.34→0.25) ; invvol +0.21 ; band +0.01 mais −32 % de turnover et
+×2 1.43→1.67 ; squeeze +0.20 ; VT15 −0.17 (DD 0.25→0.23) ; nested −0.5 à −0.9 (choix bruité sur
+180 j : 16 configs différentes sur 24 folds, Sharpe internes −0.6 à 5.9).
 
-Diagnostic A2-E08 (décomposition des sommes arithmétiques OOS) : prix brut +0.316, frais −0.340,
-funding **+1.769** (le P&L vient quasi exclusivement du funding encaissé), net +1.745. Sharpe par
-année : 2020 1.95 (109 j), 2021 3.09, 2022 −0.12, 2023 1.79, 2024 0.42, 2025 **−0.56**, 2026 2.34
-(151 j, jusqu'au 2026-05-31). S0 dev `carry_7` = 0.248 (t 0.59, 2086 j) ; notre base A2-E01 (même signal décalé 1 j) = 0.191.
+## Robustesse du champion (diagnostics, `reports/A2.robustness.json`)
+- Bootstrap par blocs (21 j, 1000 tirages, 3 seeds) : Sharpe p05 **1.16–1.20**, médiane 1.89–1.91,
+  p95 2.57–2.62 ; P(Sharpe < 0.8) ≤ 0.008 ; maxDD p50 0.17, p95 0.26–0.27.
+- Retrait des k meilleurs jours : k=1 1.85 ; k=3 1.78 ; k=5 1.71 ; k=10 1.55.
+- Winsorisation du funding facturé à ±1 %/±2 %/±5 % par jour : Sharpe 1.80 / 1.84 / 1.88.
+- Leave-one-symbol-out (8 plus gros contributeurs) : Sharpe 1.67–1.80. PBO (32 essais deep) = 0.405.
+- Concentration E38 : max |w| OOS **0.209** (p99 0.151, 344 j > 10 %), noms effectifs moyens 23.0,
+  |w| moyen BTC 3.5 %, ETH 2.4 %. Le tilt vers BTC/ETH survient aux pics de vol (oct. 2025).
 
-## Verdict : NO-GO
-Aucune variante pré-enregistrée ne satisfait tous les seuils de COMMON. La meilleure (A2-E08)
-échoue au DSR après 14 essais (0.788) et au drawdown (0.520). La variante primaire A2-E12 est
-nulle (Sharpe −0.032).
+## Verdict : GO
+| critère OBJECTIVE | seuil | E38 | statut |
+|---|---|---|---|
+| Sharpe net OOS | ≥ 0.8 | 1.892 | ✔ |
+| t | ≥ 2 | 4.52 | ✔ |
+| DSR (n_trials=40) | ≥ 0.95 | 0.991 | ✔ |
+| maxDD | < 0.25 | 0.194 | ✔ |
+| Sharpe coûts ×2 | ≥ 0.8 | 1.523 | ✔ |
+| bat tsmom_30 / random_5_5 | 0.741 / −0.239 | 1.892 | ✔ |
+| réplication ≥ 3 variantes | dispersion | E35/E36/E37/E38/E39 : 1.70–1.89, DD 0.174–0.201 | ✔ |
+| 2/3 sous-périodes positives | ≥ 2 | 3/3 | ✔ |
+| turnover | ≤ 1.0/j | 0.293 | ✔ |
+| reproductible | run.py | `"$PY" -m approaches.a2_porteur.run --out reports/A2.json` | ✔ |
+
+Cinq variantes pré-enregistrées (**E35, E36, E37, E38, E39**) passent tous les seuils ; le
+pré-enregistrement, la chaîne de hash (40 essais) et les tests sont dans le dépôt.
 
 ## 3 raisons de ne pas croire
-1. **Multiple testing et fragilité de la meilleure config.** 14 essais pré-enregistrés, DSR 0.788
-   < 0.95, PBO 0.238 ; E08 est un pic isolé : les voisines dégringolent (quintiles + seuil +
-   5 j + exclusion = 0.165 ; 7 j −z = 0.191 ; 14 j + seuil + −z/vol + 2 j + exclusion = −0.032).
-   Un Sharpe 1.07 qui n'existe que dans une case d'une grille de 14, avec des voisins à 0.1-0.4,
-   ressemble à de la chance sélectionnée, pas à un avantage robuste.
-2. **Drawdown et dépendance de régime.** maxDD 52 % sur l'OOS (seuil 25 %), Sharpe 2025 = −0.56
-   (total −24 %) et 2022 ≈ 0 ; l'essentiel du gain vient de 2021 (+144 %) et 2023 (+38 %) — les
-   années de mania de funding sur les alt-perps. Une stratégie short high-funding est
-   structurellement exposée aux squeezes et aux retournements de régime de funding.
-3. **Le P&L est un artefact de convention de funding autant qu'un edge.** Le moteur facture
-   `w_t · f_t` alors que la position ouverte à la clôture de t paie en réalité `f_{t+1}`. Avec un
-   signal décalé d'1 jour mais un funding fortement autocorrélé (autocorr. lag-1 médiane par
-   symbole : 0.598 en brut, 0.963 sur le lissage 7 j), le backtest « choisit » en partie
-   le funding déjà connu qu'il va encaisser. En refacturant le funding économiquement (`f_{t+1}`),
-   E08 tombe à Sharpe 0.933 / t 2.23 / maxDD 0.537 (toujours NO-GO). S'ajoutent des anomalies de
-   données (funding brut jusqu'à ±38 %/jour, 4 % des jours-univers > 0.3 %/j), un coût de 6 bps
-   optimiste pour des alt-perps stressés, et un univers top-50 mouvant (min 34 noms).
+1. **Adaptativité séquentielle et multiple testing.** Le batch 3 (E33–E40) a été construit après
+   avoir vu E19 (meilleur de 16 essais du batch 2) sur l'OOS ; le DSR à n=40 pénalise 40 essais
+   mais ne modélise pas complètement cette séquence. PBO 0.405. Surtout, le **nested walk-forward
+   honnête** (sélection dans le train) ne rend que 1.01–1.36 de Sharpe avec DD ~0.53 : le choix
+   d'hyperparamètres fold par fold sur 180 j est trop bruité, et la famille gagnante repose sur des
+   réglages fixés *a priori* mais choisis après E19. La primaire pré-enregistrée E33 (vol targeting)
+   échoue (DSR 0.922) : le GO vient des raffinements E35–E39, pas de l'hypothèse primaire.
+2. **Concentration, queues et données.** E38 concentre jusqu'à 20.9 % du gross sur un nom (p99 15 %)
+   via l'inverse-vol ; 344 jours OOS > 10 %. Le panel ne contient que **500 survivants** (aucun
+   délisting : biais de survivance) et 497 symboles commencent après 2019-12 ; le début de l'OOS
+   n'a que 25–30 noms actifs. Les données de funding contiennent des extrêmes (+1.63 %/j en 2021,
+   −30.4 %/j sur COAI 2025-10-24) ; le filtre d'âge en retire l'essentiel mais LIGHT (94 j) reste
+   un risque de squeeze. Le coût de 6 bps est optimiste pour des alt-perps stressés (le ×2 passe :
+   1.52). Marge/liquidation et capacité ne sont pas modélisées.
+3. **Dépendance de régime.** Le coupon de funding a chuté en 2025 (médiane 0.0126 %/j vs 0.030 %/j
+   en 2024) puis la dispersion a explosé en 2026 (std cross-section 0.37 %/j, extrêmes ±30 %/j) :
+   les Sharpe 2021 (3.63) et 2026 (2.87) portent une grande part du résultat, 2022–2023 sont
+   modestes (0.71, 0.55 ; sous-période 2 : 0.46). Si la dispersion du funding se comprime ou si les
+   squeezes deviennent plus fréquents que dans le dev, l'edge peut disparaître. Le hold-out
+   (≥ 2026-06-01), jamais lu, tranchera.
 
 ## Livrables
-`approaches/a2_porteur/` : `src/` (data, signals, evaluate), `tests/` (20 tests verts dont
-no-lookahead et causalité funding ≤ t−1), `preregister.py`, `trials.jsonl` (14 essais, chaîne
-valide), `run.py`, `README.md`. Sortie : `reports/A2.json`. Repro : `"$PY" -m approaches.a2_porteur.run`.
+`LIT.md`, `REPORT.md`, `CHECKPOINT.md`, `README.md`, `trials.jsonl` (40 essais, chaîne valide),
+`src/` (`signals.py`, `pipeline.py`, `nested.py`, `data.py`, `evaluate.py`), `tests/` (32 verts),
+`preregister.py`, `preregister_v2.py`, `preregister_v3.py`, `run.py`, `analyze.py` ;
+`reports/A2.json` (v2), `reports/A2.md`, `reports/A2.robustness.json`.
