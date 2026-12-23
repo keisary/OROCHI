@@ -55,10 +55,9 @@ def run_backtest(weights: pd.DataFrame, bundle: DataBundle, n_trials: int = 1,
 def metrics_on(net: pd.Series, weights: pd.DataFrame, mask, n_trials: int = 1,
                periods: int = PERIODS) -> dict:
     m = np.asarray(mask, dtype=bool)
-    r = net[m]
+    r = net[m].dropna()
     w = weights[m]
     out = summarize_metrics(r, weights=w, n_trials=n_trials, periods=periods)
-    out["sharpe_gross"] = float(sharpe(r, periods=periods))
     out["vol_ann"] = float(r.std(ddof=1) * np.sqrt(periods)) if len(r) > 1 else 0.0
     out["ann_return"] = float(r.mean() * periods)
     return out

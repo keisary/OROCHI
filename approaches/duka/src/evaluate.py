@@ -33,7 +33,7 @@ def subperiod_metrics(net: pd.Series, weights: pd.DataFrame, n_trials: int = 1) 
     out = {}
     for name, start, end in SUBPERIODS:
         m = period_mask(net.index, start, end)
-        r = net[m]
+        r = net[m].dropna()
         out[name] = {
             "n": int(len(r)),
             "sharpe": float(sharpe(r, periods=252)) if len(r) > 2 else 0.0,

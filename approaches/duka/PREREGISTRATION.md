@@ -98,3 +98,23 @@ GO si et seulement si DUKA-E03 passe **tous** les seuils (avec n_trials total = 
 reste positif sur ≥ 2/3 sous-périodes, la dispersion des variantes est cohérente (≥ 3
 variantes pré-enregistrées) et les chiffres sont reproductibles via `run.py`. Sinon
 NO-GO (non concluant), avec chiffres, ablations et raisons.
+
+## 9. Addendum — batch 2 (pré-enregistré APRÈS le round 1, avant l'évaluation de E19-E22)
+Constat du round 1 (E01-E18, DEV seulement) : Sharpe **brut** ≈ 0 pour les signaux TSMOM
+(12m : −0,005 ; multi-horizons : −0,11), univers dominé par les FX (36/48), turnover
+élevé (0,40/j pour V1) et coûts 1,3-4,7 %/an. Quatre essais supplémentaires sont
+pré-enregistrés avant leur évaluation pour tester les explications concurrentes :
+- **DUKA-E19 (V8 non-FX)** : mêmes signaux/overlay que V1 sur les 12 instruments non-FX
+  (9 indices, XAU, LIGHT, BRENT) → le drag vient-il des FX ?
+- **DUKA-E20 (V9 weekday)** : calendrier lun-ven (supprime samedi/dimanche, barres fines
+  ~130/jour) → les horizons en lignes redeviennent 1/3/6/12 mois ; le bruit week-end
+  détruit-il le signal ?
+- **DUKA-E21 (V10 XSMOM)** : momentum transverse 12 mois (terciles haut/bas, 0 sinon),
+  rebalancement mensuel → le momentum existe-t-il en transverse ?
+- **DUKA-E22 (V11 slow monthly)** : horizons lents {63,126,252}, rebalancement mensuel,
+  bande 1,0/50 → le brut ~0 peut-il devenir positif net par réduction du turnover ?
+
+n_trials devient 115 + 22 = **137** ; DSR de tous les essais recalculé avec n_trials = 137.
+Le candidat principal reste DUKA-E03 (a priori). Ces essais sont des diagnostics/variantes
+supplémentaires, comptés dans n_trials.
+

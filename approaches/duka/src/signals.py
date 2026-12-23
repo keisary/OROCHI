@@ -66,3 +66,14 @@ def apply_stop(signal: pd.DataFrame, rets_h: dict[int, pd.DataFrame], horizon: i
     direction = (signal > 0).astype(float) - (signal < 0).astype(float)
     adverse = (direction * r) < -abs(float(threshold))
     return signal.mask(adverse, 0.0)
+
+
+def xs_rank_score(rets_h: dict[int, pd.DataFrame], eligible: pd.DataFrame,
+                  horizon: int = 252, quantile: float = 1.0 / 3.0) -> pd.DataFrame:
+    """Momentum transverse : +1 tercile haut, -1 tercile bas du rendement passé."""
+    r = rets_h[int(horizon)].where(eligible)
+    pct = r.rank(axis=1, pct=True)
+    out = pd.DataFrame(0.0, index=r.index, columns=r.columns)
+    out = out.mask(pct >= 1.0 - float(quantile), 1.0)
+    out = out.mask(pct <= float(quantile), -1.0)
+    return out.where(eligible, 0.0)
