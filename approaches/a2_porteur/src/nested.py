@@ -54,6 +54,7 @@ def nested_walkforward(funding: pd.DataFrame, closes: pd.DataFrame, elig: pd.Dat
     billed = funding.shift(-1)
     oos_w = pd.DataFrame(0.0, index=closes.index, columns=closes.columns)
     journal: list[dict] = []
+    full_cache: dict[tuple, pd.DataFrame] = {}
     for k, (tr_s, tr_e, te_s, te_e) in enumerate(purged_splits(n, int(train), int(test), int(embargo))):
         val_start = max(tr_s + 35, tr_e - int(selection_days))
         val_end = tr_e - 1  # t <= tr_e-2 : close[t+1] <= close[tr_e-1] reste dans le train
@@ -61,15 +62,33 @@ def nested_walkforward(funding: pd.DataFrame, closes: pd.DataFrame, elig: pd.Dat
         c_s = closes.iloc[sl]
         e_s = elig.iloc[sl]
         f_s = billed.iloc[sl]
-        scored: list[tuple[float, dict]] = []
+        i0 = val_start - tr_s
+        i1 = val_end - tr_s
+        # regroupe la grille par (window, min_age, quantile) : poids de base et vol
+        # realises calcules une seule fois par groupe, puis reutilises pour les
+        # variantes avec / sans vol target.
+        combos: dict[tuple, list[dict]] = {}
         for cfg in grid:
-            z_s = zs[_cfg_key(cfg)].iloc[sl]
-            w = _select_weights(z_s, c_s, e_s, f_s, cfg)
-            r = net_returns(w, c_s, funding_billed=f_s)
-            i0 = val_start - tr_s
-            i1 = val_end - tr_s
-            sc = float(sharpe(r.iloc[i0:i1])) if i1 > i0 + 1 else -1e9
-            scored.append((sc, cfg))
+            key = (int(cfg["window"]), int(cfg["min_age"]), float(cfg["quantile"]))
+            combos.setdefault(key, []).append(cfg)
+        scored: list[tuple[float, dict]] = []
+        for key, cfgs in combos.items():
+            z_s = zs[(key[0], key[1])].iloc[sl]
+            w_base = apply_rebalance(quantile_weights(z_s, quantile=key[2]), 1)
+            if float(w_base.abs().sum().sum()) <= 0.0:
+                continue
+            r_base = net_returns(w_base, c_s, funding_billed=f_s)
+            rv = r_base.rolling(30, min_periods=30).std().shift(1) * np.sqrt(365.0)
+            for cfg in cfgs:
+                vt = cfg.get("vol_target")
+                if vt is None:
+                    r = r_base
+                else:
+                    scale = (float(vt) / rv).replace([np.inf, -np.inf], np.nan)
+                    scale = scale.clip(lower=0.0, upper=2.0).fillna(1.0)
+                    r = net_returns(w_base.mul(scale, axis=0), c_s, funding_billed=f_s)
+                sc = float(sharpe(r.iloc[i0:i1])) if i1 > i0 + 1 else -1e9
+                scored.append((sc, cfg))
         scored.sort(key=lambda t: (-t[0], int(t[1]["window"]), int(t[1]["min_age"]),
                                    0 if t[1].get("vol_target") is None else 1,
                                    float(t[1]["quantile"])))
@@ -89,7 +108,11 @@ def nested_walkforward(funding: pd.DataFrame, closes: pd.DataFrame, elig: pd.Dat
                  "inner_sharpe": float(s)} for s, c in scored],
         })
         # applique la config choisie a la fenetre test (poids calcules sur le panel complet, causals)
-        w_full = _select_weights(zs[_cfg_key(best)], closes, elig, billed, best)
+        ck = (int(best["window"]), int(best["min_age"]), float(best["quantile"]),
+              None if best.get("vol_target") is None else float(best["vol_target"]))
+        if ck not in full_cache:
+            full_cache[ck] = _select_weights(zs[_cfg_key(best)], closes, elig, billed, best)
+        w_full = full_cache[ck]
         # remplit aussi l'embargo qui suit (le book continue) pour eviter un turnover artificiel
         end_fill = min(te_e + int(embargo), n)
         oos_w.iloc[te_s:end_fill] = w_full.iloc[te_s:end_fill].to_numpy()
