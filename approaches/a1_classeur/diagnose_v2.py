@@ -191,6 +191,7 @@ def main() -> int:
     ic = {}
     for h in (1, 3, 5, 7, 14, 30):
         fwd = (close.shift(-h) / close - 1.0).where(elig)
+        fwd = fwd.reindex(columns=scores.columns)
         vals = []
         per_year: dict[int, list[float]] = {}
         for ts in scores.index:
@@ -220,7 +221,7 @@ def main() -> int:
 
     # ---- 9. vol clustering : Sharpe futur par quintile de vol trailee ---------
     rv = r_gross.rolling(20, min_periods=15).std() * np.sqrt(365)
-    q = pd.qcut(rv[mask], 5, labels=False, duplicates="drop")
+    q = pd.qcut(rv, 5, labels=False, duplicates="drop")
     fut = pd.Series(r_gross.to_numpy(), index=r_gross.index).shift(-20)
     volq = {}
     for k in range(5):
