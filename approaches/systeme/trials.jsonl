@@ -1,0 +1,1591 @@
+{
+ "last_hash": "eaeed72ec9051882da9f522373c21f367090e52163f957a0b948e6416f6e0b87",
+ "entries": [
+  {
+   "id": "SYS-E01",
+   "hypothese": "H1: l'overlay de risque (vol target 25%, throttle DD 8/16%, plafond 5%, lissage a=0.4) applique a tsmom_30 ramene maxDD < 0.25 et garde Sharpe >= 0.74 (maximum drawdown = levier n°1 identifie par la litterature).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 1.0
+    }
+   },
+   "prev_hash": "GENESIS",
+   "hash": "584cf1af3c4956711416084a990aac15df4a3432642bec9c5a78f09568558f76"
+  },
+  {
+   "id": "SYS-E02",
+   "hypothese": "H2 (ablation throttle DD): sans throttle de drawdown (VT 25% + plafond + lissage seuls), le maxDD reste >= celui de SYS-E01 ; isole la contribution du cap DD.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 1.0
+    }
+   },
+   "prev_hash": "584cf1af3c4956711416084a990aac15df4a3432642bec9c5a78f09568558f76",
+   "hash": "b384ee488a54b2d8fea5dd22495ce4b980a0b5757810023cb005ca311391f187"
+  },
+  {
+   "id": "SYS-E03",
+   "hypothese": "H3: l'overlay rend le carry (A2-E08 quintiles 20% 7j lag1) presentable : maxDD < 0.25, Sharpe >= 0.8 conserve (A2-E08 brut 1.068 / DD 0.520).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "b384ee488a54b2d8fea5dd22495ce4b980a0b5757810023cb005ca311391f187",
+   "hash": "dc74e543566f88fab9fcecfad11484769212574df7ea5bfa69121a6ee5c7eb62"
+  },
+  {
+   "id": "SYS-E04",
+   "hypothese": "H4: l'overlay + lissage rendent le meta-filtre (A4-E01 p>0.55) presentable : maxDD < 0.25, Sharpe >= 0.8, x2 >= 0.8 (A4 brut DD 0.725 / x2 0.781).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "meta": 1.0
+    }
+   },
+   "prev_hash": "dc74e543566f88fab9fcecfad11484769212574df7ea5bfa69121a6ee5c7eb62",
+   "hash": "002e038033e9298c5a3ecba0e38899bc7d4786b1efab970eb6c4e8cc88b35afc"
+  },
+  {
+   "id": "SYS-E05",
+   "hypothese": "H5: composite statique 3 experts (momentum 0.4 / carry 0.2 / meta 0.4, sans reversal) + overlay : Sharpe >= 0.9, maxDD < 0.25, x2 >= 0.8, turnover <= 1.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.4,
+     "carry": 0.2,
+     "meta": 0.4
+    }
+   },
+   "prev_hash": "002e038033e9298c5a3ecba0e38899bc7d4786b1efab970eb6c4e8cc88b35afc",
+   "hash": "23c92e1ee2b920f81389081bf855445d6bd557c6e98ac3fd9d03113d20664fee"
+  },
+  {
+   "id": "SYS-E06",
+   "hypothese": "H6: variante plus momentum (0.5 / 0.25 / 0.25) : meilleur x2 (turnover plus bas) que E05, Sharpe >= 0.85.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.5,
+     "carry": 0.25,
+     "meta": 0.25
+    }
+   },
+   "prev_hash": "23c92e1ee2b920f81389081bf855445d6bd557c6e98ac3fd9d03113d20664fee",
+   "hash": "432b6d48ddc33c779141264b092412a6507161da65bd0241b7c601651d2c7744"
+  },
+  {
+   "id": "SYS-E07",
+   "hypothese": "H7 (ablation sans meta ni reversal): momentum 0.5 + carry 0.5 + overlay ; teste si le meta-filtre apporte du Sharpe au-dela de M+C.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.5,
+     "carry": 0.5
+    }
+   },
+   "prev_hash": "432b6d48ddc33c779141264b092412a6507161da65bd0241b7c601651d2c7744",
+   "hash": "565d6d4515e81f87a995d85a9a1f6ae7f41cd9dc85ed2eec6f99c397b20d0ae2"
+  },
+  {
+   "id": "SYS-E08",
+   "hypothese": "H8 (H-MoE HMM): gating 2 etats HMM (fit train seul, filtre forward) sur les 4 experts, gates = Sharpe net positif par etat shrink 0.3 : bat le statique E05 en Sharpe et/ou reduit le maxDD.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "565d6d4515e81f87a995d85a9a1f6ae7f41cd9dc85ed2eec6f99c397b20d0ae2",
+   "hash": "a6bf1834c4162086f82bc6f86befdba79e1d7c6d840b3ebfd480cc7b2395e2cf"
+  },
+  {
+   "id": "SYS-E09",
+   "hypothese": "H9 (gating seuils vol): variante robuste sans EM — regime = vol 20j du marche vs mediane 365j (causale), 2 etats ; doit faire aussi bien que HMM E08.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "a6bf1834c4162086f82bc6f86befdba79e1d7c6d840b3ebfd480cc7b2395e2cf",
+   "hash": "ca424483267d3ca57da5c129888b52bf15d38837248c428093f65048445e3295"
+  },
+  {
+   "id": "SYS-E10",
+   "hypothese": "H10 (ablation reversal): gating HMM 2 etats sans l'expert reversal (momentum+carry+meta) : >= E08 si reversal ne sert pas.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "ca424483267d3ca57da5c129888b52bf15d38837248c428093f65048445e3295",
+   "hash": "cf9a8d562f9b7b2f235fbfa4037d6f178f7f521c83eafbd2123bc015d30ba329"
+  },
+  {
+   "id": "SYS-E11",
+   "hypothese": "H11 (gating 4 etats vol x tendance): seuils vol(20j vs mediane 365j) x tendance (somme 20j) ; etats plus fins doivent mieux router en stress.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "cf9a8d562f9b7b2f235fbfa4037d6f178f7f521c83eafbd2123bc015d30ba329",
+   "hash": "dc76690fa178e7984f395b2472a2a36a363d6d761d665d87773ad20aa780f35d"
+  },
+  {
+   "id": "SYS-E12",
+   "hypothese": "H12 (momentum risk-parity): expert momentum inverse-vol (signe ret30 / vol30) au lieu du signe pur, dans le gating HMM : ameliore le Sharpe (Barroso-Santa-Clara).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "mom_vol_scaled": true
+   },
+   "prev_hash": "dc76690fa178e7984f395b2472a2a36a363d6d761d665d87773ad20aa780f35d",
+   "hash": "deb5b2b7b67f55ac19ba6d8cb5c6800f8aeeb38010df1dd32006a28369df37fd"
+  },
+  {
+   "id": "SYS-E13",
+   "hypothese": "H13 (ablation overlay): composite statique E05 SANS overlay — attendu maxDD >> 0.25 ; mesure l'apport du bloc risque.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: [mret, log mvol20] HMM gaussien 2 etats EM ou seuils vol/tendance",
+   "modele": "composite dollar-neutre |w|=1: gating regime (HMM filtrage forward fit train seul / seuils) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:38:25Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": null,
+    "static_weights": {
+     "momentum": 0.4,
+     "carry": 0.2,
+     "meta": 0.4
+    }
+   },
+   "prev_hash": "deb5b2b7b67f55ac19ba6d8cb5c6800f8aeeb38010df1dd32006a28369df37fd",
+   "hash": "5ba702838442e0bc4d601fed5c875d674b43851292f1b8b406ae4654144511e1"
+  },
+  {
+   "id": "SYS-E14",
+   "hypothese": "H14 (ablation throttle DD sur carry): carry + overlay sans throttle DD (VT 25% + plafond 5% + lissage 0.4) : Sharpe >= E03 (1.355) si le throttle DD coutait du Sharpe ; maxDD a surveiller (< 0.25 requis).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "5ba702838442e0bc4d601fed5c875d674b43851292f1b8b406ae4654144511e1",
+   "hash": "cf883dbcb123d43c5d1fa16233e36a16e379d2fb33f8e0997fcab83804117634"
+  },
+  {
+   "id": "SYS-E15",
+   "hypothese": "H15 (ablation lissage): carry + overlay sans lissage (alpha=1) : teste si le lissage 0.4 apporte du Sharpe net via turnover (0.27->0.12) ou en coute.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": null,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "cf883dbcb123d43c5d1fa16233e36a16e379d2fb33f8e0997fcab83804117634",
+   "hash": "bdabcd8c20d06e6c42e77672dc283ebd0376034a37734e3c1cf834121ef5ff45"
+  },
+  {
+   "id": "SYS-E16",
+   "hypothese": "H16 (ablation plafond): carry + overlay sans plafond |w_i| : le plafond 0.05 mord sur les quintiles (0.056/nom) et reduit le gross ; Sharpe >= E03 ?",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": null,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "bdabcd8c20d06e6c42e77672dc283ebd0376034a37734e3c1cf834121ef5ff45",
+   "hash": "93911a0b0e58f1dbf3354222aea08dc565ac7b4e938626d6bb19cf598c5cd034"
+  },
+  {
+   "id": "SYS-E17",
+   "hypothese": "H17 (vol cible 20%): carry + overlay target_vol=0.20 : maxDD plus bas, Sharpe >= E03 si le vol timing est informatif.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.2,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "93911a0b0e58f1dbf3354222aea08dc565ac7b4e938626d6bb19cf598c5cd034",
+   "hash": "da54666b953e3a816be148a17c3fb7060a877ab21b56f529312545bb7a157165"
+  },
+  {
+   "id": "SYS-E18",
+   "hypothese": "H18 (vol cible 30%): carry + overlay target_vol=0.30 : plus de rendement, maxDD < 0.25 et Sharpe >= E03 attendus si le ratio reste.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "prev_hash": "da54666b953e3a816be148a17c3fb7060a877ab21b56f529312545bb7a157165",
+   "hash": "e7339c9518000b0de3a4e9188fadce15497fedb127ae53d72fa8131604720676"
+  },
+  {
+   "id": "SYS-E19",
+   "hypothese": "H19 (statique carry-heavy): M 0.3 / C 0.6 / Meta 0.1 + overlay : battre E03 en ajoutant un peu de momentum au carry.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.3,
+     "carry": 0.6,
+     "meta": 0.1
+    }
+   },
+   "prev_hash": "e7339c9518000b0de3a4e9188fadce15497fedb127ae53d72fa8131604720676",
+   "hash": "07ae216e585b0bd4597f606898396027307dd91964c76a995db9a8cea1be439b"
+  },
+  {
+   "id": "SYS-E20",
+   "hypothese": "H20 (statique M+C 25/75): momentum 0.25 + carry 0.75 + overlay : version sans meta, plus diversifiee que carry seul.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "prev_hash": "07ae216e585b0bd4597f606898396027307dd91964c76a995db9a8cea1be439b",
+   "hash": "a871e21721f568968d79ea6a26300ee5b08d53eb9ba8ce2f3a692e6bd8608efd"
+  },
+  {
+   "id": "SYS-E21",
+   "hypothese": "H21 (gating seuils-4 carry+momentum): le routing par regime (vol x tendance) entre momentum et carry bat le melange statique E20 en Sharpe.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "a871e21721f568968d79ea6a26300ee5b08d53eb9ba8ce2f3a692e6bd8608efd",
+   "hash": "c2c7953c5224c9de96cb25c66084e5dfa35fcf9991f04532715c73f3c292bb90"
+  },
+  {
+   "id": "SYS-E22",
+   "hypothese": "H22 (carry on/off par regime, seuils-4): gates estimes sur train ; carry reduit en regime defavorable (gate partiel 0.3) ; bat carry+overlay E03.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "c2c7953c5224c9de96cb25c66084e5dfa35fcf9991f04532715c73f3c292bb90",
+   "hash": "c0fb68420536c6ec2c0e8b2d79ec541ffe3d04ccaf50019d6f2e98edaffc7f94"
+  },
+  {
+   "id": "SYS-E23",
+   "hypothese": "H23 (carry on/off par HMM-2): meme test avec le detecteur HMM gaussien 2 etats.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "c0fb68420536c6ec2c0e8b2d79ec541ffe3d04ccaf50019d6f2e98edaffc7f94",
+   "hash": "77062cbfea44a7f33e27e19d3b4beb29fba8f778f8bbfa72be45fb9551bc9b8c"
+  },
+  {
+   "id": "SYS-E24",
+   "hypothese": "H24 (ablation reversal, seuils-4): E11 sans reversal (momentum, carry, meta) : >= E11 (1.206) si reversal n'apportait rien.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "77062cbfea44a7f33e27e19d3b4beb29fba8f778f8bbfa72be45fb9551bc9b8c",
+   "hash": "f682a80648edf9680bfe156f713b64372e30aecb663af5a17126cc8981c44b3c"
+  },
+  {
+   "id": "SYS-E25",
+   "hypothese": "H25 (convention funding): carry lag=2 (signal funding <= t-2) + overlay : teste la robustesse de l'edge carry a la convention de facturation f_t.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    },
+    "carry_lag": 2
+   },
+   "prev_hash": "f682a80648edf9680bfe156f713b64372e30aecb663af5a17126cc8981c44b3c",
+   "hash": "e28a411ace655f56cd0609d0836aa14894dc27564d72472d212aefb129d26f39"
+  },
+  {
+   "id": "SYS-E26",
+   "hypothese": "H26 (E11 sans throttle DD): gating seuils-4 4 experts, overlay VT+plafond+lissage sans throttle : >= E11 en Sharpe, maxDD < 0.25 ?",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "e28a411ace655f56cd0609d0836aa14894dc27564d72472d212aefb129d26f39",
+   "hash": "ca57be8f3eaec73e933c136a64058932d9392528776f881f054d4985f3589b71"
+  },
+  {
+   "id": "SYS-E27",
+   "hypothese": "H27 (E11 vol cible 20%): gating seuils-4, target_vol=0.20 : reduit le maxDD et peut ameliorer le Sharpe via le vol timing.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.2,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "ca57be8f3eaec73e933c136a64058932d9392528776f881f054d4985f3589b71",
+   "hash": "3b259f30f47b38cde58a7094d9da0ce9b33113987f1ec41672016c505af000f1"
+  },
+  {
+   "id": "SYS-E28",
+   "hypothese": "H28 (plafond 0.15, E11): relache le plafond |w_i| a 0.15 pour que l'expert meta (concentre) contribue vraiment ; teste si meta ajoute du Sharpe.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), reversal(-sign ret5), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats ou HMM gaussien 2 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:44:27Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.15,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "3b259f30f47b38cde58a7094d9da0ce9b33113987f1ec41672016c505af000f1",
+   "hash": "afe6efcc8d22c8934eb33a2e9b47ab73dee27233e33f0f6b191590610ff918b3"
+  },
+  {
+   "id": "SYS-E29",
+   "hypothese": "H29: E20 (M.25/C.75 + overlay) avec target_vol=0.30 : gagne ~0.04 de Sharpe (comme carry E03->E18) ; maxDD < 0.25 attendu.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "prev_hash": "afe6efcc8d22c8934eb33a2e9b47ab73dee27233e33f0f6b191590610ff918b3",
+   "hash": "8f3463cfbc90a2610f3f22e0a979831765f26c468177446b06619a48bd12e014"
+  },
+  {
+   "id": "SYS-E30",
+   "hypothese": "H30 (throttle plus lache): E20 avec dd_soft=0.10, dd_hard=0.20 (plancher 0.25) : moins de whipsaw, Sharpe >= E20, maxDD < 0.25 ?",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.1,
+     "dd_hard": 0.2,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "prev_hash": "8f3463cfbc90a2610f3f22e0a979831765f26c468177446b06619a48bd12e014",
+   "hash": "24bbdd60aae1c339d5b9dd2e3ff7a3b1b882668a9b564e7206d3130526b3ff17"
+  },
+  {
+   "id": "SYS-E31",
+   "hypothese": "H31 (lissage 0.3): E20 avec smooth_alpha=0.3 (turnover plus bas, lag plus fort) : Sharpe >= E20 si les frais dominent le lag.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.3,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "prev_hash": "24bbdd60aae1c339d5b9dd2e3ff7a3b1b882668a9b564e7206d3130526b3ff17",
+   "hash": "b1b6b1c118a24d5e27ad545a9db22fefad55db5be7c1ddd254d494018ae47b8c"
+  },
+  {
+   "id": "SYS-E32",
+   "hypothese": "H32 (plateau M/C 20/80): M0.20/C0.80 + overlay : teste si E20 est un pic isole ou un plateau (robustesse des poids).",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.2,
+     "carry": 0.8
+    }
+   },
+   "prev_hash": "b1b6b1c118a24d5e27ad545a9db22fefad55db5be7c1ddd254d494018ae47b8c",
+   "hash": "a0b912d75be52f35a66188da1dddfefbe8bb8b8469b58f7b2024447ca85d5583"
+  },
+  {
+   "id": "SYS-E33",
+   "hypothese": "H33 (plateau M/C 35/65): M0.35/C0.65 + overlay : autre point du plateau.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.35,
+     "carry": 0.65
+    }
+   },
+   "prev_hash": "a0b912d75be52f35a66188da1dddfefbe8bb8b8469b58f7b2024447ca85d5583",
+   "hash": "b195b7bc3f48e1d16f40a7c28f188148c8b428ddbd05a235eb12878e7a77b9de"
+  },
+  {
+   "id": "SYS-E34",
+   "hypothese": "H34 (concentration carry q=15%): carry quintiles 15 % (plus concentre) dans M.25/C.75 + overlay : Sharpe >= E20 ?",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    },
+    "carry_quantile": 0.15
+   },
+   "prev_hash": "b195b7bc3f48e1d16f40a7c28f188148c8b428ddbd05a235eb12878e7a77b9de",
+   "hash": "3df0bc0218ab15174e8859695f87d6acca13a1e5cc23f0890ce292838a08c67b"
+  },
+  {
+   "id": "SYS-E35",
+   "hypothese": "H35 (E24 vol 30%): gating seuils-4 M+C+Meta, target_vol=0.30 : E24 (1.457) gagne du Sharpe avec une vol cible plus haute, DD < 0.25 ?",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "prev_hash": "3df0bc0218ab15174e8859695f87d6acca13a1e5cc23f0890ce292838a08c67b",
+   "hash": "f07296fe3c2246a5ae08c3b3d606cd9198941f68439155a5731c32cfe7e9ea93"
+  },
+  {
+   "id": "SYS-E36",
+   "hypothese": "H36 (ablation overlay E20): M0.25/C0.75 SANS overlay : attendu maxDD >> 0.25 ; mesure l'apport du bloc risque sur le meilleur melange.",
+   "features": "experts: momentum(sign ret30), carry(funding 7j lag1 quintiles 20%), meta(A4 LGBM 11 features triple-barriere H=14 k=1.5 p>0.55); regime: seuils vol(20j vs mediane 365j) x tendance(somme 20j) 4 etats",
+   "modele": "composite dollar-neutre: gating regime (fit train seul, Sharpe net positif par etat, shrink 0.3) ou statique -> experts -> overlay vol target 25% + throttle DD 8/16% + plafond 5% + lissage 0.4",
+   "metrique": "sharpe_net_oos",
+   "seuil": 0.8,
+   "protocole": "dev <= 2026-05-31 (hold-out 2026-06-01+ interdit); univers top50 quote_vol median 30j, hist>=30j (regle S0); couts 5+1 bps sur turnover + funding; walk-forward purge train365/test90/embargo7 (OOS 2086 j, 2020-09-14 -> 2026-05-31); overlay: vol target 25% (rolling 30j, decale 1j), throttle DD 8/16% plancher 0.25, plafond |w_i|<=0.05, lissage alpha=0.4, k_max=1.0; gating: fit train seul, allocation = Sharpe net positif par etat, shrink 0.3 vers pooled; DSR sur n_trials cumule (47 v0 + essais SYS)",
+   "date_utc": "2026-12-23T02:47:40Z",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": null,
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "prev_hash": "f07296fe3c2246a5ae08c3b3d606cd9198941f68439155a5731c32cfe7e9ea93",
+   "hash": "eaeed72ec9051882da9f522373c21f367090e52163f957a0b948e6416f6e0b87"
+  }
+ ]
+}

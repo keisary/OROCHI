@@ -1,0 +1,4862 @@
+{
+ "n_trials": 36,
+ "n_oos_periods": 2086,
+ "first_oos": "2020-09-14 00:00:00+00:00",
+ "last_oos": "2026-05-31 00:00:00+00:00",
+ "results": {
+  "SYS-E01": {
+   "id": "SYS-E01",
+   "hypothese": "H1: l'overlay de risque (vol target 25%, throttle DD 8/16%, plafond 5%, lissage a=0.4) applique a tsmom_30 ramene maxDD < 0.25 et garde Sharpe >= 0.74 (maximum drawdown = levier n°1 identifie par la litterature).",
+   "config": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.6603,
+   "t": 1.5785,
+   "dsr": 0.2869,
+   "dsr_cum": 0.1907,
+   "n_trials_cum": 83,
+   "max_dd": 0.184,
+   "sharpe_x2": 0.6167,
+   "t_x2": 1.4742,
+   "sharpe_gross": 0.7039,
+   "turnover": 0.0359,
+   "total_return": 0.7974,
+   "total_return_x2": 0.7185,
+   "subperiod_sharpes": [
+    1.231,
+    0.845,
+    -0.307
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": -0.108,
+     "n": 109,
+     "ret": -0.014
+    },
+    "2021": {
+     "sharpe": 2.121,
+     "n": 365,
+     "ret": 0.691
+    },
+    "2022": {
+     "sharpe": -0.604,
+     "n": 365,
+     "ret": -0.09
+    },
+    "2023": {
+     "sharpe": 1.842,
+     "n": 365,
+     "ret": 0.258
+    },
+    "2024": {
+     "sharpe": -0.062,
+     "n": 366,
+     "ret": -0.039
+    },
+    "2025": {
+     "sharpe": -0.036,
+     "n": 365,
+     "ret": -0.009
+    },
+    "2026": {
+     "sharpe": -0.32,
+     "n": 151,
+     "ret": -0.01
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": false,
+    "t_ge_2": false,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": false,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": false,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "sharpe_ge_0.8",
+    "t_ge_2",
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "sharpe_x2_ge_0.8",
+    "beats_tsmom_30"
+   ],
+   "info": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.2729,
+     "min_k": 0.0704,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2396
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E02": {
+   "id": "SYS-E02",
+   "hypothese": "H2 (ablation throttle DD): sans throttle de drawdown (VT 25% + plafond + lissage seuls), le maxDD reste >= celui de SYS-E01 ; isole la contribution du cap DD.",
+   "config": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.8928,
+   "t": 2.1344,
+   "dsr": 0.4948,
+   "dsr_cum": 0.3706,
+   "n_trials_cum": 83,
+   "max_dd": 0.2452,
+   "sharpe_x2": 0.8385,
+   "t_x2": 2.0045,
+   "sharpe_gross": 0.9472,
+   "turnover": 0.0654,
+   "total_return": 2.1479,
+   "total_return_x2": 1.9005,
+   "subperiod_sharpes": [
+    1.586,
+    0.86,
+    0.318
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 0.447,
+     "n": 109,
+     "ret": 0.025
+    },
+    "2021": {
+     "sharpe": 2.316,
+     "n": 365,
+     "ret": 0.825
+    },
+    "2022": {
+     "sharpe": 0.019,
+     "n": 365,
+     "ret": -0.025
+    },
+    "2023": {
+     "sharpe": 1.531,
+     "n": 365,
+     "ret": 0.441
+    },
+    "2024": {
+     "sharpe": 0.509,
+     "n": 366,
+     "ret": 0.109
+    },
+    "2025": {
+     "sharpe": 0.611,
+     "n": 365,
+     "ret": 0.129
+    },
+    "2026": {
+     "sharpe": -0.244,
+     "n": 151,
+     "ret": -0.043
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5157,
+     "min_k": 0.1663,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4486
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E03": {
+   "id": "SYS-E03",
+   "hypothese": "H3: l'overlay rend le carry (A2-E08 quintiles 20% 7j lag1) presentable : maxDD < 0.25, Sharpe >= 0.8 conserve (A2-E08 brut 1.068 / DD 0.520).",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3545,
+   "t": 3.2381,
+   "dsr": 0.8657,
+   "dsr_cum": 0.7837,
+   "n_trials_cum": 83,
+   "max_dd": 0.2153,
+   "sharpe_x2": 1.1879,
+   "t_x2": 2.8398,
+   "sharpe_gross": 1.5209,
+   "turnover": 0.1156,
+   "total_return": 2.0273,
+   "total_return_x2": 1.6199,
+   "subperiod_sharpes": [
+    2.512,
+    0.085,
+    1.124
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.098,
+     "n": 109,
+     "ret": 0.139
+    },
+    "2021": {
+     "sharpe": 3.193,
+     "n": 365,
+     "ret": 0.968
+    },
+    "2022": {
+     "sharpe": -0.026,
+     "n": 365,
+     "ret": -0.012
+    },
+    "2023": {
+     "sharpe": 1.005,
+     "n": 365,
+     "ret": 0.14
+    },
+    "2024": {
+     "sharpe": 1.239,
+     "n": 366,
+     "ret": 0.088
+    },
+    "2025": {
+     "sharpe": 0.313,
+     "n": 365,
+     "ret": 0.038
+    },
+    "2026": {
+     "sharpe": 2.421,
+     "n": 151,
+     "ret": 0.062
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6126,
+     "min_k": 0.0829,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5998
+    }
+   },
+   "elapsed_s": 20.4
+  },
+  "SYS-E04": {
+   "id": "SYS-E04",
+   "hypothese": "H4: l'overlay + lissage rendent le meta-filtre (A4-E01 p>0.55) presentable : maxDD < 0.25, Sharpe >= 0.8, x2 >= 0.8 (A4 brut DD 0.725 / x2 0.781).",
+   "config": {
+    "experts": [
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "meta": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.6761,
+   "t": 1.6163,
+   "dsr": 0.2939,
+   "dsr_cum": 0.1934,
+   "n_trials_cum": 83,
+   "max_dd": 0.1466,
+   "sharpe_x2": 0.5989,
+   "t_x2": 1.4317,
+   "sharpe_gross": 0.7533,
+   "turnover": 0.0349,
+   "total_return": 0.4251,
+   "total_return_x2": 0.3642,
+   "subperiod_sharpes": [
+    1.22,
+    1.196,
+    -0.457
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 0.693,
+     "n": 109,
+     "ret": 0.015
+    },
+    "2021": {
+     "sharpe": 1.984,
+     "n": 365,
+     "ret": 0.402
+    },
+    "2022": {
+     "sharpe": -0.718,
+     "n": 365,
+     "ret": -0.061
+    },
+    "2023": {
+     "sharpe": 1.521,
+     "n": 365,
+     "ret": 0.064
+    },
+    "2024": {
+     "sharpe": 0.983,
+     "n": 366,
+     "ret": 0.052
+    },
+    "2025": {
+     "sharpe": -0.267,
+     "n": 365,
+     "ret": -0.032
+    },
+    "2026": {
+     "sharpe": -1.247,
+     "n": 151,
+     "ret": -0.016
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": false,
+    "t_ge_2": false,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": false,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": false,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "sharpe_ge_0.8",
+    "t_ge_2",
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "sharpe_x2_ge_0.8",
+    "beats_tsmom_30"
+   ],
+   "info": {
+    "experts": [
+     "meta"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.4864,
+     "min_k": 0.0792,
+     "max_k": 1.0,
+     "frac_flat": 0.0105,
+     "gross_mean": 0.0818
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E05": {
+   "id": "SYS-E05",
+   "hypothese": "H5: composite statique 3 experts (momentum 0.4 / carry 0.2 / meta 0.4, sans reversal) + overlay : Sharpe >= 0.9, maxDD < 0.25, x2 >= 0.8, turnover <= 1.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.4,
+     "carry": 0.2,
+     "meta": 0.4
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0573,
+   "t": 2.5277,
+   "dsr": 0.6466,
+   "dsr_cum": 0.525,
+   "n_trials_cum": 83,
+   "max_dd": 0.1692,
+   "sharpe_x2": 0.9793,
+   "t_x2": 2.3411,
+   "sharpe_gross": 1.1354,
+   "turnover": 0.0582,
+   "total_return": 1.4839,
+   "total_return_x2": 1.3094,
+   "subperiod_sharpes": [
+    1.905,
+    1.207,
+    0.181
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.178,
+     "n": 109,
+     "ret": 0.064
+    },
+    "2021": {
+     "sharpe": 2.917,
+     "n": 365,
+     "ret": 0.907
+    },
+    "2022": {
+     "sharpe": -1.094,
+     "n": 365,
+     "ret": -0.101
+    },
+    "2023": {
+     "sharpe": 2.562,
+     "n": 365,
+     "ret": 0.28
+    },
+    "2024": {
+     "sharpe": 0.26,
+     "n": 366,
+     "ret": 0.03
+    },
+    "2025": {
+     "sharpe": 0.327,
+     "n": 365,
+     "ret": 0.046
+    },
+    "2026": {
+     "sharpe": -0.515,
+     "n": 151,
+     "ret": -0.013
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.4978,
+     "min_k": 0.1028,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2538
+    }
+   },
+   "elapsed_s": 0.6
+  },
+  "SYS-E06": {
+   "id": "SYS-E06",
+   "hypothese": "H6: variante plus momentum (0.5 / 0.25 / 0.25) : meilleur x2 (turnover plus bas) que E05, Sharpe >= 0.85.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.5,
+     "carry": 0.25,
+     "meta": 0.25
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0434,
+   "t": 2.4945,
+   "dsr": 0.634,
+   "dsr_cum": 0.5119,
+   "n_trials_cum": 83,
+   "max_dd": 0.174,
+   "sharpe_x2": 0.9703,
+   "t_x2": 2.3196,
+   "sharpe_gross": 1.1166,
+   "turnover": 0.0601,
+   "total_return": 1.6628,
+   "total_return_x2": 1.4699,
+   "subperiod_sharpes": [
+    1.944,
+    1.056,
+    0.168
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.185,
+     "n": 109,
+     "ret": 0.074
+    },
+    "2021": {
+     "sharpe": 2.951,
+     "n": 365,
+     "ret": 1.02
+    },
+    "2022": {
+     "sharpe": -0.951,
+     "n": 365,
+     "ret": -0.099
+    },
+    "2023": {
+     "sharpe": 2.375,
+     "n": 365,
+     "ret": 0.299
+    },
+    "2024": {
+     "sharpe": 0.231,
+     "n": 366,
+     "ret": 0.027
+    },
+    "2025": {
+     "sharpe": 0.22,
+     "n": 365,
+     "ret": 0.024
+    },
+    "2026": {
+     "sharpe": -0.085,
+     "n": 151,
+     "ret": -0.003
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.4751,
+     "min_k": 0.1077,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2799
+    }
+   },
+   "elapsed_s": 0.6
+  },
+  "SYS-E07": {
+   "id": "SYS-E07",
+   "hypothese": "H7 (ablation sans meta ni reversal): momentum 0.5 + carry 0.5 + overlay ; teste si le meta-filtre apporte du Sharpe au-dela de M+C.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.5,
+     "carry": 0.5
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0818,
+   "t": 2.5861,
+   "dsr": 0.6682,
+   "dsr_cum": 0.5481,
+   "n_trials_cum": 83,
+   "max_dd": 0.1768,
+   "sharpe_x2": 0.9966,
+   "t_x2": 2.3825,
+   "sharpe_gross": 1.1669,
+   "turnover": 0.0727,
+   "total_return": 1.8722,
+   "total_return_x2": 1.6224,
+   "subperiod_sharpes": [
+    2.236,
+    0.193,
+    0.539
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.364,
+     "n": 109,
+     "ret": 0.089
+    },
+    "2021": {
+     "sharpe": 3.3,
+     "n": 365,
+     "ret": 1.236
+    },
+    "2022": {
+     "sharpe": -0.476,
+     "n": 365,
+     "ret": -0.08
+    },
+    "2023": {
+     "sharpe": 1.737,
+     "n": 365,
+     "ret": 0.208
+    },
+    "2024": {
+     "sharpe": 0.168,
+     "n": 366,
+     "ret": 0.014
+    },
+    "2025": {
+     "sharpe": 0.242,
+     "n": 365,
+     "ret": 0.029
+    },
+    "2026": {
+     "sharpe": 0.655,
+     "n": 151,
+     "ret": 0.018
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5299,
+     "min_k": 0.1192,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.3845
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E08": {
+   "id": "SYS-E08",
+   "hypothese": "H8 (H-MoE HMM): gating 2 etats HMM (fit train seul, filtre forward) sur les 4 experts, gates = Sharpe net positif par etat shrink 0.3 : bat le statique E05 en Sharpe et/ou reduit le maxDD.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0107,
+   "t": 2.4163,
+   "dsr": 0.6047,
+   "dsr_cum": 0.4811,
+   "n_trials_cum": 83,
+   "max_dd": 0.198,
+   "sharpe_x2": 0.9075,
+   "t_x2": 2.1694,
+   "sharpe_gross": 1.1139,
+   "turnover": 0.07,
+   "total_return": 1.2106,
+   "total_return_x2": 1.0253,
+   "subperiod_sharpes": [
+    2.292,
+    0.61,
+    -0.701
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.67,
+     "n": 109,
+     "ret": 0.127
+    },
+    "2021": {
+     "sharpe": 3.257,
+     "n": 365,
+     "ret": 1.067
+    },
+    "2022": {
+     "sharpe": -0.226,
+     "n": 365,
+     "ret": -0.045
+    },
+    "2023": {
+     "sharpe": 0.602,
+     "n": 365,
+     "ret": 0.042
+    },
+    "2024": {
+     "sharpe": 0.403,
+     "n": 366,
+     "ret": 0.04
+    },
+    "2025": {
+     "sharpe": -1.101,
+     "n": 365,
+     "ret": -0.102
+    },
+    "2026": {
+     "sharpe": 1.078,
+     "n": 151,
+     "ret": 0.022
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0479,
+      0.8609,
+      0.0912,
+      0.0
+     ],
+     [
+      0.0,
+      0.2088,
+      0.6832,
+      0.108
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.54,
+     "min_k": 0.0971,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2899
+    }
+   },
+   "elapsed_s": 26.4
+  },
+  "SYS-E09": {
+   "id": "SYS-E09",
+   "hypothese": "H9 (gating seuils vol): variante robuste sans EM — regime = vol 20j du marche vs mediane 365j (causale), 2 etats ; doit faire aussi bien que HMM E08.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.9996,
+   "t": 2.3897,
+   "dsr": 0.5936,
+   "dsr_cum": 0.4709,
+   "n_trials_cum": 83,
+   "max_dd": 0.2148,
+   "sharpe_x2": 0.897,
+   "t_x2": 2.1443,
+   "sharpe_gross": 1.1022,
+   "turnover": 0.0589,
+   "total_return": 0.9557,
+   "total_return_x2": 0.8168,
+   "subperiod_sharpes": [
+    2.209,
+    0.149,
+    -0.617
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.074,
+     "n": 109,
+     "ret": 0.052
+    },
+    "2021": {
+     "sharpe": 3.432,
+     "n": 365,
+     "ret": 1.114
+    },
+    "2022": {
+     "sharpe": -0.93,
+     "n": 365,
+     "ret": -0.125
+    },
+    "2023": {
+     "sharpe": 0.342,
+     "n": 365,
+     "ret": 0.013
+    },
+    "2024": {
+     "sharpe": 0.397,
+     "n": 366,
+     "ret": 0.025
+    },
+    "2025": {
+     "sharpe": -0.529,
+     "n": 365,
+     "ret": -0.034
+    },
+    "2026": {
+     "sharpe": 0.126,
+     "n": 151,
+     "ret": 0.002
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.0,
+      0.2088,
+      0.5453,
+      0.2459
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.4053,
+     "min_k": 0.1138,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2378
+    }
+   },
+   "elapsed_s": 1.4
+  },
+  "SYS-E10": {
+   "id": "SYS-E10",
+   "hypothese": "H10 (ablation reversal): gating HMM 2 etats sans l'expert reversal (momentum+carry+meta) : >= E08 si reversal ne sert pas.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.958,
+   "t": 2.2903,
+   "dsr": 0.5561,
+   "dsr_cum": 0.4317,
+   "n_trials_cum": 83,
+   "max_dd": 0.1919,
+   "sharpe_x2": 0.8666,
+   "t_x2": 2.0718,
+   "sharpe_gross": 1.0494,
+   "turnover": 0.0617,
+   "total_return": 1.1085,
+   "total_return_x2": 0.9518,
+   "subperiod_sharpes": [
+    2.289,
+    0.392,
+    -0.618
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.667,
+     "n": 109,
+     "ret": 0.129
+    },
+    "2021": {
+     "sharpe": 3.277,
+     "n": 365,
+     "ret": 1.087
+    },
+    "2022": {
+     "sharpe": -0.431,
+     "n": 365,
+     "ret": -0.07
+    },
+    "2023": {
+     "sharpe": 0.561,
+     "n": 365,
+     "ret": 0.035
+    },
+    "2024": {
+     "sharpe": 0.296,
+     "n": 366,
+     "ret": 0.026
+    },
+    "2025": {
+     "sharpe": -0.89,
+     "n": 365,
+     "ret": -0.096
+    },
+    "2026": {
+     "sharpe": 0.151,
+     "n": 151,
+     "ret": 0.003
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0479,
+      0.9521,
+      0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.7
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.49,
+     "min_k": 0.076,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.2764
+    }
+   },
+   "elapsed_s": 1.4
+  },
+  "SYS-E11": {
+   "id": "SYS-E11",
+   "hypothese": "H11 (gating 4 etats vol x tendance): seuils vol(20j vs mediane 365j) x tendance (somme 20j) ; etats plus fins doivent mieux router en stress.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.2064,
+   "t": 2.8839,
+   "dsr": 0.7653,
+   "dsr_cum": 0.6599,
+   "n_trials_cum": 83,
+   "max_dd": 0.1832,
+   "sharpe_x2": 1.0771,
+   "t_x2": 2.5749,
+   "sharpe_gross": 1.3356,
+   "turnover": 0.0914,
+   "total_return": 1.7112,
+   "total_return_x2": 1.4184,
+   "subperiod_sharpes": [
+    2.434,
+    0.599,
+    0.251
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.157,
+     "n": 109,
+     "ret": 0.058
+    },
+    "2021": {
+     "sharpe": 3.756,
+     "n": 365,
+     "ret": 1.211
+    },
+    "2022": {
+     "sharpe": -0.285,
+     "n": 365,
+     "ret": -0.069
+    },
+    "2023": {
+     "sharpe": 0.924,
+     "n": 365,
+     "ret": 0.065
+    },
+    "2024": {
+     "sharpe": 1.335,
+     "n": 366,
+     "ret": 0.167
+    },
+    "2025": {
+     "sharpe": -0.005,
+     "n": 365,
+     "ret": -0.012
+    },
+    "2026": {
+     "sharpe": 0.742,
+     "n": 151,
+     "ret": 0.014
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.1048,
+      0.5871,
+      0.0912,
+      0.217
+     ],
+     [
+      0.1449,
+      0.2088,
+      0.6463,
+      0.0
+     ],
+     [
+      0.0,
+      0.2244,
+      0.349,
+      0.4266
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.6247,
+     "min_k": 0.1063,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.3377
+    }
+   },
+   "elapsed_s": 1.5
+  },
+  "SYS-E12": {
+   "id": "SYS-E12",
+   "hypothese": "H12 (momentum risk-parity): expert momentum inverse-vol (signe ret30 / vol30) au lieu du signe pur, dans le gating HMM : ameliore le Sharpe (Barroso-Santa-Clara).",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "mom_vol_scaled": true
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.981,
+   "t": 2.3452,
+   "dsr": 0.5774,
+   "dsr_cum": 0.4532,
+   "n_trials_cum": 83,
+   "max_dd": 0.194,
+   "sharpe_x2": 0.8745,
+   "t_x2": 2.0906,
+   "sharpe_gross": 1.0875,
+   "turnover": 0.0728,
+   "total_return": 1.1694,
+   "total_return_x2": 0.9805,
+   "subperiod_sharpes": [
+    2.274,
+    0.578,
+    -0.688
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.628,
+     "n": 109,
+     "ret": 0.121
+    },
+    "2021": {
+     "sharpe": 3.219,
+     "n": 365,
+     "ret": 1.045
+    },
+    "2022": {
+     "sharpe": -0.094,
+     "n": 365,
+     "ret": -0.027
+    },
+    "2023": {
+     "sharpe": 0.433,
+     "n": 365,
+     "ret": 0.03
+    },
+    "2024": {
+     "sharpe": 0.455,
+     "n": 366,
+     "ret": 0.043
+    },
+    "2025": {
+     "sharpe": -1.065,
+     "n": 365,
+     "ret": -0.111
+    },
+    "2026": {
+     "sharpe": 0.867,
+     "n": 151,
+     "ret": 0.018
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.0,
+      0.2088,
+      0.6832,
+      0.108
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.5554,
+     "min_k": 0.1016,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.3038
+    }
+   },
+   "elapsed_s": 1.6
+  },
+  "SYS-E13": {
+   "id": "SYS-E13",
+   "hypothese": "H13 (ablation overlay): composite statique E05 SANS overlay — attendu maxDD >> 0.25 ; mesure l'apport du bloc risque.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": null,
+    "static_weights": {
+     "momentum": 0.4,
+     "carry": 0.2,
+     "meta": 0.4
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.2189,
+   "t": 2.914,
+   "dsr": 0.7818,
+   "dsr_cum": 0.676,
+   "n_trials_cum": 83,
+   "max_dd": 0.4511,
+   "sharpe_x2": 1.0243,
+   "t_x2": 2.4487,
+   "sharpe_gross": 1.4133,
+   "turnover": 0.3559,
+   "total_return": 9.2878,
+   "total_return_x2": 5.5936,
+   "subperiod_sharpes": [
+    1.925,
+    1.341,
+    0.24
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.224,
+     "n": 109,
+     "ret": 0.137
+    },
+    "2021": {
+     "sharpe": 2.849,
+     "n": 365,
+     "ret": 3.3
+    },
+    "2022": {
+     "sharpe": 0.154,
+     "n": 365,
+     "ret": -0.022
+    },
+    "2023": {
+     "sharpe": 2.153,
+     "n": 365,
+     "ret": 0.759
+    },
+    "2024": {
+     "sharpe": 0.999,
+     "n": 366,
+     "ret": 0.325
+    },
+    "2025": {
+     "sharpe": 0.264,
+     "n": 365,
+     "ret": 0.03
+    },
+    "2026": {
+     "sharpe": -0.881,
+     "n": 151,
+     "ret": -0.103
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "max_dd_lt_0.25"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": null
+   },
+   "elapsed_s": 0.6
+  },
+  "SYS-E14": {
+   "id": "SYS-E14",
+   "hypothese": "H14 (ablation throttle DD sur carry): carry + overlay sans throttle DD (VT 25% + plafond 5% + lissage 0.4) : Sharpe >= E03 (1.355) si le throttle DD coutait du Sharpe ; maxDD a surveiller (< 0.25 requis).",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0902,
+   "t": 2.6062,
+   "dsr": 0.6701,
+   "dsr_cum": 0.5541,
+   "n_trials_cum": 83,
+   "max_dd": 0.4287,
+   "sharpe_x2": 0.9207,
+   "t_x2": 2.2011,
+   "sharpe_gross": 1.2596,
+   "turnover": 0.1666,
+   "total_return": 2.3438,
+   "total_return_x2": 1.7148,
+   "subperiod_sharpes": [
+    2.602,
+    -0.365,
+    1.046
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.143,
+     "n": 109,
+     "ret": 0.143
+    },
+    "2021": {
+     "sharpe": 3.221,
+     "n": 365,
+     "ret": 0.986
+    },
+    "2022": {
+     "sharpe": 0.189,
+     "n": 365,
+     "ret": 0.017
+    },
+    "2023": {
+     "sharpe": 1.252,
+     "n": 365,
+     "ret": 0.205
+    },
+    "2024": {
+     "sharpe": 0.741,
+     "n": 366,
+     "ret": 0.148
+    },
+    "2025": {
+     "sharpe": -0.519,
+     "n": 365,
+     "ret": -0.172
+    },
+    "2026": {
+     "sharpe": 2.446,
+     "n": 151,
+     "ret": 0.264
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "max_dd_lt_0.25"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.8873,
+     "min_k": 0.3315,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.8704
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E15": {
+   "id": "SYS-E15",
+   "hypothese": "H15 (ablation lissage): carry + overlay sans lissage (alpha=1) : teste si le lissage 0.4 apporte du Sharpe net via turnover (0.27->0.12) ou en coute.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": null,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.1808,
+   "t": 2.8229,
+   "dsr": 0.7547,
+   "dsr_cum": 0.6428,
+   "n_trials_cum": 83,
+   "max_dd": 0.2185,
+   "sharpe_x2": 0.981,
+   "t_x2": 2.3451,
+   "sharpe_gross": 1.3806,
+   "turnover": 0.1321,
+   "total_return": 1.501,
+   "total_return_x2": 1.1201,
+   "subperiod_sharpes": [
+    2.416,
+    -0.338,
+    0.752
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.223,
+     "n": 109,
+     "ret": 0.16
+    },
+    "2021": {
+     "sharpe": 2.978,
+     "n": 365,
+     "ret": 0.952
+    },
+    "2022": {
+     "sharpe": -0.569,
+     "n": 365,
+     "ret": -0.03
+    },
+    "2023": {
+     "sharpe": 0.514,
+     "n": 365,
+     "ret": 0.054
+    },
+    "2024": {
+     "sharpe": 0.356,
+     "n": 366,
+     "ret": 0.022
+    },
+    "2025": {
+     "sharpe": 0.061,
+     "n": 365,
+     "ret": -0.003
+    },
+    "2026": {
+     "sharpe": 2.151,
+     "n": 151,
+     "ret": 0.06
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.4398,
+     "min_k": 0.0829,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4332
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E16": {
+   "id": "SYS-E16",
+   "hypothese": "H16 (ablation plafond): carry + overlay sans plafond |w_i| : le plafond 0.05 mord sur les quintiles (0.056/nom) et reduit le gross ; Sharpe >= E03 ?",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": null,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3427,
+   "t": 3.2099,
+   "dsr": 0.8593,
+   "dsr_cum": 0.7751,
+   "n_trials_cum": 83,
+   "max_dd": 0.2153,
+   "sharpe_x2": 1.1763,
+   "t_x2": 2.8121,
+   "sharpe_gross": 1.5089,
+   "turnover": 0.1167,
+   "total_return": 2.0312,
+   "total_return_x2": 1.6195,
+   "subperiod_sharpes": [
+    2.47,
+    0.085,
+    1.124
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.948,
+     "n": 109,
+     "ret": 0.14
+    },
+    "2021": {
+     "sharpe": 3.193,
+     "n": 365,
+     "ret": 0.968
+    },
+    "2022": {
+     "sharpe": -0.026,
+     "n": 365,
+     "ret": -0.012
+    },
+    "2023": {
+     "sharpe": 1.005,
+     "n": 365,
+     "ret": 0.14
+    },
+    "2024": {
+     "sharpe": 1.239,
+     "n": 366,
+     "ret": 0.088
+    },
+    "2025": {
+     "sharpe": 0.313,
+     "n": 365,
+     "ret": 0.038
+    },
+    "2026": {
+     "sharpe": 2.421,
+     "n": 151,
+     "ret": 0.062
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6126,
+     "min_k": 0.0829,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.6064
+    }
+   },
+   "elapsed_s": 0.6
+  },
+  "SYS-E17": {
+   "id": "SYS-E17",
+   "hypothese": "H17 (vol cible 20%): carry + overlay target_vol=0.20 : maxDD plus bas, Sharpe >= E03 si le vol timing est informatif.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.2,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3109,
+   "t": 3.1339,
+   "dsr": 0.841,
+   "dsr_cum": 0.751,
+   "n_trials_cum": 83,
+   "max_dd": 0.2049,
+   "sharpe_x2": 1.1365,
+   "t_x2": 2.7168,
+   "sharpe_gross": 1.4852,
+   "turnover": 0.1092,
+   "total_return": 1.6412,
+   "total_return_x2": 1.304,
+   "subperiod_sharpes": [
+    2.578,
+    0.138,
+    0.922
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.106,
+     "n": 109,
+     "ret": 0.124
+    },
+    "2021": {
+     "sharpe": 3.245,
+     "n": 365,
+     "ret": 0.795
+    },
+    "2022": {
+     "sharpe": 0.234,
+     "n": 365,
+     "ret": 0.023
+    },
+    "2023": {
+     "sharpe": 1.108,
+     "n": 365,
+     "ret": 0.153
+    },
+    "2024": {
+     "sharpe": 0.968,
+     "n": 366,
+     "ret": 0.062
+    },
+    "2025": {
+     "sharpe": 0.035,
+     "n": 365,
+     "ret": -0.004
+    },
+    "2026": {
+     "sharpe": 2.452,
+     "n": 151,
+     "ret": 0.05
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5739,
+     "min_k": 0.0663,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5663
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E18": {
+   "id": "SYS-E18",
+   "hypothese": "H18 (vol cible 30%): carry + overlay target_vol=0.30 : plus de rendement, maxDD < 0.25 et Sharpe >= E03 attendus si le ratio reste.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4001,
+   "t": 3.3471,
+   "dsr": 0.8884,
+   "dsr_cum": 0.815,
+   "n_trials_cum": 83,
+   "max_dd": 0.2244,
+   "sharpe_x2": 1.239,
+   "t_x2": 2.9619,
+   "sharpe_gross": 1.5611,
+   "turnover": 0.1197,
+   "total_return": 2.3963,
+   "total_return_x2": 1.9242,
+   "subperiod_sharpes": [
+    2.54,
+    0.053,
+    1.208
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.985,
+     "n": 109,
+     "ret": 0.136
+    },
+    "2021": {
+     "sharpe": 3.242,
+     "n": 365,
+     "ret": 1.144
+    },
+    "2022": {
+     "sharpe": -0.119,
+     "n": 365,
+     "ret": -0.023
+    },
+    "2023": {
+     "sharpe": 0.965,
+     "n": 365,
+     "ret": 0.134
+    },
+    "2024": {
+     "sharpe": 1.384,
+     "n": 366,
+     "ret": 0.108
+    },
+    "2025": {
+     "sharpe": 0.42,
+     "n": 365,
+     "ret": 0.06
+    },
+    "2026": {
+     "sharpe": 2.363,
+     "n": 151,
+     "ret": 0.072
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6359,
+     "min_k": 0.0994,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.6218
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E19": {
+   "id": "SYS-E19",
+   "hypothese": "H19 (statique carry-heavy): M 0.3 / C 0.6 / Meta 0.1 + overlay : battre E03 en ajoutant un peu de momentum au carry.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.3,
+     "carry": 0.6,
+     "meta": 0.1
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3485,
+   "t": 3.2238,
+   "dsr": 0.8581,
+   "dsr_cum": 0.7753,
+   "n_trials_cum": 83,
+   "max_dd": 0.1878,
+   "sharpe_x2": 1.2234,
+   "t_x2": 2.9246,
+   "sharpe_gross": 1.4737,
+   "turnover": 0.0976,
+   "total_return": 2.4238,
+   "total_return_x2": 2.0305,
+   "subperiod_sharpes": [
+    2.734,
+    0.165,
+    0.868
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.997,
+     "n": 109,
+     "ret": 0.115
+    },
+    "2021": {
+     "sharpe": 3.867,
+     "n": 365,
+     "ret": 1.414
+    },
+    "2022": {
+     "sharpe": -0.494,
+     "n": 365,
+     "ret": -0.078
+    },
+    "2023": {
+     "sharpe": 1.648,
+     "n": 365,
+     "ret": 0.195
+    },
+    "2024": {
+     "sharpe": 0.518,
+     "n": 366,
+     "ret": 0.082
+    },
+    "2025": {
+     "sharpe": 0.294,
+     "n": 365,
+     "ret": 0.036
+    },
+    "2026": {
+     "sharpe": 1.047,
+     "n": 151,
+     "ret": 0.029
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6483,
+     "min_k": 0.1383,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4843
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E20": {
+   "id": "SYS-E20",
+   "hypothese": "H20 (statique M+C 25/75): momentum 0.25 + carry 0.75 + overlay : version sans meta, plus diversifiee que carry seul.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.508,
+   "t": 3.605,
+   "dsr": 0.9284,
+   "dsr_cum": 0.8741,
+   "n_trials_cum": 83,
+   "max_dd": 0.1971,
+   "sharpe_x2": 1.368,
+   "t_x2": 3.2703,
+   "sharpe_gross": 1.6479,
+   "turnover": 0.1055,
+   "total_return": 2.8247,
+   "total_return_x2": 2.3519,
+   "subperiod_sharpes": [
+    3.066,
+    0.037,
+    1.028
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.054,
+     "n": 109,
+     "ret": 0.122
+    },
+    "2021": {
+     "sharpe": 3.994,
+     "n": 365,
+     "ret": 1.412
+    },
+    "2022": {
+     "sharpe": 0.417,
+     "n": 365,
+     "ret": 0.059
+    },
+    "2023": {
+     "sharpe": 1.427,
+     "n": 365,
+     "ret": 0.211
+    },
+    "2024": {
+     "sharpe": 0.209,
+     "n": 366,
+     "ret": 0.017
+    },
+    "2025": {
+     "sharpe": 0.316,
+     "n": 365,
+     "ret": 0.039
+    },
+    "2026": {
+     "sharpe": 1.51,
+     "n": 151,
+     "ret": 0.043
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6674,
+     "min_k": 0.1118,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5613
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E21": {
+   "id": "SYS-E21",
+   "hypothese": "H21 (gating seuils-4 carry+momentum): le routing par regime (vol x tendance) entre momentum et carry bat le melange statique E20 en Sharpe.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3367,
+   "t": 3.1956,
+   "dsr": 0.8473,
+   "dsr_cum": 0.7627,
+   "n_trials_cum": 83,
+   "max_dd": 0.2103,
+   "sharpe_x2": 1.2273,
+   "t_x2": 2.934,
+   "sharpe_gross": 1.4461,
+   "turnover": 0.0883,
+   "total_return": 2.516,
+   "total_return_x2": 2.1484,
+   "subperiod_sharpes": [
+    2.762,
+    0.984,
+    -0.345
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.615,
+     "n": 109,
+     "ret": 0.091
+    },
+    "2021": {
+     "sharpe": 3.83,
+     "n": 365,
+     "ret": 1.474
+    },
+    "2022": {
+     "sharpe": 0.214,
+     "n": 365,
+     "ret": 0.023
+    },
+    "2023": {
+     "sharpe": 2.453,
+     "n": 365,
+     "ret": 0.351
+    },
+    "2024": {
+     "sharpe": 0.02,
+     "n": 366,
+     "ret": -0.015
+    },
+    "2025": {
+     "sharpe": -0.701,
+     "n": 365,
+     "ret": -0.075
+    },
+    "2026": {
+     "sharpe": 1.228,
+     "n": 151,
+     "ret": 0.034
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.1518,
+      0.8482
+     ],
+     [
+      0.7,
+      0.3
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.5543,
+     "min_k": 0.0841,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4203
+    }
+   },
+   "elapsed_s": 1.0
+  },
+  "SYS-E22": {
+   "id": "SYS-E22",
+   "hypothese": "H22 (carry on/off par regime, seuils-4): gates estimes sur train ; carry reduit en regime defavorable (gate partiel 0.3) ; bat carry+overlay E03.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.1967,
+   "t": 2.8608,
+   "dsr": 0.7663,
+   "dsr_cum": 0.6569,
+   "n_trials_cum": 83,
+   "max_dd": 0.2277,
+   "sharpe_x2": 1.0301,
+   "t_x2": 2.4626,
+   "sharpe_gross": 1.363,
+   "turnover": 0.0997,
+   "total_return": 1.3287,
+   "total_return_x2": 1.0557,
+   "subperiod_sharpes": [
+    2.507,
+    0.244,
+    -0.31
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.004,
+     "n": 109,
+     "ret": 0.127
+    },
+    "2021": {
+     "sharpe": 3.179,
+     "n": 365,
+     "ret": 0.972
+    },
+    "2022": {
+     "sharpe": 0.115,
+     "n": 365,
+     "ret": 0.007
+    },
+    "2023": {
+     "sharpe": 0.966,
+     "n": 365,
+     "ret": 0.123
+    },
+    "2024": {
+     "sharpe": -1.254,
+     "n": 366,
+     "ret": -0.032
+    },
+    "2025": {
+     "sharpe": -1.214,
+     "n": 365,
+     "ret": -0.076
+    },
+    "2026": {
+     "sharpe": 1.87,
+     "n": 151,
+     "ret": 0.038
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      1.0
+     ],
+     [
+      1.0
+     ],
+     [
+      0.3
+     ],
+     [
+      1.0
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.6126,
+     "min_k": 0.0847,
+     "max_k": 1.0,
+     "frac_flat": 0.0325,
+     "gross_mean": 0.4759
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E23": {
+   "id": "SYS-E23",
+   "hypothese": "H23 (carry on/off par HMM-2): meme test avec le detecteur HMM gaussien 2 etats.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 0.9776,
+   "t": 2.3372,
+   "dsr": 0.5762,
+   "dsr_cum": 0.4488,
+   "n_trials_cum": 83,
+   "max_dd": 0.2686,
+   "sharpe_x2": 0.8205,
+   "t_x2": 1.9615,
+   "sharpe_gross": 1.1346,
+   "turnover": 0.0897,
+   "total_return": 0.9198,
+   "total_return_x2": 0.716,
+   "subperiod_sharpes": [
+    2.214,
+    0.271,
+    -0.542
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.918,
+     "n": 109,
+     "ret": 0.09
+    },
+    "2021": {
+     "sharpe": 2.781,
+     "n": 365,
+     "ret": 0.716
+    },
+    "2022": {
+     "sharpe": 0.157,
+     "n": 365,
+     "ret": 0.012
+    },
+    "2023": {
+     "sharpe": 1.346,
+     "n": 365,
+     "ret": 0.172
+    },
+    "2024": {
+     "sharpe": -1.45,
+     "n": 366,
+     "ret": -0.081
+    },
+    "2025": {
+     "sharpe": -1.606,
+     "n": 365,
+     "ret": -0.099
+    },
+    "2026": {
+     "sharpe": 1.885,
+     "n": 151,
+     "ret": 0.046
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "max_dd_lt_0.25"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      1.0
+     ],
+     [
+      0.3
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.63,
+     "min_k": 0.0829,
+     "max_k": 1.0,
+     "frac_flat": 0.1448,
+     "gross_mean": 0.4583
+    }
+   },
+   "elapsed_s": 1.0
+  },
+  "SYS-E24": {
+   "id": "SYS-E24",
+   "hypothese": "H24 (ablation reversal, seuils-4): E11 sans reversal (momentum, carry, meta) : >= E11 (1.206) si reversal n'apportait rien.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4573,
+   "t": 3.4839,
+   "dsr": 0.9037,
+   "dsr_cum": 0.84,
+   "n_trials_cum": 83,
+   "max_dd": 0.191,
+   "sharpe_x2": 1.3304,
+   "t_x2": 3.1804,
+   "sharpe_gross": 1.5842,
+   "turnover": 0.0895,
+   "total_return": 2.3659,
+   "total_return_x2": 2.0097,
+   "subperiod_sharpes": [
+    2.528,
+    1.198,
+    0.353
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.081,
+     "n": 109,
+     "ret": 0.056
+    },
+    "2021": {
+     "sharpe": 3.974,
+     "n": 365,
+     "ret": 1.378
+    },
+    "2022": {
+     "sharpe": -0.552,
+     "n": 365,
+     "ret": -0.099
+    },
+    "2023": {
+     "sharpe": 2.913,
+     "n": 365,
+     "ret": 0.296
+    },
+    "2024": {
+     "sharpe": 1.367,
+     "n": 366,
+     "ret": 0.179
+    },
+    "2025": {
+     "sharpe": -0.1,
+     "n": 365,
+     "ret": -0.025
+    },
+    "2026": {
+     "sharpe": -0.066,
+     "n": 151,
+     "ret": -0.002
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.1048,
+      0.6783,
+      0.217
+     ],
+     [
+      0.7,
+      0.3,
+      0.0
+     ],
+     [
+      0.0,
+      0.3247,
+      0.6753
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.6339,
+     "min_k": 0.0841,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.376
+    }
+   },
+   "elapsed_s": 1.5
+  },
+  "SYS-E25": {
+   "id": "SYS-E25",
+   "hypothese": "H25 (convention funding): carry lag=2 (signal funding <= t-2) + overlay : teste la robustesse de l'edge carry a la convention de facturation f_t.",
+   "config": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "carry": 1.0
+    },
+    "carry_lag": 2
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.2879,
+   "t": 3.079,
+   "dsr": 0.8268,
+   "dsr_cum": 0.7328,
+   "n_trials_cum": 83,
+   "max_dd": 0.2146,
+   "sharpe_x2": 1.1349,
+   "t_x2": 2.7132,
+   "sharpe_gross": 1.4408,
+   "turnover": 0.1012,
+   "total_return": 1.728,
+   "total_return_x2": 1.4036,
+   "subperiod_sharpes": [
+    2.396,
+    -0.063,
+    1.121
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.792,
+     "n": 109,
+     "ret": 0.115
+    },
+    "2021": {
+     "sharpe": 3.077,
+     "n": 365,
+     "ret": 0.928
+    },
+    "2022": {
+     "sharpe": -0.248,
+     "n": 365,
+     "ret": -0.025
+    },
+    "2023": {
+     "sharpe": 0.649,
+     "n": 365,
+     "ret": 0.079
+    },
+    "2024": {
+     "sharpe": 1.269,
+     "n": 366,
+     "ret": 0.087
+    },
+    "2025": {
+     "sharpe": 0.426,
+     "n": 365,
+     "ret": 0.057
+    },
+    "2026": {
+     "sharpe": 1.999,
+     "n": 151,
+     "ret": 0.05
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5295,
+     "min_k": 0.0764,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5173
+    }
+   },
+   "elapsed_s": 19.4
+  },
+  "SYS-E26": {
+   "id": "SYS-E26",
+   "hypothese": "H26 (E11 sans throttle DD): gating seuils-4 4 experts, overlay VT+plafond+lissage sans throttle : >= E11 en Sharpe, maxDD < 0.25 ?",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": null,
+     "dd_hard": null,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.0929,
+   "t": 2.6128,
+   "dsr": 0.6773,
+   "dsr_cum": 0.5584,
+   "n_trials_cum": 83,
+   "max_dd": 0.2962,
+   "sharpe_x2": 0.9549,
+   "t_x2": 2.2828,
+   "sharpe_gross": 1.231,
+   "turnover": 0.1199,
+   "total_return": 1.9567,
+   "total_return_x2": 1.5449,
+   "subperiod_sharpes": [
+    2.517,
+    0.743,
+    0.035
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.157,
+     "n": 109,
+     "ret": 0.058
+    },
+    "2021": {
+     "sharpe": 3.758,
+     "n": 365,
+     "ret": 1.212
+    },
+    "2022": {
+     "sharpe": 0.045,
+     "n": 365,
+     "ret": -0.014
+    },
+    "2023": {
+     "sharpe": 1.015,
+     "n": 365,
+     "ret": 0.167
+    },
+    "2024": {
+     "sharpe": 1.377,
+     "n": 366,
+     "ret": 0.175
+    },
+    "2025": {
+     "sharpe": -0.506,
+     "n": 365,
+     "ret": -0.122
+    },
+    "2026": {
+     "sharpe": 0.954,
+     "n": 151,
+     "ret": 0.065
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "max_dd_lt_0.25"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.1048,
+      0.5871,
+      0.0912,
+      0.217
+     ],
+     [
+      0.1449,
+      0.2088,
+      0.6463,
+      0.0
+     ],
+     [
+      0.0,
+      0.2244,
+      0.349,
+      0.4266
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.8072,
+     "min_k": 0.3253,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4335
+    }
+   },
+   "elapsed_s": 1.7
+  },
+  "SYS-E27": {
+   "id": "SYS-E27",
+   "hypothese": "H27 (E11 vol cible 20%): gating seuils-4, target_vol=0.20 : reduit le maxDD et peut ameliorer le Sharpe via le vol timing.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.2,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.1427,
+   "t": 2.7317,
+   "dsr": 0.7178,
+   "dsr_cum": 0.604,
+   "n_trials_cum": 83,
+   "max_dd": 0.1672,
+   "sharpe_x2": 1.0089,
+   "t_x2": 2.4118,
+   "sharpe_gross": 1.2765,
+   "turnover": 0.0843,
+   "total_return": 1.3296,
+   "total_return_x2": 1.0965,
+   "subperiod_sharpes": [
+    2.364,
+    0.579,
+    0.205
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.127,
+     "n": 109,
+     "ret": 0.052
+    },
+    "2021": {
+     "sharpe": 3.717,
+     "n": 365,
+     "ret": 0.936
+    },
+    "2022": {
+     "sharpe": -0.28,
+     "n": 365,
+     "ret": -0.061
+    },
+    "2023": {
+     "sharpe": 0.932,
+     "n": 365,
+     "ret": 0.066
+    },
+    "2024": {
+     "sharpe": 1.394,
+     "n": 366,
+     "ret": 0.16
+    },
+    "2025": {
+     "sharpe": -0.121,
+     "n": 365,
+     "ret": -0.026
+    },
+    "2026": {
+     "sharpe": 0.702,
+     "n": 151,
+     "ret": 0.011
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.1048,
+      0.5871,
+      0.0912,
+      0.217
+     ],
+     [
+      0.1449,
+      0.2088,
+      0.6463,
+      0.0
+     ],
+     [
+      0.0,
+      0.2244,
+      0.349,
+      0.4266
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.5682,
+     "min_k": 0.0851,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.308
+    }
+   },
+   "elapsed_s": 1.8
+  },
+  "SYS-E28": {
+   "id": "SYS-E28",
+   "hypothese": "H28 (plafond 0.15, E11): relache le plafond |w_i| a 0.15 pour que l'expert meta (concentre) contribue vraiment ; teste si meta ajoute du Sharpe.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.15,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4085,
+   "t": 3.3673,
+   "dsr": 0.8859,
+   "dsr_cum": 0.8139,
+   "n_trials_cum": 83,
+   "max_dd": 0.186,
+   "sharpe_x2": 1.2793,
+   "t_x2": 3.0583,
+   "sharpe_gross": 1.5377,
+   "turnover": 0.0882,
+   "total_return": 2.1128,
+   "total_return_x2": 1.7878,
+   "subperiod_sharpes": [
+    2.539,
+    1.208,
+    0.279
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 0.901,
+     "n": 109,
+     "ret": 0.048
+    },
+    "2021": {
+     "sharpe": 3.873,
+     "n": 365,
+     "ret": 1.384
+    },
+    "2022": {
+     "sharpe": -1.174,
+     "n": 365,
+     "ret": -0.099
+    },
+    "2023": {
+     "sharpe": 1.599,
+     "n": 365,
+     "ret": 0.096
+    },
+    "2024": {
+     "sharpe": 1.539,
+     "n": 366,
+     "ret": 0.256
+    },
+    "2025": {
+     "sharpe": -0.013,
+     "n": 365,
+     "ret": -0.014
+    },
+    "2026": {
+     "sharpe": 0.839,
+     "n": 151,
+     "ret": 0.018
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "reversal",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      0.9088,
+      0.0912,
+      0.0
+     ],
+     [
+      0.1048,
+      0.5871,
+      0.0912,
+      0.217
+     ],
+     [
+      0.1449,
+      0.2088,
+      0.6463,
+      0.0
+     ],
+     [
+      0.0,
+      0.2244,
+      0.349,
+      0.4266
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.5282,
+     "min_k": 0.1063,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.3113
+    }
+   },
+   "elapsed_s": 1.6
+  },
+  "SYS-E29": {
+   "id": "SYS-E29",
+   "hypothese": "H29: E20 (M.25/C.75 + overlay) avec target_vol=0.30 : gagne ~0.04 de Sharpe (comme carry E03->E18) ; maxDD < 0.25 attendu.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.5822,
+   "t": 3.7823,
+   "dsr": 0.9498,
+   "dsr_cum": 0.9073,
+   "n_trials_cum": 83,
+   "max_dd": 0.2034,
+   "sharpe_x2": 1.4471,
+   "t_x2": 3.4595,
+   "sharpe_gross": 1.7171,
+   "turnover": 0.1083,
+   "total_return": 3.4594,
+   "total_return_x2": 2.8948,
+   "subperiod_sharpes": [
+    3.147,
+    0.014,
+    1.123
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.274,
+     "n": 109,
+     "ret": 0.144
+    },
+    "2021": {
+     "sharpe": 4.032,
+     "n": 365,
+     "ret": 1.643
+    },
+    "2022": {
+     "sharpe": 0.427,
+     "n": 365,
+     "ret": 0.061
+    },
+    "2023": {
+     "sharpe": 1.382,
+     "n": 365,
+     "ret": 0.206
+    },
+    "2024": {
+     "sharpe": 0.303,
+     "n": 366,
+     "ret": 0.029
+    },
+    "2025": {
+     "sharpe": 0.456,
+     "n": 365,
+     "ret": 0.067
+    },
+    "2026": {
+     "sharpe": 1.471,
+     "n": 151,
+     "ret": 0.049
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6897,
+     "min_k": 0.1342,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5803
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E30": {
+   "id": "SYS-E30",
+   "hypothese": "H30 (throttle plus lache): E20 avec dd_soft=0.10, dd_hard=0.20 (plancher 0.25) : moins de whipsaw, Sharpe >= E20, maxDD < 0.25 ?",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.1,
+     "dd_hard": 0.2,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4437,
+   "t": 3.4514,
+   "dsr": 0.9045,
+   "dsr_cum": 0.8389,
+   "n_trials_cum": 83,
+   "max_dd": 0.2217,
+   "sharpe_x2": 1.2967,
+   "t_x2": 3.1,
+   "sharpe_gross": 1.5906,
+   "turnover": 0.1155,
+   "total_return": 2.7945,
+   "total_return_x2": 2.2841,
+   "subperiod_sharpes": [
+    3.074,
+    0.074,
+    0.888
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.054,
+     "n": 109,
+     "ret": 0.122
+    },
+    "2021": {
+     "sharpe": 3.995,
+     "n": 365,
+     "ret": 1.413
+    },
+    "2022": {
+     "sharpe": 0.362,
+     "n": 365,
+     "ret": 0.049
+    },
+    "2023": {
+     "sharpe": 1.629,
+     "n": 365,
+     "ret": 0.267
+    },
+    "2024": {
+     "sharpe": 0.117,
+     "n": 366,
+     "ret": 0.007
+    },
+    "2025": {
+     "sharpe": 0.127,
+     "n": 365,
+     "ret": 0.007
+    },
+    "2026": {
+     "sharpe": 1.321,
+     "n": 151,
+     "ret": 0.04
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.7314,
+     "min_k": 0.1118,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.6148
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E31": {
+   "id": "SYS-E31",
+   "hypothese": "H31 (lissage 0.3): E20 avec smooth_alpha=0.3 (turnover plus bas, lag plus fort) : Sharpe >= E20 si les frais dominent le lag.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.3,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.5081,
+   "t": 3.6053,
+   "dsr": 0.9288,
+   "dsr_cum": 0.8745,
+   "n_trials_cum": 83,
+   "max_dd": 0.1951,
+   "sharpe_x2": 1.3841,
+   "t_x2": 3.309,
+   "sharpe_gross": 1.632,
+   "turnover": 0.0913,
+   "total_return": 2.7166,
+   "total_return_x2": 2.3157,
+   "subperiod_sharpes": [
+    3.04,
+    0.066,
+    1.073
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.853,
+     "n": 109,
+     "ret": 0.104
+    },
+    "2021": {
+     "sharpe": 4.017,
+     "n": 365,
+     "ret": 1.349
+    },
+    "2022": {
+     "sharpe": 0.443,
+     "n": 365,
+     "ret": 0.063
+    },
+    "2023": {
+     "sharpe": 1.406,
+     "n": 365,
+     "ret": 0.204
+    },
+    "2024": {
+     "sharpe": 0.231,
+     "n": 366,
+     "ret": 0.02
+    },
+    "2025": {
+     "sharpe": 0.411,
+     "n": 365,
+     "ret": 0.054
+    },
+    "2026": {
+     "sharpe": 1.457,
+     "n": 151,
+     "ret": 0.042
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6761,
+     "min_k": 0.1118,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5559
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E32": {
+   "id": "SYS-E32",
+   "hypothese": "H32 (plateau M/C 20/80): M0.20/C0.80 + overlay : teste si E20 est un pic isole ou un plateau (robustesse des poids).",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.2,
+     "carry": 0.8
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.5841,
+   "t": 3.787,
+   "dsr": 0.9506,
+   "dsr_cum": 0.9086,
+   "n_trials_cum": 83,
+   "max_dd": 0.2008,
+   "sharpe_x2": 1.4328,
+   "t_x2": 3.4254,
+   "sharpe_gross": 1.7353,
+   "turnover": 0.11,
+   "total_return": 2.9176,
+   "total_return_x2": 2.4142,
+   "subperiod_sharpes": [
+    3.16,
+    0.092,
+    1.116
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.157,
+     "n": 109,
+     "ret": 0.13
+    },
+    "2021": {
+     "sharpe": 4.039,
+     "n": 365,
+     "ret": 1.376
+    },
+    "2022": {
+     "sharpe": 0.437,
+     "n": 365,
+     "ret": 0.057
+    },
+    "2023": {
+     "sharpe": 1.444,
+     "n": 365,
+     "ret": 0.215
+    },
+    "2024": {
+     "sharpe": 0.443,
+     "n": 366,
+     "ret": 0.042
+    },
+    "2025": {
+     "sharpe": 0.329,
+     "n": 365,
+     "ret": 0.041
+    },
+    "2026": {
+     "sharpe": 1.703,
+     "n": 151,
+     "ret": 0.047
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": true,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.6747,
+     "min_k": 0.1047,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.5847
+    }
+   },
+   "elapsed_s": 0.7
+  },
+  "SYS-E33": {
+   "id": "SYS-E33",
+   "hypothese": "H33 (plateau M/C 35/65): M0.35/C0.65 + overlay : autre point du plateau.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.35,
+     "carry": 0.65
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.2373,
+   "t": 2.9579,
+   "dsr": 0.7905,
+   "dsr_cum": 0.6887,
+   "n_trials_cum": 83,
+   "max_dd": 0.1901,
+   "sharpe_x2": 1.1232,
+   "t_x2": 2.6852,
+   "sharpe_gross": 1.3513,
+   "turnover": 0.0889,
+   "total_return": 2.0733,
+   "total_return_x2": 1.7497,
+   "subperiod_sharpes": [
+    2.655,
+    -0.165,
+    0.782
+   ],
+   "n_subperiods_positive": 2,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.766,
+     "n": 109,
+     "ret": 0.107
+    },
+    "2021": {
+     "sharpe": 3.763,
+     "n": 365,
+     "ret": 1.384
+    },
+    "2022": {
+     "sharpe": -0.132,
+     "n": 365,
+     "ret": -0.04
+    },
+    "2023": {
+     "sharpe": 1.255,
+     "n": 365,
+     "ret": 0.152
+    },
+    "2024": {
+     "sharpe": -0.036,
+     "n": 366,
+     "ret": -0.012
+    },
+    "2025": {
+     "sharpe": 0.267,
+     "n": 365,
+     "ret": 0.032
+    },
+    "2026": {
+     "sharpe": 1.175,
+     "n": 151,
+     "ret": 0.034
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5936,
+     "min_k": 0.1285,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.47
+    }
+   },
+   "elapsed_s": 0.8
+  },
+  "SYS-E34": {
+   "id": "SYS-E34",
+   "hypothese": "H34 (concentration carry q=15%): carry quintiles 15 % (plus concentre) dans M.25/C.75 + overlay : Sharpe >= E20 ?",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.25,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    },
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    },
+    "carry_quantile": 0.15
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4114,
+   "t": 3.3742,
+   "dsr": 0.8904,
+   "dsr_cum": 0.819,
+   "n_trials_cum": 83,
+   "max_dd": 0.2176,
+   "sharpe_x2": 1.2745,
+   "t_x2": 3.047,
+   "sharpe_gross": 1.5482,
+   "turnover": 0.0983,
+   "total_return": 2.302,
+   "total_return_x2": 1.9202,
+   "subperiod_sharpes": [
+    3.003,
+    0.062,
+    0.765
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.506,
+     "n": 109,
+     "ret": 0.158
+    },
+    "2021": {
+     "sharpe": 3.965,
+     "n": 365,
+     "ret": 1.367
+    },
+    "2022": {
+     "sharpe": -0.141,
+     "n": 365,
+     "ret": -0.03
+    },
+    "2023": {
+     "sharpe": 1.728,
+     "n": 365,
+     "ret": 0.248
+    },
+    "2024": {
+     "sharpe": -0.453,
+     "n": 366,
+     "ret": -0.056
+    },
+    "2025": {
+     "sharpe": 0.051,
+     "n": 365,
+     "ret": -0.004
+    },
+    "2026": {
+     "sharpe": 2.269,
+     "n": 151,
+     "ret": 0.058
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": {
+     "mean_k": 0.5827,
+     "min_k": 0.0772,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4911
+    }
+   },
+   "elapsed_s": 20.3
+  },
+  "SYS-E35": {
+   "id": "SYS-E35",
+   "hypothese": "H35 (E24 vol 30%): gating seuils-4 M+C+Meta, target_vol=0.30 : E24 (1.457) gagne du Sharpe avec une vol cible plus haute, DD < 0.25 ?",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": {
+     "target_vol": 0.3,
+     "vol_window": 30,
+     "vol_min_periods": 15,
+     "vol_floor": 0.05,
+     "k_max": 1.0,
+     "dd_soft": 0.08,
+     "dd_hard": 0.16,
+     "dd_floor": 0.25,
+     "max_weight": 0.05,
+     "smooth_alpha": 0.4,
+     "start_idx": 365
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.4809,
+   "t": 3.5404,
+   "dsr": 0.9124,
+   "dsr_cum": 0.8525,
+   "n_trials_cum": 83,
+   "max_dd": 0.2047,
+   "sharpe_x2": 1.3577,
+   "t_x2": 3.2456,
+   "sharpe_gross": 1.6041,
+   "turnover": 0.0946,
+   "total_return": 2.8098,
+   "total_return_x2": 2.3848,
+   "subperiod_sharpes": [
+    2.63,
+    1.153,
+    0.334
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 1.22,
+     "n": 109,
+     "ret": 0.067
+    },
+    "2021": {
+     "sharpe": 4.002,
+     "n": 365,
+     "ret": 1.625
+    },
+    "2022": {
+     "sharpe": -0.496,
+     "n": 365,
+     "ret": -0.1
+    },
+    "2023": {
+     "sharpe": 2.87,
+     "n": 365,
+     "ret": 0.308
+    },
+    "2024": {
+     "sharpe": 1.303,
+     "n": 366,
+     "ret": 0.184
+    },
+    "2025": {
+     "sharpe": -0.071,
+     "n": 365,
+     "ret": -0.023
+    },
+    "2026": {
+     "sharpe": -0.012,
+     "n": 151,
+     "ret": -0.001
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": true,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry",
+     "meta"
+    ],
+    "combo": "learned",
+    "seed": 42,
+    "regime": {
+     "kind": "threshold",
+     "n_states": 4,
+     "thresh_mode": "rolling"
+    },
+    "gating_last": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.1048,
+      0.6783,
+      0.217
+     ],
+     [
+      0.7,
+      0.3,
+      0.0
+     ],
+     [
+      0.0,
+      0.3247,
+      0.6753
+     ]
+    ],
+    "overlay_diag": {
+     "mean_k": 0.6771,
+     "min_k": 0.1009,
+     "max_k": 1.0,
+     "frac_flat": 0.0,
+     "gross_mean": 0.4003
+    }
+   },
+   "elapsed_s": 1.5
+  },
+  "SYS-E36": {
+   "id": "SYS-E36",
+   "hypothese": "H36 (ablation overlay E20): M0.25/C0.75 SANS overlay : attendu maxDD >> 0.25 ; mesure l'apport du bloc risque sur le meilleur melange.",
+   "config": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "regime": {
+     "kind": "hmm",
+     "n_states": 2,
+     "thresh_mode": "rolling"
+    },
+    "gating": {
+     "shrink": 0.3,
+     "min_days": 20,
+     "allow_cash": true
+    },
+    "overlay": null,
+    "static_weights": {
+     "momentum": 0.25,
+     "carry": 0.75
+    }
+   },
+   "seed": 42,
+   "n_periods": 2086,
+   "sharpe_oos": 1.3066,
+   "t": 3.1236,
+   "dsr": 0.8317,
+   "dsr_cum": 0.7418,
+   "n_trials_cum": 83,
+   "max_dd": 0.4356,
+   "sharpe_x2": 1.1046,
+   "t_x2": 2.6406,
+   "sharpe_gross": 1.5086,
+   "turnover": 0.2431,
+   "total_return": 4.861,
+   "total_return_x2": 3.3245,
+   "subperiod_sharpes": [
+    2.964,
+    0.223,
+    0.816
+   ],
+   "n_subperiods_positive": 3,
+   "yearly": {
+    "2020": {
+     "sharpe": 2.256,
+     "n": 109,
+     "ret": 0.166
+    },
+    "2021": {
+     "sharpe": 3.757,
+     "n": 365,
+     "ret": 1.881
+    },
+    "2022": {
+     "sharpe": 0.179,
+     "n": 365,
+     "ret": 0.016
+    },
+    "2023": {
+     "sharpe": 2.178,
+     "n": 365,
+     "ret": 0.47
+    },
+    "2024": {
+     "sharpe": 0.328,
+     "n": 366,
+     "ret": 0.05
+    },
+    "2025": {
+     "sharpe": -0.238,
+     "n": 365,
+     "ret": -0.13
+    },
+    "2026": {
+     "sharpe": 1.835,
+     "n": 151,
+     "ret": 0.279
+    }
+   },
+   "gates": {
+    "sharpe_ge_0.8": true,
+    "t_ge_2": true,
+    "dsr_ge_0.95": false,
+    "dsr_cum_ge_0.95": false,
+    "max_dd_lt_0.25": false,
+    "sharpe_x2_ge_0.8": true,
+    "turnover_le_1.0": true,
+    "beats_tsmom_30": true,
+    "beats_random_5_5": true,
+    "robust_2of3_subperiods": true
+   },
+   "go": false,
+   "failed_gates": [
+    "dsr_ge_0.95",
+    "dsr_cum_ge_0.95",
+    "max_dd_lt_0.25"
+   ],
+   "info": {
+    "experts": [
+     "momentum",
+     "carry"
+    ],
+    "combo": "static",
+    "seed": 42,
+    "overlay_diag": null
+   },
+   "elapsed_s": 0.5
+  }
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "n_trials": 36,
+ "n_trials_cum": 83,
+ "candidates": {
+  "SYS-E03": {
+   "decomposition": {
+    "gross_bps_day": 2.763,
+    "fees_bps_day": -0.693,
+    "funding_bps_day": 3.555,
+    "net_bps_day": 5.625
+   },
+   "funding_f_next": {
+    "sharpe": 1.2839,
+    "t": 3.069,
+    "max_dd": 0.2222,
+    "sharpe_x2": 1.1174
+   },
+   "overlay_diag": {
+    "mean_k": 0.6126,
+    "min_k": 0.0829,
+    "max_k": 1.0,
+    "frac_flat": 0.0,
+    "gross_mean": 0.5998
+   }
+  },
+  "SYS-E29": {
+   "decomposition": {
+    "gross_bps_day": 5.503,
+    "fees_bps_day": -0.65,
+    "funding_bps_day": 2.735,
+    "net_bps_day": 7.588
+   },
+   "funding_f_next": {
+    "sharpe": 1.5295,
+    "t": 3.656,
+    "max_dd": 0.2088,
+    "sharpe_x2": 1.3946
+   },
+   "overlay_diag": {
+    "mean_k": 0.6897,
+    "min_k": 0.1342,
+    "max_k": 1.0,
+    "frac_flat": 0.0,
+    "gross_mean": 0.5803
+   }
+  },
+  "SYS-E32": {
+   "decomposition": {
+    "gross_bps_day": 4.669,
+    "fees_bps_day": -0.66,
+    "funding_bps_day": 2.884,
+    "net_bps_day": 6.893
+   },
+   "funding_f_next": {
+    "sharpe": 1.5251,
+    "t": 3.646,
+    "max_dd": 0.2065,
+    "sharpe_x2": 1.374
+   },
+   "overlay_diag": {
+    "mean_k": 0.6747,
+    "min_k": 0.1047,
+    "max_k": 1.0,
+    "frac_flat": 0.0,
+    "gross_mean": 0.5847
+   }
+  },
+  "SYS-E35": {
+   "decomposition": {
+    "gross_bps_day": 6.172,
+    "fees_bps_day": -0.568,
+    "funding_bps_day": 1.196,
+    "net_bps_day": 6.8
+   },
+   "funding_f_next": {
+    "sharpe": 1.4499,
+    "t": 3.466,
+    "max_dd": 0.2112,
+    "sharpe_x2": 1.3265
+   },
+   "overlay_diag": {
+    "mean_k": 0.6771,
+    "min_k": 0.1009,
+    "max_k": 1.0,
+    "frac_flat": 0.0,
+    "gross_mean": 0.4003
+   }
+  }
+ },
+ "pbo": {
+  "family": "statiques carry/MC + overlay",
+  "n_configs": 17,
+  "pbo_cscv": 0.548
+ },
+ "regimes": {
+  "hmm2": {
+   "state_fracs_oos": [
+    0.53,
+    0.47
+   ],
+   "switch_rate_per_day": 0.0341,
+   "mean_A": [
+    [
+     0.977,
+     0.023
+    ],
+    [
+     0.0259,
+     0.9741
+    ]
+   ],
+   "mean_dwell_days": [
+    43.5,
+    38.7
+   ],
+   "corr_p_high_vs_fwd_vol20": 0.193,
+   "corr_p_high_vs_current_vol": 0.622
+  },
+  "thresh4": {
+   "state_fracs_oos": [
+    0.271,
+    0.231,
+    0.244,
+    0.254
+   ],
+   "switch_rate_per_day": 0.1381,
+   "corr_state0_fwd_vol": -0.121,
+   "corr_state1_fwd_vol": -0.106,
+   "corr_state2_fwd_vol": 0.186,
+   "corr_state3_fwd_vol": 0.041
+  }
+ }
+}
