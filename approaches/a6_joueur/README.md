@@ -1,24 +1,28 @@
-# A6 — Le Joueur (PPO pour poids market-neutral sur perps)
+# A6 — Le Joueur (PPO pour poids market-neutral sur perps) — deep-dive v2
 
-**Verdict : NO-GO** (n_trials = 2 ; meilleur essai A6-E01 : Sharpe OOS 0.798, t 1.91,
-DSR 0.918, maxDD 0.612, Sharpe ×2 0.262, turnover 0.63/j).
+**Verdict : NO-GO** (`n_trials = 3` ; cumulé projet 116). Meilleur essai A6-E03 v2 :
+Sharpe OOS **0.800**, t **1.91**, DSR **0.869** local (n=3) / **0.239** cumulé (n=116),
+maxDD 0.424, Sharpe ×2 0.761, turnover 0.072/j. 5 portes sur 10 échouent.
 
 ## Idée
-Un agent PPO (acteur-critique par actif, sortie `tanh` → poids dollar-neutres |w|₁=1)
-lit 9 features cross-section et les poids courants, choisit les poids du lendemain et
-reçoit une récompense nette de coûts (6 bps × turnover) et de funding moins λ·r².
+PPO acteur-critique par actif (sortie `tanh` → poids dollar-neutres |w|₁=1) avec prior fixe
+sur le momentum composite, lissage d'exécution κ, reward nette (6 bps × turnover + funding)
+shaping risque (λ·r²), 21 features cross-section causales, 5 seeds ensemblistés par fold.
 
 ## Protocole
-Walk-forward purgé 365/90/7 (24 folds), 3 seeds par fold ensemblisés (moyenne des poids
-déterministes), univers top-50 volume, DEV ≤ 2026-05-31 (hold-out jamais lu), OOS 2085 j.
-Seuils COMMON : Sharpe ≥ 0.8, t ≥ 2, DSR ≥ 0.95, maxDD < 0.25, ×2 ≥ 0.8, bat tsmom_30.
+Sélection nested dans le train (270 j train / 7 j embargo / 87 j val, 27 configs, aucun OOS) ;
+walk-forward purgé 365/90/7, 24 folds × 5 seeds, univers top-50 volume, coûts 5+1 bps + funding,
+DEV ≤ 2026-05-31 (hold-out jamais lu), OOS 2085 j. Seuils OBJECTIVE : Sharpe ≥ 0.8, t ≥ 2,
+DSR ≥ 0.95, maxDD < 0.25, ×2 ≥ 0.8, turnover ≤ 1, ≥ 2/3 sous-périodes positives.
+Limite connue : le vol targeting par seed est annulé par la renormalisation |w|₁=1 de
+l'ensemble (gross 1.0, vol 41 %) — signalé dans REPORT.md ; verdict inchangé par invariance
+d'échelle (Sharpe/t/DSR/×2 identiques).
 
 ## Fichiers
-- `src/data.py` (panel tronqué, univers, 9 features, `Dataset`), `src/env.py` (récompense
-  nette, scatter slots→symboles), `src/model.py` (ActorCritic), `src/ppo.py` (PPO maison),
-  `src/walkforward.py` (folds, évaluation, verdict).
-- `run.py` (pré-enregistrement + run complet), `tests/test_a6.py` (8 tests dont no-lookahead),
-  `trials.jsonl`, `REPORT.md`, `results/a6_results.json`.
+- `LIT.md`, `DIAGNOSTIC.md`, `src/` (data.py 21 features, env.py, model.py, ppo.py, pipeline.py),
+  `tests/` (16 tests verts dont no-lookahead), `tune_inner.py`, `anchor_inner.py`,
+  `select_inner.py`, `analyze_e03.py`, `run.py`, `trials.jsonl`, `REPORT.md`, `results/`.
+- Sorties : `reports/A6.json`, `reports/A6.md`.
 
 ## Repro
-`PY313 -m approaches.a6_joueur.run --out reports/A6.json` (CUDA, ~80 min pour 2 essais).
+`PY313 -m approaches.a6_joueur.run --out reports/A6.json` (~6,5 min, 12 workers CPU).
