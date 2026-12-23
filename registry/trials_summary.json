@@ -1,5 +1,5 @@
 {
- "total_n_trials": 45,
+ "total_n_trials": 47,
  "approaches": [
   {
    "approach": "a1_classeur",
@@ -30,6 +30,12 @@
    "n_trials": 6,
    "chain_ok": true,
    "last_hash": "425bb2f6bc2232b507fbe395b317d0f9121dc4691f6eee56b58c14ffc8e999a2"
+  },
+  {
+   "approach": "a6_joueur",
+   "n_trials": 2,
+   "chain_ok": true,
+   "last_hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e"
   },
   {
    "approach": "a7_reseau",

@@ -1,5 +1,5 @@
 {
- "last_hash": "9962c027d0bc3413976597cd9d2b4adc3f5860faa68cfb85f5fe16ee6ed4e93d",
+ "last_hash": "24af4ea60bf3af6de11d53091b713bac5bd1c35b91e0b778822f521c9dbadc0d",
  "entries": [
   {
    "id": "A1-E01",
@@ -546,6 +546,34 @@
    "hash": "42e7e373bd9844add6eba40d004e4811f2604b39e2c457a1a903298808bed2b3"
   },
   {
+   "id": "A6-E01",
+   "hypothese": "Un agent PPO (acteur-critique par actif, 3 seeds ensemblistes par fold) apprenant des poids market-neutral sur le top-50 perps avec recompense nette (couts 6 bps + funding, aversion au risque 1) bat tsmom_30 (0.741) et tous les seuils COMMON en OOS.",
+   "features": "9 features cross-section z-scorees par date : ret1, ret3, ret7, ret30, vol7, vol30 (log), funding_z, taker_z (taker_buy_base/volume), qv_z (log quote volume)",
+   "modele": "PPO maison : encodeur MLP par actif (hidden 24, tanh), tete acteur -> tanh -> poids |w|1 dollar-neutres (alpha persistance init 2.0), critique pooling (moyenne, ecart-type), sigma appris ; 40 iterations, lr 3e-3, clip 0.2, gamma 0.99, GAE 0.95, 4 epochs PPO, reward scale 100, risk aversion 1.0",
+   "metrique": "sharpe net OOS (walk-forward purge 365/90/7, 24 folds, 3 seeds/fold)",
+   "seuil": "Sharpe OOS >= 0.8 ; t >= 2 ; DSR >= 0.95 ; maxDD < 0.25 ; Sharpe x2 >= 0.8 ; bat tsmom_30 (0.741) et random (-0.239)",
+   "split": "DEV <= 2026-05-31 ; hold-out 2026-06-01..2026-12-21 interdit",
+   "date_utc": "2026-12-22T23:59:47+00:00",
+   "approach": "a6_joueur",
+   "source_hash": "8bd4437f66e6fc49364f58e9fa7af222366d3a4d71499e82c9c4d32607b7861a",
+   "prev_hash": "42e7e373bd9844add6eba40d004e4811f2604b39e2c457a1a903298808bed2b3",
+   "hash": "1f173327e5978a15d577e4afa10f3db965982bf3ddc43526536738a5eaa6f0c2"
+  },
+  {
+   "id": "A6-E02",
+   "hypothese": "Variante de reglage dev : persistance reduite (init_alpha 0.5), lr 0.01, sigma annealed vers log_std_end=-2.3 -> moins de turnover, meilleur Sharpe net.",
+   "features": "identiques a A6-E01",
+   "modele": "identiques a A6-E01 sauf init_alpha=0.5, lr=0.01, log_std_end=-2.3",
+   "metrique": "sharpe net OOS (walk-forward purge 365/90/7, 24 folds, 3 seeds/fold)",
+   "seuil": "identiques a A6-E01",
+   "split": "DEV <= 2026-05-31 ; hold-out 2026-06-01..2026-12-21 interdit",
+   "date_utc": "2026-12-22T23:59:47+00:00",
+   "approach": "a6_joueur",
+   "source_hash": "38e8f52b5970038047b4ea92a48bb6dd24eb6e6b4501e8c31e74e105a968f98e",
+   "prev_hash": "1f173327e5978a15d577e4afa10f3db965982bf3ddc43526536738a5eaa6f0c2",
+   "hash": "3bd8e0edb2a3e624c20925b57b959ec9271d52835521084181365981314301f4"
+  },
+  {
    "id": "A7-E01",
    "role": "primary",
    "hypothese": "H1: un GCN 2 couches (k=5, 32 unites) sur graphe de correlations roulantes 30j extrait des spillovers cross-asset et obtient un Sharpe net OOS >= 0.8, bat tsmom_30 et bat le MLP apparie sans graphe.",
@@ -556,8 +584,8 @@
    "date_utc": "2026-12-22T02:13:59Z",
    "approach": "a7_reseau",
    "source_hash": "166bee50d5aee49d0895c1e67447678170826b894d5d336ded7ce289d1162d4d",
-   "prev_hash": "42e7e373bd9844add6eba40d004e4811f2604b39e2c457a1a903298808bed2b3",
-   "hash": "e55cb8adf8f3e2d695e098862c34405ad07c8bff4c38124a722b9c5046a0fca3"
+   "prev_hash": "3bd8e0edb2a3e624c20925b57b959ec9271d52835521084181365981314301f4",
+   "hash": "af29a40c6c69ad142ec587e59003bc79a57b0980121fa5e150f48222f4032441"
   },
   {
    "id": "A7-E02",
@@ -570,8 +598,8 @@
    "date_utc": "2026-12-22T02:13:59Z",
    "approach": "a7_reseau",
    "source_hash": "9f4b0b1336e1c6ff05b923cf4c7da250ab74470c46de7d201e6b3ddb29f92987",
-   "prev_hash": "e55cb8adf8f3e2d695e098862c34405ad07c8bff4c38124a722b9c5046a0fca3",
-   "hash": "678632aff4ed3a28bb2edbaccffe1cee988f4b40862d9a0a680278224e1aabbf"
+   "prev_hash": "af29a40c6c69ad142ec587e59003bc79a57b0980121fa5e150f48222f4032441",
+   "hash": "f648834b95aa72df0ba39a54686d4dbd512dbadb8547045a1220b2b2ee3e764c"
   },
   {
    "id": "A7-E03",
@@ -584,8 +612,8 @@
    "date_utc": "2026-12-22T02:13:59Z",
    "approach": "a7_reseau",
    "source_hash": "6a854767c41748615ffecd71e99911749e8de3a47c562943f5ddb0715cf880cc",
-   "prev_hash": "678632aff4ed3a28bb2edbaccffe1cee988f4b40862d9a0a680278224e1aabbf",
-   "hash": "14b2337534e701f5e41d7a453a440fb3326e0689ab59f480d0c5f7f81c774231"
+   "prev_hash": "f648834b95aa72df0ba39a54686d4dbd512dbadb8547045a1220b2b2ee3e764c",
+   "hash": "3955ecad72bf58491d6cc8b692312d561a52bbd288b67c62e975a4318c6fa0d7"
   },
   {
    "id": "A7-E04",
@@ -598,8 +626,8 @@
    "date_utc": "2026-12-22T02:13:59Z",
    "approach": "a7_reseau",
    "source_hash": "3e322c1c0417053ea36a75f7e895a142f27b52ee370f55d422ce48e7576efa60",
-   "prev_hash": "14b2337534e701f5e41d7a453a440fb3326e0689ab59f480d0c5f7f81c774231",
-   "hash": "718bdf8e465d766030b9cab3aebf72f92db3eb61690709702cb1ced2f00301c5"
+   "prev_hash": "3955ecad72bf58491d6cc8b692312d561a52bbd288b67c62e975a4318c6fa0d7",
+   "hash": "2da507cd44b0d938e250d3ba85faba005658264818671b574d12a8c16c7d403f"
   },
   {
    "id": "A8-E01",
@@ -612,8 +640,8 @@
    "famille": "flow_fast",
    "approach": "a8_oeil",
    "source_hash": "90c6a9f8302f5cd1619567c5336d19db9be523c7bff536c19772b3c6e3e1b841",
-   "prev_hash": "718bdf8e465d766030b9cab3aebf72f92db3eb61690709702cb1ced2f00301c5",
-   "hash": "af0c903b5eef4050bfbee9af66eafc71fd7e19613895cea47a8dae24079e1d78"
+   "prev_hash": "2da507cd44b0d938e250d3ba85faba005658264818671b574d12a8c16c7d403f",
+   "hash": "404ae607a4532aadd30be12f1b8188c33ca22a879acf438d00425a67ee6860ce"
   },
   {
    "id": "A8-E02",
@@ -626,8 +654,8 @@
    "famille": "flow_fast",
    "approach": "a8_oeil",
    "source_hash": "7b839d6594143042d5073394182b363ce706a53d6d8bdc9558d71a512609e599",
-   "prev_hash": "af0c903b5eef4050bfbee9af66eafc71fd7e19613895cea47a8dae24079e1d78",
-   "hash": "70c208daf9e349d45aa602d43a4e12354decba5e97aaefc02d94bd3365ec442c"
+   "prev_hash": "404ae607a4532aadd30be12f1b8188c33ca22a879acf438d00425a67ee6860ce",
+   "hash": "e26ce4243ec148e2f7e77293ef8ea74c89bf4379bfcc7ccaebd2d976e2630921"
   },
   {
    "id": "A8-E03",
@@ -640,8 +668,8 @@
    "famille": "flow_slow",
    "approach": "a8_oeil",
    "source_hash": "15637efc25dfed9db9402b0d4672b614cb7975fa944c78259d1fc8240ead9bdd",
-   "prev_hash": "70c208daf9e349d45aa602d43a4e12354decba5e97aaefc02d94bd3365ec442c",
-   "hash": "eead0babc8b732ef0aadf1664c0599927227661da00f7fb4f81cdce3c25ce698"
+   "prev_hash": "e26ce4243ec148e2f7e77293ef8ea74c89bf4379bfcc7ccaebd2d976e2630921",
+   "hash": "56c017d206dab68c5fd1b96042955b49a40e82e988499707eb1657607744d36c"
   },
   {
    "id": "A8-E04",
@@ -655,8 +683,8 @@
    "primaire": true,
    "approach": "a8_oeil",
    "source_hash": "042f70514ced44b8afd22206f6540e35710d0e27466a33f8d0d59c96b36210a1",
-   "prev_hash": "eead0babc8b732ef0aadf1664c0599927227661da00f7fb4f81cdce3c25ce698",
-   "hash": "45817b54d719f2521bd0dacd2420ba64d05cc5dc70c92acca3eedf87a5b820e4"
+   "prev_hash": "56c017d206dab68c5fd1b96042955b49a40e82e988499707eb1657607744d36c",
+   "hash": "4fc707e920390530c0137d0b3ca3a5b79978ab62dbf59470c84bcf4c50a45b11"
   },
   {
    "id": "A8-E05",
@@ -669,8 +697,8 @@
    "famille": "flow_slow",
    "approach": "a8_oeil",
    "source_hash": "c79675839df0599d655e8ba86d1eadfbb733c28f3ef88ec54a0a044c9a36c1d9",
-   "prev_hash": "45817b54d719f2521bd0dacd2420ba64d05cc5dc70c92acca3eedf87a5b820e4",
-   "hash": "2e3e520d0761569a54644cdced5918ecfee2d435a58276459d973203feaad925"
+   "prev_hash": "4fc707e920390530c0137d0b3ca3a5b79978ab62dbf59470c84bcf4c50a45b11",
+   "hash": "3fc39afd6793a5c2cdc552a45ec380bcec52c7a44c31f0299e43217e4f0393f6"
   },
   {
    "id": "A8-E06",
@@ -683,8 +711,8 @@
    "famille": "flow_slow",
    "approach": "a8_oeil",
    "source_hash": "2b0ad76516d1bbd4f080fa40b44083e40aed6aa4f5f229cae335c8e4a3622df3",
-   "prev_hash": "2e3e520d0761569a54644cdced5918ecfee2d435a58276459d973203feaad925",
-   "hash": "032b83e9ddd12335ad8f0395d3d0fa4cf6d8c8a80d0fd49e2049e5e943027c30"
+   "prev_hash": "3fc39afd6793a5c2cdc552a45ec380bcec52c7a44c31f0299e43217e4f0393f6",
+   "hash": "2815a61e7a398783961ef818ce1cce3f629fd6438e738e52fe2ff31854b99b61"
   },
   {
    "id": "A8-E07",
@@ -697,8 +725,8 @@
    "famille": "activity",
    "approach": "a8_oeil",
    "source_hash": "98fb7a2fdf7d3dd6c39235dd6c114bd56fdcd4f0b6f1c1c3c69efab66c567577",
-   "prev_hash": "032b83e9ddd12335ad8f0395d3d0fa4cf6d8c8a80d0fd49e2049e5e943027c30",
-   "hash": "2ee30300570c433c6d1a5835cf6127db1c6b2a1fb2637ddf763f42f2410bd775"
+   "prev_hash": "2815a61e7a398783961ef818ce1cce3f629fd6438e738e52fe2ff31854b99b61",
+   "hash": "16e2551b8cbc8da48ee0fcecca1196e4bc1bbd356baae07cb8640e22ecadec38"
   },
   {
    "id": "A8-E08",
@@ -711,8 +739,8 @@
    "famille": "range",
    "approach": "a8_oeil",
    "source_hash": "72f9aefee5398dc112a84a10aeb2526ebfda14100c7760b400d86bd88eca99a2",
-   "prev_hash": "2ee30300570c433c6d1a5835cf6127db1c6b2a1fb2637ddf763f42f2410bd775",
-   "hash": "0bdbd6177f12a6676a5ee4bb78b8ae1a7d56c313db28e8fd580076d4e139e7ac"
+   "prev_hash": "16e2551b8cbc8da48ee0fcecca1196e4bc1bbd356baae07cb8640e22ecadec38",
+   "hash": "ec25dfb34b2344453d202c982696df0864dc3adb303e924630a657139a622f1a"
   },
   {
    "id": "A8-E09",
@@ -725,8 +753,8 @@
    "famille": "ml",
    "approach": "a8_oeil",
    "source_hash": "884908a9578cdd4c483d281afbb6df2d08732465adae49d28455e779ea13bc4d",
-   "prev_hash": "0bdbd6177f12a6676a5ee4bb78b8ae1a7d56c313db28e8fd580076d4e139e7ac",
-   "hash": "c9dd7e54acde07149bea0c5ad5dec094167e17c3f59b54c326d4306cdc16dad3"
+   "prev_hash": "ec25dfb34b2344453d202c982696df0864dc3adb303e924630a657139a622f1a",
+   "hash": "534209575f2b75104d2cf0926b1254b734f3287c6529f75dc970de6332d67192"
   },
   {
    "id": "A9-E01",
@@ -739,8 +767,8 @@
    "date_utc": "2026-12-22T02:11:57Z",
    "approach": "a9_lecteur",
    "source_hash": "1336fafd647b866484e1b14951e659a93636e46a71b3ec540fac38e5cd000147",
-   "prev_hash": "c9dd7e54acde07149bea0c5ad5dec094167e17c3f59b54c326d4306cdc16dad3",
-   "hash": "55a6162e3f6bebf5a4de75259f2a570d48502d2070fbf4583e3bc79045c9ebdc"
+   "prev_hash": "534209575f2b75104d2cf0926b1254b734f3287c6529f75dc970de6332d67192",
+   "hash": "d7596c971ecb0bbedc567dafafaa28afbe7281f78a1753f8b55912cb5f0d8002"
   },
   {
    "id": "A9-E02",
@@ -753,8 +781,8 @@
    "date_utc": "2026-12-22T02:11:57Z",
    "approach": "a9_lecteur",
    "source_hash": "9cd9dec96372762efb853c93f8240410404ee87255378bf695cfabeb706e5e46",
-   "prev_hash": "55a6162e3f6bebf5a4de75259f2a570d48502d2070fbf4583e3bc79045c9ebdc",
-   "hash": "248039197a7b5b8d5323b023f9df70f5e678e7687e01f4c0c812312ee83c43c1"
+   "prev_hash": "d7596c971ecb0bbedc567dafafaa28afbe7281f78a1753f8b55912cb5f0d8002",
+   "hash": "3737c1ebf35368e74fc06542218b5d1cbeb9f9e2998f80af5f315dca2c3cb41e"
   },
   {
    "id": "A9-E03",
@@ -767,8 +795,8 @@
    "date_utc": "2026-12-22T02:11:57Z",
    "approach": "a9_lecteur",
    "source_hash": "763ed625d1717aac21e406bf12915cda4630f84e1a25fcc9c4865b88439b5f34",
-   "prev_hash": "248039197a7b5b8d5323b023f9df70f5e678e7687e01f4c0c812312ee83c43c1",
-   "hash": "666f1b670b36904326f819bbe3219c765f07967a5aca5064b18c790a437b99c2"
+   "prev_hash": "3737c1ebf35368e74fc06542218b5d1cbeb9f9e2998f80af5f315dca2c3cb41e",
+   "hash": "30c88a1a35c515d86eb26a418469bf6793bc01d0cd8bd9fafd0714b5ac6f92e8"
   },
   {
    "id": "A9-E04",
@@ -781,8 +809,8 @@
    "date_utc": "2026-12-22T02:11:57Z",
    "approach": "a9_lecteur",
    "source_hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46",
-   "prev_hash": "666f1b670b36904326f819bbe3219c765f07967a5aca5064b18c790a437b99c2",
-   "hash": "9962c027d0bc3413976597cd9d2b4adc3f5860faa68cfb85f5fe16ee6ed4e93d"
+   "prev_hash": "30c88a1a35c515d86eb26a418469bf6793bc01d0cd8bd9fafd0714b5ac6f92e8",
+   "hash": "24af4ea60bf3af6de11d53091b713bac5bd1c35b91e0b778822f521c9dbadc0d"
   }
  ]
 }

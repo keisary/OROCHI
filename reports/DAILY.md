@@ -1,38 +1,37 @@
-# OROCHI — rapport quotidien (2026-12-22, court)
+# OROCHI — rapport quotidien (2026-12-22/23) — clôture Phase 2 + Phase 3
 
-## Phase 1 — DONE
-- Socle : schema, PanelStore, BinanceAdapter, DukascopyStore, Universe, CostModel,
-  métriques (sharpe, t, maxDD, turnover, DSR, PBO CSCV), walk-forward purgé, moteur panel,
-  contrôles, baselines, registre d'essais hashé.
-- Données : `crypto_1d` (517 perps, 2019-09-08 → 2026-12-22, 507 500 barres), `funding_1d`
-  (514 360 lignes), `duka_1d` (93 instruments Dukascopy).
-- Tests : 46 passed (`pytest tests -q`).
+## État final : 9/9 approches livrées, 0 GO
 
-## S0 baselines — DEV ONLY 2019-09-08 → 2026-05-31 (hold-out exclu)
-Top-50 liquide (volume quote médian 30 j), OOS walk-forward (n=2086 j), net de coûts, n_trials=6.
+- **Phase 1 (socle)** : terminée — 46 tests ; données `crypto_1d` (517 perps), `funding_1d`,
+  `duka_1d` (93 instruments) ; `data/intraday_a8/` (30 perps, 5 m, 9,45 M barres).
+- **Phase 2 (9 approches)** : 9 builders + reviewers (2 reviews par l'orchestrateur après
+  coupure crédits) ; 9 branches mergées sur `main` ; chacune REPORT.md + REVIEW.md +
+  trials.jsonl + tests verts. **47 essais** pré-enregistrés (chaîne agrégée valide).
+- **Phase 3** : verdict global = **0/9 survivant → pas de GO → hold-out 2026-06-01 →
+  2026-12-21 JAMAIS ouvert** (règle pré-enregistrée). `reports/FINAL.md` écrit.
 
-| baseline | Sharpe | t | DSR | maxDD | turnover |
-|---|---|---|---|---|---|
-| tsmom_30 | 0.74 | 1.77 | 0.68 | 0.49 | 0.18 |
-| equal_weight | 0.31 | 0.74 | 0.29 | 0.95 | 0.02 |
-| tsmom_90 | 0.23 | 0.54 | 0.23 | 0.88 | 0.11 |
-| carry_7 | 0.25 | 0.59 | 0.24 | 1.00 | 0.22 |
-| reversal_5 | −0.16 | −0.38 | 0.05 | 0.89 | 0.45 |
-| random_5_5 | −0.24 | −0.57 | 0.03 | 0.99 | 1.29 |
+## Classement (Sharpe OOS net, dev ≤ 2026-05-31)
 
-Enseignement : sans filtre de liquidité, le carry brut affichait Sharpe 1.7 mais était
-porté par des micro-caps (DEXEUSDT ±80 %/jour) → univers top-50 volumique obligatoire.
+| rang | approche | Sharpe | t | DSR | maxDD | ×2 | n_trials | verdict |
+|---|---|---|---|---|---|---|---|---|
+| 1 | A2 Le Porteur | 1.068 | 2.55 | 0.788 | 0.521 | 0.860 | 14 | NO-GO |
+| 2 | A4 Le Filtre | 0.996 | 2.38 | 0.974 | 0.725 | 0.781 | 2 | NO-GO |
+| 3 | A1 Le Classeur | 0.992 | 2.37 | 0.912 | 0.519 | 0.468 | 4 | NO-GO |
+| 4 | A6 Le Joueur | 0.798 | 1.91 | 0.918 | 0.612 | 0.262 | 2 | NO-GO |
+| 5 | A3 Le Trend | 0.548 | 1.31 | 0.788 | 0.453 | 0.073 | 2 | NO-GO |
+| 6 | A9 Le Lecteur | 0.443 | 1.06 | 0.503 | 0.830 | 0.432 | 4 | NO-GO |
+| 7 | A8 L'Œil | 0.166 | 0.23 | 0.099 | 0.183 | −0.108 | 9 | NO-GO |
+| 8 | A5 Le Monde | 0.068 | 0.16 | 0.131 | 0.818 | −0.533 | 6 | NO-GO |
+| 9 | A7 Le Réseau | −0.600 | −1.43 | 0.002 | 0.924 | −0.852 | 4 | NO-GO |
 
-## Phase 2 — en cours
-- 9 worktrees + branches `approach/aN`, 9 briefs (`docs/briefs/A1..A9.md` + COMMON.md),
-  9 builders lancés en parallèle (délégations deleg_33ee601c, deleg_5b13e731, deleg_d2855060).
+Référence : `tsmom_30` 0.741 / t 1.77 ; `random_5_5` −0.239.
 
-## Correctif protocole (2026-12-22 02:05 UTC)
-- Le hold-out 2026-06-01 → 2026-12-21 était inclus dans la 1re version de S0 et dans la
-  fenêtre walk-forward par défaut. Corrigé : `tools/run_baselines.py --dev-end 2026-05-31`
-  (défaut), S0 recalculé dev-only, et message `steer` envoyé aux 9 builders :
-  « tronque le panel à ts ≤ 2026-05-31 pour toute évaluation ».
-- Les chiffres S0 de référence sont désormais : tsmom_30 Sharpe 0.74 / t 1.77 ; random −0.24.
+## Enseignement clé
+4 approches battent `tsmom_30` en Sharpe mais toutes meurent sur **maxDD** (0.45–0.73 vs
+seuil 0.25) et **coûts ×2**. Pister pour v2 : contrôle du risque + turnover + combinaison
+A2×A4×A1.
 
-## Suite
-- réception des 9 REPORT.md → revue → merge sur main → hold-out unique 2026-06-01→2026-12-21 → reports/FINAL.md.
+## Incident
+Provider épuisé (`403 Insufficient balance`) à 03:01 UTC → subagents KO ; A6 (builder
+interrompu) terminé par l'orchestrateur (tests, run.py, run 80 min CUDA) ; reviews A5/A6
+par l'orchestrateur.
