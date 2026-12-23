@@ -1,5 +1,5 @@
 {
- "total_n_trials": 116,
+ "total_n_trials": 139,
  "approaches": [
   {
    "approach": "a1_classeur",
@@ -54,6 +54,12 @@
    "n_trials": 4,
    "chain_ok": true,
    "last_hash": "64172245f8dd29e2114257ff0b07cd9a06ba4f2c2d6c19376b46396a0a8f8f46"
+  },
+  {
+   "approach": "duka",
+   "n_trials": 23,
+   "chain_ok": true,
+   "last_hash": "4198be736e1f2ab020c96de3b63c00170499fe0c35ed4bc9261c9810c04c8598"
   },
   {
    "approach": "systeme",
