@@ -18,7 +18,7 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 | **M3** | Labels | L1 / L3 / L5 pour les 8 couples (TF, h) | `labels/`, `tests/` | **G3** | ✅ fait (2026-12-23) |
 | **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | ✅ fait (2026-12-23) |
 | **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | ✅ fait — **NO-GO** (2026-12-24) |
-| **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | ⏭️ prochain |
+| **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | ✅ fait — **NO-GO** (2026-12-24) |
 | **M7** | **A3 — PPO-PF** | PPO portefeuille, exécution open_{t+1} | `approaches/a3_ppo_pf/`, `reports/A3-PPO-PF.json` | **G7** | ✅ fait — **NO-GO** (2026-12-24) |
 | **M8** | Hold-out (unique) | ouverture unique pour un survivant | `reports/HOLDOUT.json`, `reports/FINAL.md` | **G8** | ⏭️ prochain |
 

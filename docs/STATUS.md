@@ -8,7 +8,7 @@
 | M3 — Labels | ✅ fait (2026-12-23) | `labels/fx_labels.py` : 16 cols (L1/L1cs/L3/L5) × 1h/4h ; 16 tests ; G3 PASS |
 | M4 — Juge & baselines | ✅ fait (2026-12-23) | `socle/` (5 modules) + `tools/run_baselines.py` + S0 ; 24 tests ; G4 PASS |
 | M5 — A1 MHTN | ✅ fait — **NO-GO** (2026-12-24) | TCN multi-horizons + têtes L1/L3/L5 ; 11 essais exécutés / 12 pré-enregistrés ; meilleur Sharpe 0,09 (seuil 0,80) ; G5 FAIL |
-| M6 — A2 CGAT | ⏭️ **prochaine** | GAT biparti devises ↔ paires |
+| M6 — A2 CGAT | ✅ fait — **NO-GO** (2026-12-24) | GAT biparti devises ↔ paires ; 12 essais exécutés / 12 pré-enregistrés ; meilleur Sharpe 0,36 (E11) ; G6 FAIL |
 | M7 — A3 PPO-PF | ✅ fait — **NO-GO** (2026-12-24) | PPO portefeuille, exécution open_{t+1} ; 12 essais exécutés / 12 pré-enregistrés ; meilleur Sharpe −0,02 (E15) ; G7 FAIL |
 | M8 — Bilan final | ⏭️ **prochaine** | aucun candidat → hold-out jamais ouvert → `reports/FINAL.md` |
 
