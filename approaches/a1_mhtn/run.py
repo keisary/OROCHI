@@ -51,7 +51,7 @@ def ensure_preregistered(trial_id: str, cfg: dict) -> dict:
 
 def rebuild_summary() -> None:
     trials = {}
-    for f in sorted(OUT.glob("*.json")):
+    for f in sorted(OUT.glob("A1-*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         trials[d["trial"]] = {
             "tf": d["config"]["tf"],
