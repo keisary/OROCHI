@@ -34,3 +34,4 @@
 
 - 2026-12-24 — M6 : `approaches/a2_cgat/` (graphe biparti 25 instruments ↔ 11 devises, GAT dense 2 couches, 12 essais pré-enregistrés, 12 exécutés — meilleur Sharpe 0,36 (A2-E11), DSR ≤ 0,14 → **A2 CGAT NO-GO** ; `approaches/a2_cgat/REPORT.md`, `reports/A2/*.json`, `reports/A2-CGAT.json` ; 19 tests A2.
 - 2026-12-24 — M7 : `approaches/a3_ppo_pf/` (PPO portefeuille, exécution open_{t+1}, walk-forward 9 folds, 12 essais pré-enregistrés, 12 exécutés — meilleur Sharpe −0,02 (A3-E15), DSR ≤ 0,02 → **A3 PPO-PF NO-GO** ; `approaches/a3_ppo_pf/REPORT.md`, `reports/A3/*.json`, `reports/A3-PPO-PF.json` ; 20 tests A3.
+- 2026-12-24 — Diagnostic complet (hors registre, DEV seul) : `reports/DIAG_OROCHI_2026-12.md` + `reports/diag/*.json` + `diagnostics/*.py` ; A3 PPO-PF abandonné, spec refonte `docs/REFONTE-SPATIO-TEMPORELLE.md` ; exogènes `tools/ingest_exogenous.py` (+ `data/exog/MANIFEST.json`) ; registre inchangé (35 essais).
