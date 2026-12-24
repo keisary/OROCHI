@@ -205,7 +205,7 @@ de trading = la prédiction L1 de l'horizon h*.
 - **Entrées** : X (dates, 25, F) z-score cross-section ±3 ; fenêtre causale `[t−T+1 … t]`.
 - **Modèle** : blocs résiduels TCN (conv1d causale k=3, dilations 1-2-4, BN, ReLU, dropout 0,1,
   C = 16) → tête partagée (dernière barre) → 12 têtes linéaires (L1 : 1, L3 : 3 logits, L5 : 1).
-  **19 412 paramètres**.
+  **8 180 paramètres** (F=96, C=16) / 8 436 (F=100).
 - **Perte** : moyenne sur les horizons de `w1·MSE(L1) + w3·CE(L3) + w5·MSE(L5)`, masquée sur NaN
   (w = (1,1,1)) ; L1 winsorisé ±3, L5 standardisé par les stats du train du fold.
 - **Entraînement** : AdamW lr 1e-3, wd 1e-4, batch 256, max 6 epochs, early stopping valid
@@ -286,7 +286,7 @@ open_{t+1}** (décision à la clôture t → exécution à l'open de t+1 → sor
 - **Modèle** (`src/model.py`) : acteur-critique — encodeur partagé par instrument
   Linear(F→32)+Tanh, score = tête(h) + **α·w_prev** (persistance apprise, init 2,0), action
   z ~ N(score, σ²), poids = tanh(z) → centrage → |w|₁ = 1 → masque ; critique poolé
-  (moyenne, écart-type) ; ~4 000 paramètres.
+  (moyenne, écart-type) ; 5 252 paramètres (F=96, H=32) / 5 380 (F=100).
 - **PPO** (`src/ppo.py`) : épisode = toutes les étapes du fold d'entraînement (rollout complet) ;
   GAE γ 0,99 λ 0,95 ; clip 0,2 ; 4 epochs/itération ; Adam 1e-3 ; 30 itérations ; pas d'early
   stopping ; reward_scale 100 ; σ et α apprises.

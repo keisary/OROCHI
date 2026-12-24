@@ -26,7 +26,7 @@ purement cross-section (A1) ne structure pas explicitement.
   `w = (1, 1, 1)` ;
 - config de base : d = 32, 2 têtes, 2 couches, dropout 0.1, AdamW lr 1e-3, wd 1e-4,
   batch = 64 dates (× 25 instruments), max 10 epochs, early stopping valid (patience 3), seed 0 ;
-- ~12 700 paramètres (d=32, 2 couches, 2 têtes).
+- **12 756 paramètres** (d=32, 2 couches, 2 têtes, F=96) ; variante d=64, 4 têtes : 75 156.
 
 ## Protocole d'évaluation (identique à A1 pour comparabilité)
 - `socle.walkforward.purged_folds(dates, h=max(horizons))` → **9 folds** DEV (2015→2021) :

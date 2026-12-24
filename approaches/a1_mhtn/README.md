@@ -27,7 +27,7 @@ cross-section en portefeuille dollar-neutre.
 - perte = moyenne sur les horizons de `w1·MSE(L1) + w3·CE(L3) + w5·MSE(L5)`, masquée sur NaN,
   `w = (1, 1, 1)` ;
 - AdamW lr 1e-3, wd 1e-4, batch 256, max 6 epochs, early stopping sur la perte de validation
-  (patience 2), seed 0 (→ 19 412 paramètres).
+  (patience 2), seed 0 (→ **8 180 paramètres** en 1h, F=96, C=16 ; 8 436 en 4h, F=100 ; la valeur 19 412 correspond à une variante C=32 non utilisée).
 
 ## Protocole d'évaluation (walk-forward purgé)
 - `socle.walkforward.purged_folds(dates, h=max(horizons))` → **9 folds** sur DEV (2015→2021) ;

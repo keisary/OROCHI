@@ -24,7 +24,7 @@ politique de trading qui internalise les coûts de transaction (turnover) au lie
 - action `z ~ N(s, σ²)` (σ scalaire apprise, `log_std` init −1.0) ;
 - poids `w = tanh(z)` → centrage (dollar-neutre) → `|w|₁ = 1` → masque ;
 - critique : pooling (moyenne, écart-type) des embeddings des instruments présents → `V(s)` ;
-- ~4 000 paramètres (H=32).
+- **5 252 paramètres** (H=32, F=96) / 5 380 (F=100) ; H=64 : 14 596.
 
 ## PPO (`src/ppo.py`)
 - episode = toutes les étapes du fold d'entraînement (rollout complet, une itération = un passage) ;
