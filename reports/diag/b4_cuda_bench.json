@@ -1,0 +1,29 @@
+{
+ "torch": "2.14.1+cu126",
+ "cuda_available": true,
+ "cuda_device": "NVIDIA GeForce GTX 1660 Ti",
+ "device_count": 1,
+ "vram_mb": 6442.1,
+ "A1_MHTN": {
+  "cpu": {
+   "sec_per_step": 0.018926850000025298,
+   "params": 8180
+  },
+  "cuda": {
+   "sec_per_step": 0.009559780000017781,
+   "params": 8180
+  },
+  "speedup_gpu_vs_cpu": 1.9798415863116194
+ },
+ "A2_CGAT": {
+  "cpu": {
+   "sec_per_step": 0.017708429999947838,
+   "params": 12884
+  },
+  "cuda": {
+   "sec_per_step": 0.009764764999999898,
+   "params": 12884
+  },
+  "speedup_gpu_vs_cpu": 1.8135029363172614
+ }
+}

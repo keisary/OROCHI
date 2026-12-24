@@ -7,12 +7,12 @@ Scripts : `diagnostics/a1_l1_floor.py`, `a2_ic_screen.py`, `a3_a2e11.py`, `a4_ml
 
 ## 0. Résumé exécutif
 
-- **A1 (queue L1)** : skew −969,5 / kurt 985 564 ne viennent **pas** d'un bug mais de la division par σ_t≈0 pendant le peg EURCHF (2015-01-15 : σ=2,8e-5 → L1=−5177,9) et de vrais chocs macro (flash crash JPY 2019-01-02, Brexit, or, élection UK). Un **plancher σ = q10 par symbole** réduit kurt 985 543 → 12 338 (h=1) et std 5,09 → 1,14 ; l'EWMA long n'aide pas (kurt ≈ 700k). Plancher + winsor ±3 = cible saine.
+- **A1 (queue L1)** : skew −969,5 / kurt 985 564 ne viennent **pas** d'un bug mais de la division par σ_t≈0 pendant le peg EURCHF (2015-01-15 : σ=2,8e-5 → L1=−5177,9) et de vrais chocs macro (flash crash JPY 2019-01-02, Brexit, or, élection UK). Un **plancher σ = q10 par symbole** réduit kurt 985 543 → 12 338 (h=1) et std 5,09 → 1,14 ; l'EWMA long n'aide guère (kurt 636 486, skew −700). Plancher + winsor ±3 = cible saine.
 - **A2 (screening IC)** : signal **mean-reversion** partout — |IC| max ≈ 0,043 (1h, `ret_1` à h=1) ; la famille momentum a **0 % de signes positifs** à tous les horizons ; |IC| ≈ 0,02–0,04 aux horizons longs (dd_*, base_strength_*, ma_gap_*). 56 paires de features |r|>0,90 (1h) / 44 (4h) = doublons. IC vs L3 plus faibles (max 0,028).
 - **A3 (A2-E11)** : reproduction exacte (SR 0,357 ; folds identiques). XAGUSD pèse **+254 bps net** (+472 bruts −218 frais, 46 % du brut mangé) ; sans XAGUSD SR 0,357→0,275 ; **pondération inverse au spread : SR 0,439** ; 2020 porte tout (+9,5 %), 2019/2021 négatifs ; bande de non-trading ne rend rien (θ=0,02 → 0,359, θ≥0,05 → pire).
 - **A4 (ML tabulaire)** : Ridge/ElasticNet/LightGBM sur `L1cs` ont un **IC OOS positif** aux horizons courts (≈ 0,011–0,018) et un **brut positif** (0,7–1,0) à h=4h (1h) mais un **net très négatif** (−5,6 à −8,9) car le turnover est énorme (rebalance toute les h barres) ; le brut retombe à ≈0 aux horizons 24–48 h. Hors XAGUSD, tout devient moins mauvais.
 - **B1 (loss multitâche)** : la baisse de la perte de validation vient **majoritairement de L3 et L5** (A1-E01 : L1 −23 %, L3 −42 %, L5 −35 % ; A2-E01 : L1 −16 %, L3 −55 %, L5 −29 %) — pas de la tête directionnelle L1.
-- **B2** : paramètres corrigés dans les READMEs (A1 8 180/8 436 ; A2 12 756 (+75 156 pour d=64) ; A3 5 252/5 380). **B3** : A3 PPO-PF **abandonné** ; spec `TCN/Patch → CGAT` écrite (`docs/REFONTE-SPATIO-TEMPORELLE.md`). **B4** : CUDA — voir §B4.
+- **B2** : paramètres corrigés dans les READMEs (A1 8 180/8 436 ; A2 12 756 (+75 156 pour d=64) ; A3 5 252/5 380). **B3** : A3 PPO-PF **abandonné** ; spec `TCN/Patch → CGAT` écrite (`docs/REFONTE-SPATIO-TEMPORELLE.md`). **B4** : CUDA activé (torch 2.14.1+cu126, GTX 1660 Ti) — ×1,8–2,0 sur les petits modèles (voir §B4).
 - **C (exogènes)** : 28 séries téléchargées (FRED : DGS2/DGS10/VIXCLS/DTWEXBGS + 8 rendements 10Y OECD ; SKULD : S&P 500, or, argent, WTI, Brent, cuivre ; CFTC COT 10 marchés : USD index, EUR, JPY, GBP, CHF, CAD, AUD, NZD, or, argent) — couverture DEV **100 %** après alignement causal ; manifeste `data/exog/MANIFEST.json`.
 
 ## Partie A — Diagnostic de signal & anomalies
@@ -275,7 +275,16 @@ A3 PPO-PF est **abandonné en l'état** : 12 essais, aucun positif (meilleur −
 
 ### B4. CUDA (GTX 1660 Ti)
 
-(benchmark non disponible)
+torch 2.14.1+cu126 · `torch.cuda.is_available()` = **True** · device = NVIDIA GeForce GTX 1660 Ti · VRAM 6442.1 Mo
+
+| modèle | CPU (ms/pas) | GPU (ms/pas) | speedup GPU/CPU |
+|---|---:|---:|---:|
+| A1_MHTN | 18.9 | 9.6 | ×1.98 |
+| A2_CGAT | 17.7 | 9.8 | ×1.81 |
+
+_Note : le .venv a été basculé de torch 2.16.0+cpu vers la dernière wheel CUDA disponible pour cp313 (2.14.1+cu126) ; 131 tests repassent en 28 s (vs 56 s). Les modèles étant petits (8k–13k paramètres), le gain est limité à ×1,8–2,0 sur ce lot ; il serait plus fort sur des batches plus gros (TCN/CGAT de la refonte).
+
+Voir `reports/diag/b4_cuda_bench.json` pour le détail.
 
 ## Partie C — Données exogènes (ingestion causale)
 
