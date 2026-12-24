@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn.functional as F
 
@@ -24,13 +25,11 @@ sys.path.insert(0, str(ROOT))
 from approaches.a1_mhtn.configs import TRIALS as A1_TRIALS  # noqa: E402
 from approaches.a1_mhtn.src.dataset import build_samples, load_panel  # noqa: E402
 from approaches.a1_mhtn.src.evaluate import _std_y5 as _std_y5_a1  # noqa: E402
-from approaches.a1_mhtn.src.evaluate import load_closes as load_closes_a1  # noqa: E402
 from approaches.a1_mhtn.src.train import build_model as build_a1  # noqa: E402
 from approaches.a2_cgat.configs import TRIALS as A2_TRIALS  # noqa: E402
 from approaches.a2_cgat.src.dataset import load_panel3d  # noqa: E402
 from approaches.a2_cgat.src.evaluate import _std_y5 as _std_y5_a2  # noqa: E402
 from approaches.a2_cgat.src.evaluate import graph_for  # noqa: E402
-from approaches.a2_cgat.src.evaluate import load_closes as load_closes_a2  # noqa: E402
 from approaches.a2_cgat.src.train import build_model as build_a2  # noqa: E402
 from diagnostics.diag_common import ensure_out  # noqa: E402
 from socle.walkforward import purged_folds  # noqa: E402
@@ -126,11 +125,22 @@ def run_a1() -> dict:
             v = float(v1 + v3 + v5)
         rec = {
             "epoch": ep,
-            "train": {"l1": float(acc[0] / nb), "l3": float(acc[1] / nb), "l5": float(acc[2] / nb), "total": float(acc.sum() / nb)},
+            "train": {
+                "l1": float(acc[0] / nb),
+                "l3": float(acc[1] / nb),
+                "l5": float(acc[2] / nb),
+                "total": float(acc.sum() / nb),
+            },
             "valid": {"l1": float(v1), "l3": float(v3), "l5": float(v5), "total": v},
         }
         hist.append(rec)
-        print("A1 ep", ep, {k: round(x, 4) for k, x in rec["train"].items()}, {k: round(x, 4) for k, x in rec["valid"].items()}, flush=True)
+        print(
+            "A1 ep",
+            ep,
+            {k: round(x, 4) for k, x in rec["train"].items()},
+            {k: round(x, 4) for k, x in rec["valid"].items()},
+            flush=True,
+        )
         if v < best["val"]:
             best = {"val": v, "state": {k: vv.detach().clone() for k, vv in model.state_dict().items()}, "epoch": ep}
         elif ep - best["epoch"] >= patience:
@@ -208,11 +218,22 @@ def run_a2() -> dict:
             v = float(v1 + v3 + v5)
         rec = {
             "epoch": ep,
-            "train": {"l1": float(acc[0] / nb), "l3": float(acc[1] / nb), "l5": float(acc[2] / nb), "total": float(acc.sum() / nb)},
+            "train": {
+                "l1": float(acc[0] / nb),
+                "l3": float(acc[1] / nb),
+                "l5": float(acc[2] / nb),
+                "total": float(acc.sum() / nb),
+            },
             "valid": {"l1": float(v1), "l3": float(v3), "l5": float(v5), "total": v},
         }
         hist.append(rec)
-        print("A2 ep", ep, {k: round(x, 4) for k, x in rec["train"].items()}, {k: round(x, 4) for k, x in rec["valid"].items()}, flush=True)
+        print(
+            "A2 ep",
+            ep,
+            {k: round(x, 4) for k, x in rec["train"].items()},
+            {k: round(x, 4) for k, x in rec["valid"].items()},
+            flush=True,
+        )
         if v < best["val"]:
             best = {"val": v, "state": {k: vv.detach().clone() for k, vv in model.state_dict().items()}, "epoch": ep}
         elif ep - best["epoch"] >= patience:
@@ -234,8 +255,6 @@ def run_a2() -> dict:
 
 
 def pd_dt(dates):
-    import pandas as pd
-
     return pd.DatetimeIndex(dates)
 
 

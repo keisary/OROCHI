@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -87,12 +88,11 @@ COT_BASE = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
 
 def fetch(url: str, timeout: int = 60) -> bytes:
     """Téléchargement via curl (urllib time-out sur FRED)."""
-    import subprocess
-
     r = subprocess.run(
         ["curl", "-sS", "-L", "-m", str(timeout), "-A", "Mozilla/5.0 (OROCHI diag)", url],
         capture_output=True,
         timeout=timeout + 30,
+        check=False,
     )
     if r.returncode != 0:
         raise RuntimeError(r.stderr.decode(errors="replace")[:300])
@@ -112,11 +112,7 @@ def fetch_fred(sid: str) -> pd.DataFrame:
 
 
 def fetch_cot() -> pd.DataFrame:
-    like = " OR ".join(
-        f"upper(market_and_exchange_names) like '%{k}%'"
-        for ks in COT_KEYS.values()
-        for k in ks
-    )
+    like = " OR ".join(f"upper(market_and_exchange_names) like '%{k}%'" for ks in COT_KEYS.values() for k in ks)
     where = f"report_date_as_yyyy_mm_dd between '2014-12-01' and '2026-12-31' AND ({like})"
     cols = (
         "market_and_exchange_names,report_date_as_yyyy_mm_dd,"
@@ -139,6 +135,7 @@ def fetch_cot() -> pd.DataFrame:
         "comm_positions_short_all",
     ):
         df[c] = pd.to_numeric(df[c], errors="coerce")
+
     # rattachement aux clés
     def key_of(n: str) -> str | None:
         for k, pats in COT_KEYS.items():
@@ -204,10 +201,10 @@ def main() -> int:
             "desc": desc,
             "source": src,
             "freq": freq,
-            "n_obs_total": int(len(d)),
+            "n_obs_total": len(d),
             "first": str(df["date"].min().date()),
             "last": str(df["date"].max().date()),
-            "n_obs_dev": int(len(dev)),
+            "n_obs_dev": len(dev),
             "dev_first": str(dev["date"].min().date()) if len(dev) else None,
             "dev_last": str(dev["date"].max().date()) if len(dev) else None,
             "cover_dev_days": round(float(aligned.notna().mean()), 4),
@@ -234,10 +231,10 @@ def main() -> int:
             "desc": desc,
             "source": f"SKULD 1d {code}",
             "freq": "daily",
-            "n_obs_total": int(len(d)),
+            "n_obs_total": len(d),
             "first": str(d["date"].min().date()),
             "last": str(d["date"].max().date()),
-            "n_obs_dev": int(len(dev)),
+            "n_obs_dev": len(dev),
             "dev_first": str(dev["date"].min().date()) if len(dev) else None,
             "dev_last": str(dev["date"].max().date()) if len(dev) else None,
             "cover_dev_days": round(float(aligned.notna().mean()), 4),
@@ -260,12 +257,14 @@ def main() -> int:
                 "desc": f"CFTC COT futures-only non-commercial net / OI — {k} (weekly)",
                 "source": "CFTC Socrata 6dca-aqww",
                 "freq": "weekly",
-                "n_obs_total": int(len(gk)),
+                "n_obs_total": len(gk),
                 "first": str(gk["report_date"].min().date()),
                 "last": str(gk["report_date"].max().date()),
-                "n_obs_dev": int(len(gdev)),
+                "n_obs_dev": len(gdev),
                 "cover_dev_days": round(float(aligned.notna().mean()), 4),
-                "leak_rule": "observation mardi → disponible vendredi 15:30 ET → utilisé à partir du lundi 00:00 UTC suivant",
+                "leak_rule": (
+                    "observation mardi → disponible vendredi 15:30 ET → utilisé à partir du lundi 00:00 UTC suivant"
+                ),
             }
             print("cot", k, len(gk), manifest["series"][f"cot_{k}"]["cover_dev_days"], flush=True)
     except Exception as e:

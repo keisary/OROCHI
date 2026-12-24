@@ -41,8 +41,8 @@ def build_l1cs(tf: str, hs: list[int]) -> pd.DataFrame:
     p = load_panel_dev(tf)
     w = SIGMA_W[tf]
     parts = []
-    for _, g in p.groupby("symbol", sort=True):
-        g = g.sort_values("ts").reset_index(drop=True)
+    for _, g0 in p.groupby("symbol", sort=True):
+        g = g0.sort_values("ts").reset_index(drop=True)
         c = g["close"].to_numpy(dtype=float)
         n = len(c)
         ret1 = np.full(n, np.nan)
@@ -75,11 +75,10 @@ def load_closes(tf: str):
 
 
 def make_models():
-    from sklearn.linear_model import ElasticNet, Ridge
-    from sklearn.pipeline import make_pipeline
-    from sklearn.preprocessing import StandardScaler
-
-    import lightgbm as lgb
+    import lightgbm as lgb  # noqa: PLC0415
+    from sklearn.linear_model import ElasticNet, Ridge  # noqa: PLC0415
+    from sklearn.pipeline import make_pipeline  # noqa: PLC0415
+    from sklearn.preprocessing import StandardScaler  # noqa: PLC0415
 
     return {
         "ridge": lambda: Ridge(alpha=1.0),
@@ -99,7 +98,9 @@ def make_models():
     }
 
 
-def weights_from_scores(te_dates: np.ndarray, symbols: list[str], pos: np.ndarray, sidx: np.ndarray, scores: np.ndarray) -> pd.DataFrame:
+def weights_from_scores(
+    te_dates: np.ndarray, symbols: list[str], pos: np.ndarray, sidx: np.ndarray, scores: np.ndarray
+) -> pd.DataFrame:
     D, S = len(te_dates), len(symbols)
     M = np.full((D, S), np.nan)
     M[pos, sidx] = scores
@@ -136,7 +137,9 @@ def main() -> int:
         meta, cols, X = load_features_dev(tf, normalize=True)
         hs = HZ[tf]
         lab = build_l1cs(tf, hs)
-        assert (lab["ts"].to_numpy() == meta["ts"].to_numpy()).all() and (lab["symbol"].to_numpy() == meta["symbol"].to_numpy()).all()
+        assert (lab["ts"].to_numpy() == meta["ts"].to_numpy()).all() and (
+            lab["symbol"].to_numpy() == meta["symbol"].to_numpy()
+        ).all()
         Y = {h: lab[f"l1cs_{h}"].to_numpy(dtype=np.float64) for h in hs}
         dates = np.sort(meta["ts"].unique())
         dpos = np.searchsorted(dates, meta["ts"].to_numpy())
@@ -161,7 +164,7 @@ def main() -> int:
                 ok_va = mva & np.isfinite(y_all) & np.isfinite(X).all(axis=1)
                 ok_te = mte & np.isfinite(y_all)
                 Xtr, ytr = X[ok_tr], np.clip(y_all[ok_tr], -3.0, 3.0)
-                Xva, yva = X[ok_va], np.clip(y_all[ok_va], -3.0, 3.0)
+                Xva, _yva = X[ok_va], np.clip(y_all[ok_va], -3.0, 3.0)
                 Xte, yte = X[ok_te], y_all[ok_te]
                 if fold_i == 0:
                     print(tf, "h", h, "fold0 sizes", Xtr.shape, Xva.shape, Xte.shape, flush=True)
@@ -187,7 +190,17 @@ def main() -> int:
                     m2 = eval_w(W, full_idx, closes, spread, ppy)
                     cell = out[tf][str(h)].setdefault(
                         name,
-                        {"ic": [], "sharpe": [], "gross": [], "x2": [], "no_xag": [], "turn": [], "fees": [], "preds": [], "ys": []},
+                        {
+                            "ic": [],
+                            "sharpe": [],
+                            "gross": [],
+                            "x2": [],
+                            "no_xag": [],
+                            "turn": [],
+                            "fees": [],
+                            "preds": [],
+                            "ys": [],
+                        },
                     )
                     cell["ic"].append(ic)
                     cell["sharpe"].append(float(m["sharpe"]))
@@ -198,7 +211,7 @@ def main() -> int:
                     cell["fees"].append(float(m["fees_bps_bar"]))
                     cell["preds"].append(pred)
                     cell["ys"].append(yte)
-                print(f"  {tf} h={h} fold {fold_i} done ({time.time()-t0:.0f}s)", flush=True)
+                print(f"  {tf} h={h} fold {fold_i} done ({time.time() - t0:.0f}s)", flush=True)
             # agrégation
             for name, cell in out[tf][str(h)].items():
                 p = np.concatenate(cell["preds"])
@@ -217,7 +230,12 @@ def main() -> int:
                     "turnover_mean_fold": round(float(np.mean(cell["turn"])), 4),
                     "fees_bps_bar_mean_fold": round(float(np.mean(cell["fees"])), 3),
                 }
-        out[tf]["_meta"] = {"folds": len(folds), "horizons": hs, "n_features": len(cols), "elapsed_s": round(time.time() - t0, 1)}
+        out[tf]["_meta"] = {
+            "folds": len(folds),
+            "horizons": hs,
+            "n_features": len(cols),
+            "elapsed_s": round(time.time() - t0, 1),
+        }
         print("== done", tf, round(time.time() - t0, 1), "s", flush=True)
 
     (ROOT / "reports" / "diag" / "a4_ml_baselines.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

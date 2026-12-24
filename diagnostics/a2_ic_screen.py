@@ -45,9 +45,7 @@ def run_tf(tf: str) -> dict:
     years = pd.DatetimeIndex(ts).year.to_numpy()
     hs = EXT_H[tf]
     F = len(cols)
-    out_ic = {
-        str(h): {"l1cs": np.full((7, F), np.nan), "l3": np.full((7, F), np.nan)} for h in hs
-    }
+    out_ic = {str(h): {"l1cs": np.full((7, F), np.nan), "l3": np.full((7, F), np.nan)} for h in hs}
     yrs = list(range(2015, 2022))
     for yi, yr in enumerate(yrs):
         mask = years == yr
@@ -70,9 +68,9 @@ def run_tf(tf: str) -> dict:
         res["ic_l1cs"][str(h)] = {
             "mean": np.nanmean(a, axis=0).round(5).tolist(),
             "per_year": np.round(a, 4).tolist(),
-            "sign_consistency": np.nanmax(
-                np.stack([(a > 0).mean(axis=0), (a < 0).mean(axis=0)]), axis=0
-            ).round(3).tolist(),
+            "sign_consistency": np.nanmax(np.stack([(a > 0).mean(axis=0), (a < 0).mean(axis=0)]), axis=0)
+            .round(3)
+            .tolist(),
         }
         res["ic_l3"][str(h)] = {
             "mean": np.nanmean(b, axis=0).round(5).tolist(),
@@ -133,9 +131,7 @@ def run_tf(tf: str) -> dict:
         }
     # détail ret_k
     ret_cols = [c for c in cols if c.startswith("ret_")]
-    ret_ic = {
-        c: {str(h): round(float(means[j, cols.index(c)]), 4) for j, h in enumerate(hs)} for c in ret_cols
-    }
+    ret_ic = {c: {str(h): round(float(means[j, cols.index(c)]), 4) for j, h in enumerate(hs)} for c in ret_cols}
     res["momentum_vs_reversion"] = {
         "by_h": sign_by_h,
         "ret_ic_by_h": ret_ic,

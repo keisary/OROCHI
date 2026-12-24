@@ -27,7 +27,7 @@ from approaches.a2_cgat.src.evaluate import _std_y5, graph_for, load_closes  # n
 from approaches.a2_cgat.src.train import predict, train_model  # noqa: E402
 from diagnostics.diag_common import ensure_out  # noqa: E402
 from socle.config import BARS_PER_YEAR  # noqa: E402
-from socle.costs import CostModel, trade_cost  # noqa: E402
+from socle.costs import CostModel  # noqa: E402
 from socle.engine import forward_returns, run_backtest  # noqa: E402
 from socle.metrics import summarize  # noqa: E402
 from socle.walkforward import purged_folds  # noqa: E402
@@ -93,7 +93,9 @@ def run_a2e11() -> dict:
     }
 
 
-def weights_from_score_df(score_df: pd.DataFrame, mask_df: pd.DataFrame | None = None, spread_df: pd.DataFrame | None = None) -> pd.DataFrame:
+def weights_from_score_df(
+    score_df: pd.DataFrame, mask_df: pd.DataFrame | None = None, spread_df: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """score (dates×symbols, NaN si absent) → poids dollar-neutres |w|₁=1. Optionnel: /spread."""
     S = score_df.copy()
     if spread_df is not None:
@@ -168,7 +170,7 @@ def main() -> int:
     for y in sorted(set(yr)):
         r = ret[yr == y]
         by_year[int(y)] = {
-            "n_bars": int(len(r)),
+            "n_bars": len(r),
             "total": float((1 + r).prod() - 1),
             "sharpe": float(r.mean() / r.std() * np.sqrt(ppy)) if r.std() > 0 else None,
         }
@@ -227,8 +229,7 @@ def main() -> int:
     retests["ema_band"] = ema_results
 
     # --- baselines S0 sans XAGUSD
-    from tools.run_baselines import (  # type: ignore
-        _normalize,
+    from tools.run_baselines import (  # type: ignore  # noqa: PLC0415
         _to_hourly,
         daily_last_timestamps,
         equal_weight,
@@ -266,7 +267,10 @@ def main() -> int:
         "per_asset": per_asset,
         "by_year": by_year,
         "retests": retests,
-        "s0_sans_xagusd": {k: {kk: float(vv) if isinstance(vv, (int, float, np.floating)) else vv for kk, vv in v.items()} for k, v in s0.items()},
+        "s0_sans_xagusd": {
+            k: {kk: float(vv) if isinstance(vv, (int, float, np.floating)) else vv for kk, vv in v.items()}
+            for k, v in s0.items()
+        },
     }
     (ROOT / "reports" / "diag" / "a3_a2e11.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     # chemins sauvegardés (DEV only)

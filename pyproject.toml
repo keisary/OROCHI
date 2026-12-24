@@ -27,3 +27,6 @@ ignore = [
     "RUF001", "RUF002", "RUF003",   # σ, −, × : typographie française dans docstrings/commentaires
     "PLR0914",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"diagnostics/*.py" = ["E501"]  # rapports textuels en f-strings

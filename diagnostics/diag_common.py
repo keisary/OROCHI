@@ -11,12 +11,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import rankdata
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from socle.config import BARS_PER_YEAR, DEV_END  # noqa: E402
+from socle.config import DEV_END  # noqa: E402
 
 OUT = ROOT / "reports" / "diag"
 
@@ -56,9 +57,7 @@ def load_features_dev(tf: str, normalize: bool = True) -> tuple[pd.DataFrame, li
     return f[["ts", "symbol"]], cols, X
 
 
-def _sym_labels(
-    g: pd.DataFrame, sigma_w: int, hs: tuple[int, ...], floor_q: float, sigma: np.ndarray
-) -> pd.DataFrame:
+def _sym_labels(g: pd.DataFrame, sigma_w: int, hs: tuple[int, ...], floor_q: float, sigma: np.ndarray) -> pd.DataFrame:
     """Labels d'un symbole à partir de σ déjà calculée (par symbole)."""
     g = g.sort_values("ts")
     c = g["close"].to_numpy(dtype=float)
@@ -101,8 +100,8 @@ def build_labels_ext(tf: str, hs: tuple[int, ...] | None = None, floor_q: float 
     p = load_panel_dev(tf)
     w = SIGMA_W[tf]
     parts = []
-    for _, g in p.groupby("symbol", sort=True):
-        g = g.sort_values("ts").reset_index(drop=True)
+    for _, g0 in p.groupby("symbol", sort=True):
+        g = g0.sort_values("ts").reset_index(drop=True)
         ret1 = np.full(len(g), np.nan)
         c = g["close"].to_numpy(dtype=float)
         ret1[1:] = c[1:] / c[:-1] - 1.0
@@ -125,8 +124,6 @@ def spearman_mat(X: np.ndarray, y: np.ndarray, valid: np.ndarray | None = None) 
     n = len(y)
     if n < 50:
         return np.full(X.shape[1], np.nan)
-    from scipy.stats import rankdata
-
     rx = np.apply_along_axis(rankdata, 0, X).astype(np.float64)
     ry = rankdata(y).astype(np.float64)
     rx -= rx.mean(axis=0)

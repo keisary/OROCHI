@@ -27,7 +27,7 @@ def qstats(x: np.ndarray) -> dict:
     s = pd.Series(x)
     q = s.quantile([0.001, 0.01, 0.5, 0.99, 0.999]).to_list()
     return {
-        "n": int(len(x)),
+        "n": len(x),
         "mean": float(s.mean()),
         "std": float(s.std()),
         "skew": float(s.skew()),
@@ -53,8 +53,8 @@ def run_tf(tf: str) -> dict:
     per_sym = {}
     rows_ext = []
     dist = {}
-    for _, g in p.groupby("symbol", sort=True):
-        g = g.sort_values("ts").reset_index(drop=True)
+    for _, g0 in p.groupby("symbol", sort=True):
+        g = g0.sort_values("ts").reset_index(drop=True)
         c = g["close"].to_numpy(dtype=float)
         n = len(c)
         ret1 = np.full(n, np.nan)
@@ -105,8 +105,15 @@ def run_tf(tf: str) -> dict:
     out = {
         "tf": tf,
         "sigma_w": w,
-        "n_sigma_obs": int(len(sig_cat)),
-        "sigma_quantiles": {k: float(v) for k, v in zip(["q001", "q01", "q05", "q10", "q25", "q50", "q90", "q99", "q999"], np.nanquantile(sig_cat, [0.001, 0.01, 0.05, 0.10, 0.25, 0.50, 0.90, 0.99, 0.999]))},
+        "n_sigma_obs": len(sig_cat),
+        "sigma_quantiles": {
+            k: float(v)
+            for k, v in zip(
+                ["q001", "q01", "q05", "q10", "q25", "q50", "q90", "q99", "q999"],
+                np.nanquantile(sig_cat, [0.001, 0.01, 0.05, 0.10, 0.25, 0.50, 0.90, 0.99, 0.999]),
+                strict=True,
+            )
+        },
         "sigma_min": float(sig_cat.min()),
         "sigma_max": float(sig_cat.max()),
         "n_sigma_zero": int((sig_cat == 0).sum()),

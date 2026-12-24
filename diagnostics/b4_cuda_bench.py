@@ -11,7 +11,6 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,9 +59,33 @@ def bench_a1(device: torch.device, n_steps: int = 20) -> dict:
 
 def bench_a2(device: torch.device, n_steps: int = 20) -> dict:
     torch.manual_seed(0)
-    symbols = ["EURUSD", "USDJPY", "GBPUSD", "EURJPY", "USDCHF", "EURCHF", "USDCAD", "GBPJPY", "AUDUSD",
-               "EURGBP", "EURAUD", "AUDJPY", "EURCAD", "NZDUSD", "CHFJPY", "CADJPY", "USDSGD", "GBPCHF",
-               "GBPAUD", "GBPCAD", "AUDCAD", "AUDNZD", "EURNZD", "XAUUSD", "XAGUSD"]
+    symbols = [
+        "EURUSD",
+        "USDJPY",
+        "GBPUSD",
+        "EURJPY",
+        "USDCHF",
+        "EURCHF",
+        "USDCAD",
+        "GBPJPY",
+        "AUDUSD",
+        "EURGBP",
+        "EURAUD",
+        "AUDJPY",
+        "EURCAD",
+        "NZDUSD",
+        "CHFJPY",
+        "CADJPY",
+        "USDSGD",
+        "GBPCHF",
+        "GBPAUD",
+        "GBPCAD",
+        "AUDCAD",
+        "AUDNZD",
+        "EURNZD",
+        "XAUUSD",
+        "XAGUSD",
+    ]
     g = build_graph(symbols, self_loops=True)
     adj = torch.from_numpy(g["adj"]).to(device)
     model = CGAT(100, 25, g["n_nodes"], (1, 2, 6, 12), d=32, heads=2, layers=2).to(device)
@@ -114,7 +137,7 @@ def main() -> int:
             torch.set_num_threads(8)
             r = fn(d)
             res[d.type] = r
-            print(name, d.type, f"{r['sec_per_step']*1000:.2f} ms/step", flush=True)
+            print(name, d.type, f"{r['sec_per_step'] * 1000:.2f} ms/step", flush=True)
         if "cuda" in res:
             res["speedup_gpu_vs_cpu"] = res["cpu"]["sec_per_step"] / res["cuda"]["sec_per_step"]
         out[name] = res
