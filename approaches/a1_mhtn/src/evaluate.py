@@ -66,8 +66,18 @@ def run_fold(panel: Panel, closes: pd.DataFrame, spread: pd.DataFrame, fold, cfg
     r2 = run_backtest(w_full, c, s, CostModel(mult=2.0))
     m = summarize(r1.returns, r1.turnover, BARS_PER_YEAR[panel.tf], n_trials=1)
     m["sharpe_x2"] = summarize(r2.returns, r2.turnover, BARS_PER_YEAR[panel.tf], n_trials=1)["sharpe"]
+    m["gross_sharpe"] = summarize(r1.gross, None, BARS_PER_YEAR[panel.tf], n_trials=1)["sharpe"]
+    m["fees_bps_bar"] = float(r1.fees.mean() * 1e4)
     m["fold"] = int(fold.i_test[0])
-    return {"metrics": m, "returns": r1.returns, "returns_x2": r2.returns, "turnover": r1.turnover, "history": hist}
+    return {
+        "metrics": m,
+        "returns": r1.returns,
+        "returns_x2": r2.returns,
+        "turnover": r1.turnover,
+        "gross": r1.gross,
+        "fees": r1.fees,
+        "history": hist,
+    }
 
 
 def run_walkforward(
@@ -76,12 +86,14 @@ def run_walkforward(
     folds = purged_folds(pd.DatetimeIndex(panel.dates), h=max(panel.horizons))
     if max_folds is not None:
         folds = folds[:max_folds]
-    rets, rets2, turns, per_fold, hist_all = [], [], [], [], []
+    rets, rets2, turns, grosses, feess, per_fold, hist_all = [], [], [], [], [], [], []
     for fold in folds:
         r = run_fold(panel, closes, spread, fold, cfg)
         rets.append(r["returns"])
         rets2.append(r["returns_x2"])
         turns.append(r["turnover"])
+        grosses.append(r["gross"])
+        feess.append(r["fees"])
         per_fold.append(r["metrics"])
         hist_all.append(r["history"])
     ret = pd.concat(rets).sort_index()
@@ -91,4 +103,6 @@ def run_walkforward(
     m = summarize(ret, turn, ppy, n_trials=n_trials)
     m["sharpe_x2"] = summarize(ret2, turn, ppy, n_trials=n_trials)["sharpe"]
     m["vol_ann"] = float(ret.std() * np.sqrt(ppy))
+    m["gross_sharpe"] = summarize(pd.concat(grosses).sort_index(), None, ppy, n_trials=n_trials)["sharpe"]
+    m["fees_bps_bar"] = float(pd.concat(feess).mean() * 1e4)
     return {"metrics": m, "folds": per_fold, "history": hist_all, "n_folds": len(folds), "returns": ret}
