@@ -19,8 +19,8 @@ horizon **1 h → 48 h**, net de coûts, validé sur un **hold-out unique** (202
 | **M4** | Juge & baselines | backtest, coûts, walk-forward purgé, métriques, registre, S0 | `socle/`, `reports/S0-baselines.md` | **G4** | ✅ fait (2026-12-23) |
 | **M5** | **A1 — MHTN** (pilote) | TCN multi-horizons + têtes L1/L3/L5 | `approaches/a1_mhtn/`, `reports/A1-MHTN.json` | **G5** | ✅ fait — **NO-GO** (2026-12-24) |
 | **M6** | **A2 — CGAT** | GAT biparti devises ↔ paires | `approaches/a2_cgat/`, `reports/A2-CGAT.json` | **G6** | ⏭️ prochain |
-| **M7** | **A3 — PPO-PF** | PPO portefeuille, exécution open_{t+1} | `approaches/a3_ppo_pf/`, `reports/A3-PPO-PF.json` | **G7** | |
-| **M8** | Hold-out (unique) | ouverture unique pour un survivant | `reports/HOLDOUT.json`, `reports/FINAL.md` | **G8** | |
+| **M7** | **A3 — PPO-PF** | PPO portefeuille, exécution open_{t+1} | `approaches/a3_ppo_pf/`, `reports/A3-PPO-PF.json` | **G7** | ✅ fait — **NO-GO** (2026-12-24) |
+| **M8** | Hold-out (unique) | ouverture unique pour un survivant | `reports/HOLDOUT.json`, `reports/FINAL.md` | **G8** | ⏭️ prochain |
 
 ---
 
@@ -85,7 +85,9 @@ Aucun candidat → hold-out jamais ouvert → bilan NO-GO final.
 - ✅ **M3** fait (2026-12-23) : `labels/fx_labels.py` — 16 colonnes par TF (L1, L1cs, L3, L5 × 4 horizons) ; `data/labels/fx_{1h,4h}_labels.parquet` (11,2 s + 2,6 s) ; `docs/LABELS.md` ; 16 tests dont L3 vérifié cas par cas et purge/embargo ; 51 tests verts ; **G3 PASS**.
 - ✅ **M4** fait (2026-12-23) : `socle/` (engine, costs, metrics DSR, walkforward purgé 9 folds, registre SHA-256) ; `tools/run_baselines.py` → `reports/S0-baselines.md|json` ; 24 tests socle ; 77 tests verts ; **G4 PASS**.
 - ✅ **M5** fait (2026-12-24) : `approaches/a1_mhtn/` (dataset fenêtré, TCN causal MHTN, entraînement, évaluation walk-forward 9 folds, 12 essais pré-enregistrés) ; `.venv` torch CPU ; 11 essais exécutés (E03 non lancé) — meilleur Sharpe 0,09 (E16), DSR ≤ 0,12, aucun conforme → **G5 FAIL, A1 NO-GO** ; diagnostic fold 0 : corr(pred L1, vrai) ≈ 0, L3 = classe majoritaire ; rapport `approaches/a1_mhtn/REPORT.md`.
-- ➡️ **Prochaine action : M6 — A2 CGAT** (GAT biparti devises ↔ paires).
+- ✅ **M6** fait (2026-12-24) : `approaches/a2_cgat/` — graphe biparti 25 instruments ↔ 11 devises (GAT dense 2 couches, 12 essais pré-enregistrés, 12 exécutés) ; meilleur Sharpe 0,36 (E11), DSR ≤ 0,14 → **G6 FAIL, A2 NO-GO** ; rapport `approaches/a2_cgat/REPORT.md`.
+- ✅ **M7** fait (2026-12-24) : `approaches/a3_ppo_pf/` — PPO portefeuille (exécution open_{t+1}, 12 essais pré-enregistrés, 12 exécutés) ; meilleur Sharpe −0,02 (E15), DSR ≤ 0,02 → **G7 FAIL, A3 PPO-PF NO-GO** ; rapport `approaches/a3_ppo_pf/REPORT.md`.
+- ➡️ **Prochaine action : M8 — bilan final** (aucun candidat → hold-out jamais ouvert → `reports/FINAL.md`).
 
 ## Règles invariantes (rappel)
 
