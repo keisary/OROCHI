@@ -1,0 +1,12 @@
+[A4-E03] cfg={"tf": "4h", "T": 24, "d": 32, "heads": 2, "layers": 2, "k": 3, "dropout": 0.1, "lr": 0.001, "wd": 0.0001, "max_epochs": 25, "patience": 5, "seeds": 5, "inv_spread": true, "film": true, "loss": "ic", "drop_xag": true, "h": 12, "note": "comme E01 sans XAGUSD"}
+[A4-E03] fold 0 ic=0.0086 sharpe=-0.428 (6s)
+[A4-E03] fold 1 ic=0.0281 sharpe=1.442 (8s)
+[A4-E03] fold 2 ic=0.0204 sharpe=0.449 (11s)
+[A4-E03] fold 3 ic=0.0358 sharpe=0.392 (13s)
+[A4-E03] fold 4 ic=-0.0720 sharpe=-1.608 (15s)
+[A4-E03] fold 5 ic=0.0131 sharpe=0.526 (17s)
+[A4-E03] fold 6 ic=-0.0313 sharpe=-1.481 (19s)
+[A4-E03] fold 7 ic=-0.0307 sharpe=-1.515 (21s)
+[A4-E03] fold 8 ic=0.0008 sharpe=-1.091 (24s)
+[A4-E03] DONE ic=-0.0030 sharpe=-0.329 gross=0.198 x2=-0.850 folds+=4/9 seedmean=-0.427±0.450
+done in 23.8 s

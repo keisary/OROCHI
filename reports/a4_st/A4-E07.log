@@ -1,0 +1,12 @@
+[A4-E07] cfg={"tf": "4h", "T": 24, "d": 16, "heads": 2, "layers": 2, "k": 3, "dropout": 0.2, "lr": 0.001, "wd": 0.001, "max_epochs": 15, "patience": 4, "seeds": 5, "inv_spread": true, "film": true, "loss": "ic", "drop_xag": false, "h": 12, "arch": "curl", "vol_scale": true, "note": "currency-factor + sizing risque (÷ vol réalisée 24 barres) — module risque séparé"}
+[A4-E07] fold 0 ic=-0.0090 sharpe=-0.259 (12s)
+[A4-E07] fold 1 ic=-0.0217 sharpe=-1.988 (15s)
+[A4-E07] fold 2 ic=-0.1129 sharpe=-4.864 (16s)
+[A4-E07] fold 3 ic=-0.0225 sharpe=-0.393 (18s)
+[A4-E07] fold 4 ic=-0.0243 sharpe=-0.071 (21s)
+[A4-E07] fold 5 ic=0.0170 sharpe=0.591 (25s)
+[A4-E07] fold 6 ic=-0.0506 sharpe=-2.624 (29s)
+[A4-E07] fold 7 ic=-0.0263 sharpe=-0.493 (33s)
+[A4-E07] fold 8 ic=-0.0310 sharpe=-1.615 (36s)
+[A4-E07] DONE ic=-0.0313 sharpe=-1.232 gross=-0.696 x2=-1.760 folds+=1/9 seedmean=-0.833±0.248
+done in 35.9 s

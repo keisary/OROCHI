@@ -1,0 +1,12 @@
+[A4-E06] cfg={"tf": "4h", "T": 24, "d": 16, "heads": 2, "layers": 2, "k": 3, "dropout": 0.2, "lr": 0.001, "wd": 0.001, "max_epochs": 15, "patience": 4, "seeds": 5, "inv_spread": true, "film": true, "loss": "ic", "drop_xag": false, "h": 12, "arch": "curl", "note": "currency-factor (11 forces, score=fb-fq) + régularisation renforcée (d=16, dropout 0.2, wd 1e-3)"}
+[A4-E06] fold 0 ic=-0.0090 sharpe=-0.343 (19s)
+[A4-E06] fold 1 ic=-0.0216 sharpe=-2.052 (24s)
+[A4-E06] fold 2 ic=-0.1129 sharpe=-4.512 (27s)
+[A4-E06] fold 3 ic=-0.0225 sharpe=-0.603 (31s)
+[A4-E06] fold 4 ic=-0.0242 sharpe=-0.133 (37s)
+[A4-E06] fold 5 ic=0.0170 sharpe=0.789 (42s)
+[A4-E06] fold 6 ic=-0.0507 sharpe=-2.486 (49s)
+[A4-E06] fold 7 ic=-0.0263 sharpe=-0.462 (55s)
+[A4-E06] fold 8 ic=-0.0310 sharpe=-1.730 (60s)
+[A4-E06] DONE ic=-0.0313 sharpe=-1.163 gross=-0.649 x2=-1.669 folds+=1/9 seedmean=-0.826±0.258
+done in 59.7 s
