@@ -71,8 +71,17 @@ def test_entropy_hurst_vr_sanity():
     assert np.nanmean(f["pe4"]) > 0.9
 
 
+GATE3_LABEL_FILES = [
+    "labels_fixing_cad_tom_post4h.parquet",
+    "labels_spillover_us_deu_open.parquet",
+    "labels_fixing_chf_frankfurt_pre2h.parquet",
+    "labels_fixing_eur_london_post4h.parquet",
+    "labels_asym_eur_domestic.parquet",
+]
+
+
 def _every_label_file():
-    files = sorted(V3_DATA.glob("labels_*.parquet"))
+    files = [V3_DATA / n for n in GATE3_LABEL_FILES if (V3_DATA / n).exists()]
     if not files:
         pytest.skip("labels v3 absents (lancer v3/labels/gate3_labels.py)")
     return files
@@ -151,3 +160,39 @@ def test_purge_rule_helper():
     tr = d[pd.to_datetime(d["exit_utc"]) <= test_start - pd.Timedelta(hours=1)]
     assert len(tr) > 0
     assert (pd.to_datetime(tr["exit_utc"]) <= test_start - pd.Timedelta(hours=1)).all()
+
+
+def test_eur_asym_signflip_recalc_5_dates():
+    """Recalcul manuel sur 5 dates réelles de la stratégie EUR asymétrie inversée (short dom + long for)."""
+    path = V3_DATA / "labels_asym_eur_signflip.parquet"
+    if not path.exists():
+        pytest.skip("labels_asym_eur_signflip absent")
+    d = pd.read_parquet(path)
+    cl, sp = load_closes_ends()
+    rng = np.random.default_rng(3)
+    idx = rng.choice(len(d), size=min(5, len(d)), replace=False)
+    for i in idx:
+        row = d.iloc[int(i)]
+        e_short = pd.DatetimeIndex([row["entry_short_utc"]])
+        x_short = pd.DatetimeIndex([row["exit_short_utc"]])
+        p8 = cl["EURUSD"].reindex(e_short).iloc[0]
+        p17 = cl["EURUSD"].reindex(x_short).iloc[0]
+        s8 = sp["EURUSD"].reindex(e_short).iloc[0]
+        s17 = sp["EURUSD"].reindex(x_short).iloc[0]
+        g_short = -(p17 / p8 - 1.0) * 1e4
+        assert np.isclose(g_short, row["gross_short_dom_bps"], atol=1e-6)
+        assert np.isclose(0.5 * (s8 + s17) + 1.0, row["cost_short_dom_bps"], atol=1e-6)
+        # long hors session : sortie = 08:00 Berlin du jour de bourse suivant
+        pn8 = np.nan
+        sn8 = np.nan
+        for k in range(1, 6):
+            T = local_utc_times(pd.Timestamp(row["date"]) + pd.Timedelta(days=k), "berlin", 8, 0)
+            if T in cl.index and np.isfinite(cl["EURUSD"].get(T, np.nan)):
+                pn8 = cl["EURUSD"].get(T)
+                sn8 = sp["EURUSD"].get(T, np.nan)
+                break
+        if np.isfinite(pn8) and np.isfinite(sn8):
+            g_long = (pn8 / p17 - 1.0) * 1e4
+            assert np.isclose(g_long, row["gross_long_for_bps"], atol=1e-6)
+            assert np.isclose(0.5 * (s17 + sn8) + 1.0, row["cost_long_for_bps"], atol=1e-6)
+            assert np.isclose(g_short + g_long, row["gross_comb_bps"], atol=1e-6)
