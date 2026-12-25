@@ -1,0 +1,32 @@
+{
+ "fixing_cad_tom_post4h": {
+  "rows": 252,
+  "net_mean": 2.8774355552065973,
+  "beats_cost_share": 0.5198412698412699
+ },
+ "spillover_us_deu_open": {
+  "rows": 956,
+  "net_mean": -1.246680739810102,
+  "beats_cost_share": 0.448744769874477
+ },
+ "fixing_chf_frankfurt_pre2h": {
+  "rows": 1815,
+  "net_mean": -0.6626338934328097,
+  "beats_cost_share": 0.45950413223140496
+ },
+ "fixing_eur_london_post4h": {
+  "rows": 1815,
+  "net_mean": 0.1831053697519269,
+  "beats_cost_share": 0.48925619834710743
+ },
+ "asym_eur_domestic": {
+  "rows": 1815,
+  "net_mean": -3.8714884308291695,
+  "beats_cost_share": 0.4512396694214876
+ },
+ "_purge_rule": {
+  "rule": "train rows must satisfy exit_utc <= test_start - 1h (aucun recouvrement de fen\u00eatre avec le test)",
+  "embargo": "1 heure apr\u00e8s la fin de chaque fen\u00eatre d'entra\u00eenement ; \u00e9v\u00e9nements quotidiens (1/jour) : pas de recouvrement entre \u00e9v\u00e9nements successifs",
+  "window_max_hours": 9
+ }
+}

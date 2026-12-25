@@ -1,0 +1,16 @@
+USA500.IDX-USD   A→last: n=1742 gross=0.59 net=-2.28 tg=0.73 tn=-2.82 | lowvol 0.18 highvol 2.08
+USATECH.IDX-USD  A→last: n=1741 gross=-0.22 net=-2.95 tg=-0.24 tn=-3.12 | lowvol 0.41 highvol -0.87
+USA30.IDX-USD    A→last: n=1740 gross=0.21 net=-1.75 tg=0.25 tn=-2.08 | lowvol 0.68 highvol 1.59
+DEU.IDX-EUR      A→last: n=1793 gross=0.72 net=-1.39 tg=0.84 tn=-1.60 | lowvol 1.28 highvol -0.22
+FRA.IDX-EUR      A→last: n=1783 gross=-0.03 net=-3.07 tg=-0.04 tn=-3.77 | lowvol 0.22 highvol -0.98
+EUS.IDX-EUR      A→last: n=1491 gross=1.72 net=-4.17 tg=1.91 tn=-4.61 | lowvol 1.41 highvol 3.42
+GBR.IDX-GBP      A→last: n=1779 gross=0.09 net=-2.53 tg=0.13 tn=-3.70 | lowvol 0.15 highvol -0.10
+JPN.IDX-JPY      A→last: n=1001 gross=0.11 net=-3.95 tg=0.12 tn=-4.19 | lowvol 1.67 highvol -2.20
+AUS.IDX-AUD      A→last: n=1016 gross=1.16 net=-2.14 tg=1.30 tn=-2.42 | lowvol -0.13 highvol 4.60
+XAUUSD           A→last: n=1750 gross=0.20 net=-3.10 tg=0.54 tn=-8.53 | lowvol -0.86 highvol 1.14
+XAGUSD           A→last: n=1750 gross=0.02 net=-17.13 tg=0.03 tn=-26.31 | lowvol -1.06 highvol 1.53
+BRENT.CMD-USD    A→last: n=1804 gross=-1.55 net=-12.13 tg=-0.74 tn=-5.75 | lowvol -4.58 highvol -0.15
+LIGHT.CMD-USD    A→last: n=1690 gross=0.88 net=-11.00 tg=0.82 tn=-10.32 | lowvol 2.04 highvol 0.28
+COPPER.CMD-USD   A→last: n=1801 gross=0.94 net=-17.18 tg=1.04 tn=-11.41 | lowvol 2.59 highvol -0.83
+EURUSD           A→last: n=1815 gross=-0.39 net=-1.68 tg=-1.03 tn=-4.37 | lowvol -0.13 highvol -0.56
+USDJPY           A→last: n=1821 gross=-0.05 net=-1.37 tg=-0.26 tn=-6.90 | lowvol -0.41 highvol 0.45

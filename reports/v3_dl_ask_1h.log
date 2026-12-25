@@ -1,0 +1,16 @@
+[ok] 1h USA500.IDX-USD side=ask rows=64374 (4.84s)
+[ok] 1h DEU.IDX-EUR side=ask rows=63607 (5.87s)
+[ok] 1h USATECH.IDX-USD side=ask rows=64397 (5.98s)
+[ok] 1h USA30.IDX-USD side=ask rows=64389 (6.34s)
+[ok] 1h EUS.IDX-EUR side=ask rows=43153 (3.76s)
+[ok] 1h FRA.IDX-EUR side=ask rows=45847 (3.92s)
+[ok] 1h GBR.IDX-GBP side=ask rows=63207 (5.16s)
+[ok] 1h JPN.IDX-JPY side=ask rows=66804 (5.38s)
+[ok] 1h BRENT.CMD-USD side=ask rows=64922 (4.65s)
+[ok] 1h LIGHT.CMD-USD side=ask rows=70897 (4.62s)
+[ok] 1h COPPER.CMD-USD side=ask rows=70942 (4.48s)
+[ok] 1h AUS.IDX-AUD side=ask rows=64515 (7.09s)
+[ok] 1h XPT.CMD-USD side=ask rows=30465 (3.39s)
+[ok] 1h GAS.CMD-USD side=ask rows=71073 (5.35s)
+
+DONE ok=14 failed=0 report=D:\SKULD\data\bars\_download_report_1h_ask.json

@@ -1,0 +1,537 @@
+{
+ "build": {
+  "rows": 1540857,
+  "symbols": 39,
+  "new": {
+   "USA500.IDX-USD": {
+    "rows": 34993,
+    "dropped_spread_nonpos": 0
+   },
+   "USATECH.IDX-USD": {
+    "rows": 35020,
+    "dropped_spread_nonpos": 0
+   },
+   "USA30.IDX-USD": {
+    "rows": 35012,
+    "dropped_spread_nonpos": 0
+   },
+   "DEU.IDX-EUR": {
+    "rows": 34192,
+    "dropped_spread_nonpos": 0
+   },
+   "GBR.IDX-GBP": {
+    "rows": 33964,
+    "dropped_spread_nonpos": 0
+   },
+   "FRA.IDX-EUR": {
+    "rows": 28054,
+    "dropped_spread_nonpos": 0
+   },
+   "EUS.IDX-EUR": {
+    "rows": 21082,
+    "dropped_spread_nonpos": 4326
+   },
+   "JPN.IDX-JPY": {
+    "rows": 37453,
+    "dropped_spread_nonpos": 0
+   },
+   "AUS.IDX-AUD": {
+    "rows": 30929,
+    "dropped_spread_nonpos": 6008
+   },
+   "BRENT.CMD-USD": {
+    "rows": 38046,
+    "dropped_spread_nonpos": 0
+   },
+   "LIGHT.CMD-USD": {
+    "rows": 41446,
+    "dropped_spread_nonpos": 0
+   },
+   "COPPER.CMD-USD": {
+    "rows": 41513,
+    "dropped_spread_nonpos": 0
+   },
+   "GAS.CMD-USD": {
+    "rows": 41624,
+    "dropped_spread_nonpos": 0
+   },
+   "XPT.CMD-USD": {
+    "rows": 1022,
+    "dropped_spread_nonpos": 0
+   }
+  }
+ },
+ "qa": {
+  "grid_fx_hours_dev": 43675,
+  "per_symbol": {
+   "AUDCAD": {
+    "rows_dev": 43639,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9992,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.354,
+    "spread_p90_bps": 4.0,
+    "zero_range_share": 0.0002
+   },
+   "AUDJPY": {
+    "rows_dev": 43640,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9992,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.866,
+    "spread_p90_bps": 1.971,
+    "zero_range_share": 0.0002
+   },
+   "AUDNZD": {
+    "rows_dev": 43628,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9989,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.013,
+    "spread_p90_bps": 3.357,
+    "zero_range_share": 0.0
+   },
+   "AUDUSD": {
+    "rows_dev": 43636,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9991,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.337,
+    "spread_p90_bps": 2.008,
+    "zero_range_share": 0.0001
+   },
+   "AUS.IDX-AUD": {
+    "rows_dev": 30929,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 03:00:00+00:00",
+    "coverage_dev": 0.7085,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 3.604,
+    "spread_p90_bps": 8.701,
+    "zero_range_share": 0.0031
+   },
+   "BRENT.CMD-USD": {
+    "rows_dev": 38046,
+    "first": "2015-01-02 01:00:00+00:00",
+    "last": "2021-12-31 19:00:00+00:00",
+    "coverage_dev": 0.8712,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 9.094,
+    "spread_p90_bps": 15.336,
+    "zero_range_share": 0.0037
+   },
+   "CADJPY": {
+    "rows_dev": 43654,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9995,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.24,
+    "spread_p90_bps": 2.321,
+    "zero_range_share": 0.0003
+   },
+   "CHFJPY": {
+    "rows_dev": 43629,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9989,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.292,
+    "spread_p90_bps": 2.8,
+    "zero_range_share": 0.0001
+   },
+   "COPPER.CMD-USD": {
+    "rows_dev": 41513,
+    "first": "2015-01-02 06:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9507,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 12.34,
+    "spread_p90_bps": 18.205,
+    "zero_range_share": 0.006
+   },
+   "DEU.IDX-EUR": {
+    "rows_dev": 34192,
+    "first": "2015-01-01 23:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.7829,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.438,
+    "spread_p90_bps": 4.909,
+    "zero_range_share": 0.0061
+   },
+   "EURAUD": {
+    "rows_dev": 43630,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.999,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.275,
+    "spread_p90_bps": 2.13,
+    "zero_range_share": 0.0001
+   },
+   "EURCAD": {
+    "rows_dev": 43657,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9996,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.311,
+    "spread_p90_bps": 2.243,
+    "zero_range_share": 0.0002
+   },
+   "EURCHF": {
+    "rows_dev": 43639,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9992,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.042,
+    "spread_p90_bps": 2.441,
+    "zero_range_share": 0.0001
+   },
+   "EURGBP": {
+    "rows_dev": 43647,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9994,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.093,
+    "spread_p90_bps": 2.035,
+    "zero_range_share": 0.0003
+   },
+   "EURJPY": {
+    "rows_dev": 43635,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9991,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.513,
+    "spread_p90_bps": 1.087,
+    "zero_range_share": 0.0001
+   },
+   "EURNZD": {
+    "rows_dev": 43612,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9986,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.08,
+    "spread_p90_bps": 3.944,
+    "zero_range_share": 0.0001
+   },
+   "EURUSD": {
+    "rows_dev": 43655,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9995,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.268,
+    "spread_p90_bps": 0.546,
+    "zero_range_share": 0.0003
+   },
+   "EUS.IDX-EUR": {
+    "rows_dev": 21082,
+    "first": "2015-01-02 07:00:00+00:00",
+    "last": "2021-12-31 20:00:00+00:00",
+    "coverage_dev": 0.4828,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 4.991,
+    "spread_p90_bps": 7.647,
+    "zero_range_share": 0.0072
+   },
+   "FRA.IDX-EUR": {
+    "rows_dev": 28054,
+    "first": "2015-01-01 23:00:00+00:00",
+    "last": "2021-12-31 12:00:00+00:00",
+    "coverage_dev": 0.6425,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.999,
+    "spread_p90_bps": 5.904,
+    "zero_range_share": 0.0121
+   },
+   "GAS.CMD-USD": {
+    "rows_dev": 41624,
+    "first": "2015-01-02 06:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9532,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 39.32,
+    "spread_p90_bps": 56.821,
+    "zero_range_share": 0.0055
+   },
+   "GBPAUD": {
+    "rows_dev": 43618,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9987,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.692,
+    "spread_p90_bps": 3.233,
+    "zero_range_share": 0.0
+   },
+   "GBPCAD": {
+    "rows_dev": 43628,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9989,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.026,
+    "spread_p90_bps": 3.525,
+    "zero_range_share": 0.0002
+   },
+   "GBPCHF": {
+    "rows_dev": 43626,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9989,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.772,
+    "spread_p90_bps": 3.71,
+    "zero_range_share": 0.0001
+   },
+   "GBPJPY": {
+    "rows_dev": 43631,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.999,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.064,
+    "spread_p90_bps": 2.083,
+    "zero_range_share": 0.0
+   },
+   "GBPUSD": {
+    "rows_dev": 43642,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9992,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.702,
+    "spread_p90_bps": 1.418,
+    "zero_range_share": 0.0002
+   },
+   "GBR.IDX-GBP": {
+    "rows_dev": 33964,
+    "first": "2015-01-01 23:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.7777,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.042,
+    "spread_p90_bps": 6.553,
+    "zero_range_share": 0.0082
+   },
+   "JPN.IDX-JPY": {
+    "rows_dev": 37453,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.8576,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.93,
+    "spread_p90_bps": 6.366,
+    "zero_range_share": 0.0046
+   },
+   "LIGHT.CMD-USD": {
+    "rows_dev": 41446,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.949,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 10.666,
+    "spread_p90_bps": 15.053,
+    "zero_range_share": 0.003
+   },
+   "NZDUSD": {
+    "rows_dev": 43639,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9992,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.621,
+    "spread_p90_bps": 2.797,
+    "zero_range_share": 0.0002
+   },
+   "USA30.IDX-USD": {
+    "rows_dev": 35012,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.8017,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.169,
+    "spread_p90_bps": 1.946,
+    "zero_range_share": 0.0011
+   },
+   "USA500.IDX-USD": {
+    "rows_dev": 34993,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.8013,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.066,
+    "spread_p90_bps": 2.773,
+    "zero_range_share": 0.0016
+   },
+   "USATECH.IDX-USD": {
+    "rows_dev": 35020,
+    "first": "2015-01-02 00:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.8019,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.352,
+    "spread_p90_bps": 4.382,
+    "zero_range_share": 0.0011
+   },
+   "USDCAD": {
+    "rows_dev": 43653,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9995,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.836,
+    "spread_p90_bps": 1.425,
+    "zero_range_share": 0.0003
+   },
+   "USDCHF": {
+    "rows_dev": 43657,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9996,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.126,
+    "spread_p90_bps": 2.354,
+    "zero_range_share": 0.0003
+   },
+   "USDJPY": {
+    "rows_dev": 43653,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9995,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 0.281,
+    "spread_p90_bps": 0.661,
+    "zero_range_share": 0.0004
+   },
+   "USDSGD": {
+    "rows_dev": 43629,
+    "first": "2015-01-01 22:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9989,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 1.342,
+    "spread_p90_bps": 2.937,
+    "zero_range_share": 0.0002
+   },
+   "XAGUSD": {
+    "rows_dev": 41355,
+    "first": "2015-01-01 23:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9469,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 15.739,
+    "spread_p90_bps": 22.236,
+    "zero_range_share": 0.0006
+   },
+   "XAUUSD": {
+    "rows_dev": 41475,
+    "first": "2015-01-01 23:00:00+00:00",
+    "last": "2021-12-31 21:00:00+00:00",
+    "coverage_dev": 0.9496,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 2.165,
+    "spread_p90_bps": 3.175,
+    "zero_range_share": 0.0021
+   },
+   "XPT.CMD-USD": {
+    "rows_dev": 1022,
+    "first": "2021-11-01 00:00:00+00:00",
+    "last": "2021-12-31 00:00:00+00:00",
+    "coverage_dev": 0.9678,
+    "dupes": 0,
+    "nan_ohlc": 0,
+    "spread_le0": 0,
+    "spread_med_bps": 49.481,
+    "spread_p90_bps": 72.047,
+    "zero_range_share": 0.0
+   }
+  }
+ }
+}
