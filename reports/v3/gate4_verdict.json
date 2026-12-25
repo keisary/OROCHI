@@ -1,0 +1,206 @@
+{
+ "N_gate2": {
+  "fixings_main": 80,
+  "fixings_subsets": 128,
+  "itsm": 64,
+  "leadlag": 130,
+  "asymmetry": 8,
+  "gating": 14,
+  "total": 424
+ },
+ "N_gate4": {
+  "eur_asym_variants": 3,
+  "spillover_variants": 56,
+  "walkforward": 35,
+  "models": 25,
+  "total": 119
+ },
+ "N_total": 543,
+ "var_sr_pool": 0.017712502096473563,
+ "bh_gate4_top": [
+  {
+   "name": "wf:eur_post4h:vr5_low",
+   "t": -2.62,
+   "n": 426,
+   "p": 0.009107832744705415,
+   "q_bh": 0.2830432372921312,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:chf_pre2h:hurst_low",
+   "t": -2.5,
+   "n": 624,
+   "p": 0.012675302546380128,
+   "q_bh": 0.2830432372921312,
+   "pass_fdr10": false
+  },
+  {
+   "name": "model:cad_tom_post4h:M1_logistic",
+   "t": 2.6,
+   "n": 35,
+   "p": 0.01369564051413538,
+   "q_bh": 0.2830432372921312,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:eur_asym_comb:vr5_high",
+   "t": 2.34,
+   "n": 607,
+   "p": 0.019607369905818073,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:cad_tom_post4h:hurst_high",
+   "t": 2.24,
+   "n": 43,
+   "p": 0.030440455278555628,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:chf_pre2h:vr5_low",
+   "t": -2.06,
+   "n": 623,
+   "p": 0.03981400741417781,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:cad_tom_post4h:unfiltered",
+   "t": 2.0,
+   "n": 144,
+   "p": 0.04739417363226085,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "model:cad_tom_post4h:M0",
+   "t": 2.0,
+   "n": 144,
+   "p": 0.04739417363226085,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:chf_pre2h:pe4_high",
+   "t": -1.98,
+   "n": 674,
+   "p": 0.04811044143914651,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "model:cad_tom_post4h:M3_garch",
+   "t": 1.99,
+   "n": 108,
+   "p": 0.04914176439336996,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "model:spill_eurusd_0916:M3_garch",
+   "t": 1.95,
+   "n": 984,
+   "p": 0.0514600974829389,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  },
+  {
+   "name": "wf:cad_tom_post4h:vr5_high",
+   "t": 1.94,
+   "n": 41,
+   "p": 0.05945299699352634,
+   "q_bh": 0.2880053834809044,
+   "pass_fdr10": false
+  }
+ ],
+ "bh_gate4_min_q": 0.2830432372921312,
+ "bh_gate4_n_pass_fdr10": 0,
+ "bh_all_n_pass_fdr10": 168,
+ "dsr": {
+  "cad_tom_post4h": {
+   "sr": 0.1151,
+   "sr0": 0.4095,
+   "dsr": 0.0,
+   "n_trials": 543,
+   "var_sr": 0.0177
+  },
+  "eur_asym_comb": {
+   "sr": 0.044,
+   "sr0": 0.4095,
+   "dsr": 0.0,
+   "n_trials": 543,
+   "var_sr": 0.0177
+  },
+  "spill_eurusd_0916": {
+   "sr": 0.015,
+   "sr0": 0.4095,
+   "dsr": 0.0,
+   "n_trials": 543,
+   "var_sr": 0.0177
+  }
+ },
+ "criteria": {
+  "cad_tom_post4h": {
+   "label": "M0 unfiltered",
+   "net_oos": 3.253,
+   "t_net": 2.0,
+   "stress2": 1.453,
+   "years_pos": "3/4",
+   "dsr": 0.0,
+   "crit_net_t2": true,
+   "crit_stress2": true,
+   "crit_years34": true,
+   "crit_multi": false
+  },
+  "eur_asym_comb": {
+   "label": "M0 unfiltered",
+   "net_oos": 1.575,
+   "t_net": 1.15,
+   "stress2": -0.975,
+   "years_pos": "3/4",
+   "dsr": 0.0,
+   "crit_net_t2": false,
+   "crit_stress2": false,
+   "crit_years34": true,
+   "crit_multi": false
+  },
+  "spill_eurusd_0916": {
+   "label": "M0 unfiltered",
+   "net_oos": 1.13,
+   "t_net": 1.22,
+   "stress2": -0.154,
+   "years_pos": "4/4",
+   "dsr": 0.0,
+   "crit_net_t2": false,
+   "crit_stress2": false,
+   "crit_years34": true,
+   "crit_multi": false
+  },
+  "chf_pre2h": {
+   "label": "M0 unfiltered",
+   "net_oos": -0.885,
+   "t_net": -1.59,
+   "stress2": -2.939,
+   "years_pos": "1/4",
+   "dsr": null,
+   "crit_net_t2": false,
+   "crit_stress2": false,
+   "crit_years34": false,
+   "crit_multi": false
+  },
+  "eur_post4h": {
+   "label": "M0 unfiltered",
+   "net_oos": -0.764,
+   "t_net": -1.34,
+   "stress2": -2.018,
+   "years_pos": "0/4",
+   "dsr": null,
+   "crit_net_t2": false,
+   "crit_stress2": false,
+   "crit_years34": false,
+   "crit_multi": false
+  }
+ }
+}

@@ -1,0 +1,1523 @@
+{
+ "cad_tom_post4h": {
+  "n_total": 252,
+  "unfiltered": {
+   "n": 144,
+   "gross_bps": 5.053,
+   "cost_bps": 1.8,
+   "net_bps": 3.253,
+   "net_stress2_bps": 1.453,
+   "t_net": 2.0,
+   "t_net2": 0.89,
+   "hit_net": 0.514,
+   "sharpe_ann": 0.96,
+   "maxdd_bps": -148.9,
+   "years": {
+    "2018": {
+     "n": 36,
+     "net_bps": -1.213,
+     "gross": 0.55
+    },
+    "2019": {
+     "n": 36,
+     "net_bps": 1.227,
+     "gross": 3.024
+    },
+    "2020": {
+     "n": 36,
+     "net_bps": 9.93,
+     "gross": 11.727
+    },
+    "2021": {
+     "n": 36,
+     "net_bps": 3.067,
+     "gross": 4.909
+    }
+   },
+   "n_pos_years": 3,
+   "n_years": 4
+  },
+  "filters": {
+   "vr5_high": {
+    "n": 41,
+    "gross_bps": 8.684,
+    "cost_bps": 1.822,
+    "net_bps": 6.862,
+    "net_stress2_bps": 5.04,
+    "t_net": 1.94,
+    "t_net2": 1.43,
+    "hit_net": 0.512,
+    "sharpe_ann": 1.07,
+    "maxdd_bps": -55.8,
+    "years": {
+     "2018": {
+      "n": 15,
+      "net_bps": -3.07,
+      "gross": -1.256
+     },
+     "2019": {
+      "n": 10,
+      "net_bps": 5.848,
+      "gross": 7.628
+     },
+     "2020": {
+      "n": 16,
+      "net_bps": 16.806,
+      "gross": 18.662
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 3,
+    "thresholds_by_year": {
+     "2018": 1.0068,
+     "2019": 1.00435,
+     "2020": 0.99503,
+     "2021": 0.99375
+    }
+   },
+   "vr5_low": {
+    "n": 103,
+    "gross_bps": 3.607,
+    "cost_bps": 1.791,
+    "net_bps": 1.816,
+    "net_stress2_bps": 0.025,
+    "t_net": 1.0,
+    "t_net2": 0.01,
+    "hit_net": 0.515,
+    "sharpe_ann": 0.5,
+    "maxdd_bps": -160.8,
+    "years": {
+     "2018": {
+      "n": 21,
+      "net_bps": 0.113,
+      "gross": 1.839
+     },
+     "2019": {
+      "n": 26,
+      "net_bps": -0.55,
+      "gross": 1.253
+     },
+     "2020": {
+      "n": 20,
+      "net_bps": 4.429,
+      "gross": 6.18
+     },
+     "2021": {
+      "n": 36,
+      "net_bps": 3.067,
+      "gross": 4.909
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 1.0068,
+     "2019": 1.00435,
+     "2020": 0.99503,
+     "2021": 0.99375
+    }
+   },
+   "pe4_high": {
+    "n": 75,
+    "gross_bps": 4.205,
+    "cost_bps": 1.789,
+    "net_bps": 2.416,
+    "net_stress2_bps": 0.627,
+    "t_net": 1.06,
+    "t_net2": 0.27,
+    "hit_net": 0.56,
+    "sharpe_ann": 0.55,
+    "maxdd_bps": -118.3,
+    "years": {
+     "2018": {
+      "n": 21,
+      "net_bps": -2.643,
+      "gross": -0.908
+     },
+     "2019": {
+      "n": 8,
+      "net_bps": -4.2,
+      "gross": -2.324
+     },
+     "2020": {
+      "n": 22,
+      "net_bps": 9.588,
+      "gross": 11.335
+     },
+     "2021": {
+      "n": 24,
+      "net_bps": 2.474,
+      "gross": 4.321
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.93969,
+     "2019": 0.94054,
+     "2020": 0.93668,
+     "2021": 0.93824
+    }
+   },
+   "pe4_low": {
+    "n": 69,
+    "gross_bps": 5.973,
+    "cost_bps": 1.811,
+    "net_bps": 4.162,
+    "net_stress2_bps": 2.351,
+    "t_net": 1.73,
+    "t_net2": 0.98,
+    "hit_net": 0.464,
+    "sharpe_ann": 0.8,
+    "maxdd_bps": -87.3,
+    "years": {
+     "2018": {
+      "n": 15,
+      "net_bps": 0.789,
+      "gross": 2.59
+     },
+     "2019": {
+      "n": 28,
+      "net_bps": 2.778,
+      "gross": 4.552
+     },
+     "2020": {
+      "n": 14,
+      "net_bps": 10.468,
+      "gross": 12.344
+     },
+     "2021": {
+      "n": 12,
+      "net_bps": 4.252,
+      "gross": 6.087
+     }
+    },
+    "n_pos_years": 4,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.93969,
+     "2019": 0.94054,
+     "2020": 0.93668,
+     "2021": 0.93824
+    }
+   },
+   "hurst_high": {
+    "n": 43,
+    "gross_bps": 9.418,
+    "cost_bps": 1.812,
+    "net_bps": 7.606,
+    "net_stress2_bps": 5.795,
+    "t_net": 2.24,
+    "t_net2": 1.72,
+    "hit_net": 0.558,
+    "sharpe_ann": 1.53,
+    "maxdd_bps": -73.0,
+    "years": {
+     "2018": {
+      "n": 13,
+      "net_bps": -3.482,
+      "gross": -1.661
+     },
+     "2020": {
+      "n": 30,
+      "net_bps": 12.411,
+      "gross": 14.218
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 2,
+    "thresholds_by_year": {
+     "2018": 0.51562,
+     "2019": 0.50794,
+     "2020": 0.48396,
+     "2021": 0.49925
+    }
+   },
+   "hurst_low": {
+    "n": 101,
+    "gross_bps": 3.194,
+    "cost_bps": 1.795,
+    "net_bps": 1.399,
+    "net_stress2_bps": -0.396,
+    "t_net": 0.8,
+    "t_net2": -0.23,
+    "hit_net": 0.495,
+    "sharpe_ann": 0.37,
+    "maxdd_bps": -243.7,
+    "years": {
+     "2018": {
+      "n": 23,
+      "net_bps": 0.069,
+      "gross": 1.799
+     },
+     "2019": {
+      "n": 36,
+      "net_bps": 1.227,
+      "gross": 3.024
+     },
+     "2020": {
+      "n": 6,
+      "net_bps": -2.473,
+      "gross": -0.727
+     },
+     "2021": {
+      "n": 36,
+      "net_bps": 3.067,
+      "gross": 4.909
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.51562,
+     "2019": 0.50794,
+     "2020": 0.48396,
+     "2021": 0.49925
+    }
+   }
+  },
+  "gate2_rule": {
+   "n": 69,
+   "gross_bps": 5.973,
+   "cost_bps": 1.811,
+   "net_bps": 4.162,
+   "net_stress2_bps": 2.351,
+   "t_net": 1.73,
+   "t_net2": 0.98,
+   "hit_net": 0.464,
+   "sharpe_ann": 0.8,
+   "maxdd_bps": -87.3,
+   "years": {
+    "2018": {
+     "n": 15,
+     "net_bps": 0.789,
+     "gross": 2.59
+    },
+    "2019": {
+     "n": 28,
+     "net_bps": 2.778,
+     "gross": 4.552
+    },
+    "2020": {
+     "n": 14,
+     "net_bps": 10.468,
+     "gross": 12.344
+    },
+    "2021": {
+     "n": 12,
+     "net_bps": 4.252,
+     "gross": 6.087
+    }
+   },
+   "n_pos_years": 4,
+   "n_years": 4,
+   "thresholds_by_year": {
+    "2018": 0.93969,
+    "2019": 0.94054,
+    "2020": 0.93668,
+    "2021": 0.93824
+   },
+   "rule": "pe4_low (r\u00e8gle Porte 2)"
+  }
+ },
+ "chf_pre2h": {
+  "n_total": 1815,
+  "unfiltered": {
+   "n": 1038,
+   "gross_bps": 1.17,
+   "cost_bps": 2.055,
+   "net_bps": -0.885,
+   "net_stress2_bps": -2.939,
+   "t_net": -1.59,
+   "t_net2": -5.27,
+   "hit_net": 0.447,
+   "sharpe_ann": -0.8,
+   "maxdd_bps": -1389.4,
+   "years": {
+    "2018": {
+     "n": 259,
+     "net_bps": -1.465,
+     "gross": 0.662
+    },
+    "2019": {
+     "n": 259,
+     "net_bps": -1.643,
+     "gross": 0.371
+    },
+    "2020": {
+     "n": 260,
+     "net_bps": -0.674,
+     "gross": 1.382
+    },
+    "2021": {
+     "n": 260,
+     "net_bps": 0.239,
+     "gross": 2.261
+    }
+   },
+   "n_pos_years": 1,
+   "n_years": 4
+  },
+  "filters": {
+   "vr5_high": {
+    "n": 415,
+    "gross_bps": 2.013,
+    "cost_bps": 2.032,
+    "net_bps": -0.019,
+    "net_stress2_bps": -2.051,
+    "t_net": -0.02,
+    "t_net2": -2.26,
+    "hit_net": 0.489,
+    "sharpe_ann": -0.01,
+    "maxdd_bps": -472.6,
+    "years": {
+     "2018": {
+      "n": 19,
+      "net_bps": -1.623,
+      "gross": 0.46
+     },
+     "2019": {
+      "n": 111,
+      "net_bps": -2.547,
+      "gross": -0.522
+     },
+     "2020": {
+      "n": 141,
+      "net_bps": 0.712,
+      "gross": 2.781
+     },
+     "2021": {
+      "n": 144,
+      "net_bps": 1.425,
+      "gross": 3.42
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 1.10505,
+     "2019": 1.02151,
+     "2020": 1.00697,
+     "2021": 1.01059
+    }
+   },
+   "vr5_low": {
+    "n": 623,
+    "gross_bps": 0.608,
+    "cost_bps": 2.07,
+    "net_bps": -1.461,
+    "net_stress2_bps": -3.531,
+    "t_net": -2.06,
+    "t_net2": -4.98,
+    "hit_net": 0.419,
+    "sharpe_ann": -1.04,
+    "maxdd_bps": -1094.1,
+    "years": {
+     "2018": {
+      "n": 240,
+      "net_bps": -1.453,
+      "gross": 0.678
+     },
+     "2019": {
+      "n": 148,
+      "net_bps": -0.964,
+      "gross": 1.04
+     },
+     "2020": {
+      "n": 119,
+      "net_bps": -2.317,
+      "gross": -0.277
+     },
+     "2021": {
+      "n": 116,
+      "net_bps": -1.234,
+      "gross": 0.822
+     }
+    },
+    "n_pos_years": 0,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 1.10505,
+     "2019": 1.02151,
+     "2020": 1.00697,
+     "2021": 1.01059
+    }
+   },
+   "pe4_high": {
+    "n": 674,
+    "gross_bps": 0.702,
+    "cost_bps": 2.055,
+    "net_bps": -1.352,
+    "net_stress2_bps": -3.407,
+    "t_net": -1.98,
+    "t_net2": -4.99,
+    "hit_net": 0.441,
+    "sharpe_ann": -1.01,
+    "maxdd_bps": -1322.6,
+    "years": {
+     "2018": {
+      "n": 162,
+      "net_bps": -2.301,
+      "gross": -0.155
+     },
+     "2019": {
+      "n": 161,
+      "net_bps": -1.953,
+      "gross": 0.06
+     },
+     "2020": {
+      "n": 197,
+      "net_bps": -1.826,
+      "gross": 0.245
+     },
+     "2021": {
+      "n": 154,
+      "net_bps": 0.879,
+      "gross": 2.861
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.93054,
+     "2019": 0.93165,
+     "2020": 0.93305,
+     "2021": 0.93531
+    }
+   },
+   "pe4_low": {
+    "n": 364,
+    "gross_bps": 2.036,
+    "cost_bps": 2.055,
+    "net_bps": -0.019,
+    "net_stress2_bps": -2.073,
+    "t_net": -0.02,
+    "t_net2": -2.17,
+    "hit_net": 0.459,
+    "sharpe_ann": -0.01,
+    "maxdd_bps": -178.5,
+    "years": {
+     "2018": {
+      "n": 97,
+      "net_bps": -0.071,
+      "gross": 2.027
+     },
+     "2019": {
+      "n": 98,
+      "net_bps": -1.133,
+      "gross": 0.881
+     },
+     "2020": {
+      "n": 63,
+      "net_bps": 2.927,
+      "gross": 4.936
+     },
+     "2021": {
+      "n": 106,
+      "net_bps": -0.692,
+      "gross": 1.388
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.93054,
+     "2019": 0.93165,
+     "2020": 0.93305,
+     "2021": 0.93531
+    }
+   },
+   "hurst_high": {
+    "n": 414,
+    "gross_bps": 2.567,
+    "cost_bps": 2.033,
+    "net_bps": 0.534,
+    "net_stress2_bps": -1.499,
+    "t_net": 0.63,
+    "t_net2": -1.77,
+    "hit_net": 0.457,
+    "sharpe_ann": 0.3,
+    "maxdd_bps": -248.5,
+    "years": {
+     "2018": {
+      "n": 164,
+      "net_bps": -0.641,
+      "gross": 1.441
+     },
+     "2019": {
+      "n": 45,
+      "net_bps": -1.547,
+      "gross": 0.52
+     },
+     "2020": {
+      "n": 10,
+      "net_bps": 10.557,
+      "gross": 12.563
+     },
+     "2021": {
+      "n": 195,
+      "net_bps": 1.488,
+      "gross": 3.473
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.49204,
+     "2019": 0.49461,
+     "2020": 0.4871,
+     "2021": 0.47806
+    }
+   },
+   "hurst_low": {
+    "n": 624,
+    "gross_bps": 0.243,
+    "cost_bps": 2.069,
+    "net_bps": -1.826,
+    "net_stress2_bps": -3.895,
+    "t_net": -2.5,
+    "t_net2": -5.31,
+    "hit_net": 0.441,
+    "sharpe_ann": -1.3,
+    "maxdd_bps": -1274.2,
+    "years": {
+     "2018": {
+      "n": 95,
+      "net_bps": -2.89,
+      "gross": -0.683
+     },
+     "2019": {
+      "n": 214,
+      "net_bps": -1.663,
+      "gross": 0.339
+     },
+     "2020": {
+      "n": 250,
+      "net_bps": -1.123,
+      "gross": 0.934
+     },
+     "2021": {
+      "n": 65,
+      "net_bps": -3.509,
+      "gross": -1.378
+     }
+    },
+    "n_pos_years": 0,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.49204,
+     "2019": 0.49461,
+     "2020": 0.4871,
+     "2021": 0.47806
+    }
+   }
+  }
+ },
+ "eur_asym_comb": {
+  "n_total": 1763,
+  "unfiltered": {
+   "n": 1021,
+   "gross_bps": 4.125,
+   "cost_bps": 2.55,
+   "net_bps": 1.575,
+   "net_stress2_bps": -0.975,
+   "t_net": 1.15,
+   "t_net2": -0.72,
+   "hit_net": 0.507,
+   "sharpe_ann": 0.63,
+   "maxdd_bps": -1188.7,
+   "years": {
+    "2018": {
+     "n": 255,
+     "net_bps": 3.248,
+     "gross": 5.81
+    },
+    "2019": {
+     "n": 255,
+     "net_bps": 0.897,
+     "gross": 3.427
+    },
+    "2020": {
+     "n": 256,
+     "net_bps": 3.856,
+     "gross": 6.454
+    },
+    "2021": {
+     "n": 255,
+     "net_bps": -1.709,
+     "gross": 0.801
+    }
+   },
+   "n_pos_years": 3,
+   "n_years": 4
+  },
+  "filters": {
+   "vr5_high": {
+    "n": 607,
+    "gross_bps": 7.125,
+    "cost_bps": 2.564,
+    "net_bps": 4.561,
+    "net_stress2_bps": 1.997,
+    "t_net": 2.34,
+    "t_net2": 1.03,
+    "hit_net": 0.537,
+    "sharpe_ann": 1.3,
+    "maxdd_bps": -1032.0,
+    "years": {
+     "2018": {
+      "n": 127,
+      "net_bps": 13.217,
+      "gross": 15.794
+     },
+     "2019": {
+      "n": 151,
+      "net_bps": -0.931,
+      "gross": 1.587
+     },
+     "2020": {
+      "n": 237,
+      "net_bps": 4.055,
+      "gross": 6.658
+     },
+     "2021": {
+      "n": 92,
+      "net_bps": 2.929,
+      "gross": 5.448
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.91205,
+     "2019": 0.91201,
+     "2020": 0.9227,
+     "2021": 0.94815
+    }
+   },
+   "vr5_low": {
+    "n": 414,
+    "gross_bps": -0.272,
+    "cost_bps": 2.53,
+    "net_bps": -2.802,
+    "net_stress2_bps": -5.332,
+    "t_net": -1.63,
+    "t_net2": -3.09,
+    "hit_net": 0.464,
+    "sharpe_ann": -0.82,
+    "maxdd_bps": -1430.2,
+    "years": {
+     "2018": {
+      "n": 128,
+      "net_bps": -6.643,
+      "gross": -4.095
+     },
+     "2019": {
+      "n": 104,
+      "net_bps": 3.552,
+      "gross": 6.1
+     },
+     "2020": {
+      "n": 19,
+      "net_bps": 1.37,
+      "gross": 3.909
+     },
+     "2021": {
+      "n": 163,
+      "net_bps": -4.326,
+      "gross": -1.822
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.91205,
+     "2019": 0.91201,
+     "2020": 0.9227,
+     "2021": 0.94815
+    }
+   },
+   "pe4_high": {
+    "n": 354,
+    "gross_bps": 5.291,
+    "cost_bps": 2.56,
+    "net_bps": 2.731,
+    "net_stress2_bps": 0.171,
+    "t_net": 0.95,
+    "t_net2": 0.06,
+    "hit_net": 0.5,
+    "sharpe_ann": 0.54,
+    "maxdd_bps": -788.5,
+    "years": {
+     "2018": {
+      "n": 105,
+      "net_bps": 4.277,
+      "gross": 6.816
+     },
+     "2019": {
+      "n": 29,
+      "net_bps": 2.352,
+      "gross": 4.898
+     },
+     "2020": {
+      "n": 124,
+      "net_bps": 9.215,
+      "gross": 11.849
+     },
+     "2021": {
+      "n": 96,
+      "net_bps": -7.221,
+      "gross": -4.729
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.94118,
+     "2019": 0.93969,
+     "2020": 0.93546,
+     "2021": 0.93531
+    }
+   },
+   "pe4_low": {
+    "n": 667,
+    "gross_bps": 3.507,
+    "cost_bps": 2.545,
+    "net_bps": 0.962,
+    "net_stress2_bps": -1.583,
+    "t_net": 0.68,
+    "t_net2": -1.11,
+    "hit_net": 0.511,
+    "sharpe_ann": 0.35,
+    "maxdd_bps": -997.7,
+    "years": {
+     "2018": {
+      "n": 150,
+      "net_bps": 2.528,
+      "gross": 5.106
+     },
+     "2019": {
+      "n": 226,
+      "net_bps": 0.71,
+      "gross": 3.239
+     },
+     "2020": {
+      "n": 132,
+      "net_bps": -1.179,
+      "gross": 1.386
+     },
+     "2021": {
+      "n": 159,
+      "net_bps": 1.62,
+      "gross": 4.14
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.94118,
+     "2019": 0.93969,
+     "2020": 0.93546,
+     "2021": 0.93531
+    }
+   },
+   "hurst_high": {
+    "n": 503,
+    "gross_bps": 3.38,
+    "cost_bps": 2.567,
+    "net_bps": 0.813,
+    "net_stress2_bps": -1.754,
+    "t_net": 0.36,
+    "t_net2": -0.77,
+    "hit_net": 0.503,
+    "sharpe_ann": 0.23,
+    "maxdd_bps": -1011.0,
+    "years": {
+     "2018": {
+      "n": 80,
+      "net_bps": -4.123,
+      "gross": -1.582
+     },
+     "2020": {
+      "n": 214,
+      "net_bps": 3.676,
+      "gross": 6.298
+     },
+     "2021": {
+      "n": 209,
+      "net_bps": -0.228,
+      "gross": 2.292
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 3,
+    "thresholds_by_year": {
+     "2018": 0.4651,
+     "2019": 0.46255,
+     "2020": 0.45171,
+     "2021": 0.45918
+    }
+   },
+   "hurst_low": {
+    "n": 518,
+    "gross_bps": 4.849,
+    "cost_bps": 2.534,
+    "net_bps": 2.315,
+    "net_stress2_bps": -0.218,
+    "t_net": 1.51,
+    "t_net2": -0.14,
+    "hit_net": 0.512,
+    "sharpe_ann": 0.8,
+    "maxdd_bps": -479.4,
+    "years": {
+     "2018": {
+      "n": 175,
+      "net_bps": 6.618,
+      "gross": 9.19
+     },
+     "2019": {
+      "n": 255,
+      "net_bps": 0.897,
+      "gross": 3.427
+     },
+     "2020": {
+      "n": 42,
+      "net_bps": 4.77,
+      "gross": 7.247
+     },
+     "2021": {
+      "n": 46,
+      "net_bps": -8.433,
+      "gross": -5.975
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.4651,
+     "2019": 0.46255,
+     "2020": 0.45171,
+     "2021": 0.45918
+    }
+   }
+  }
+ },
+ "eur_post4h": {
+  "n_total": 1815,
+  "unfiltered": {
+   "n": 1038,
+   "gross_bps": 0.491,
+   "cost_bps": 1.254,
+   "net_bps": -0.764,
+   "net_stress2_bps": -2.018,
+   "t_net": -1.34,
+   "t_net2": -3.55,
+   "hit_net": 0.477,
+   "sharpe_ann": -0.69,
+   "maxdd_bps": -1232.2,
+   "years": {
+    "2018": {
+     "n": 259,
+     "net_bps": -0.815,
+     "gross": 0.457
+    },
+    "2019": {
+     "n": 259,
+     "net_bps": -0.871,
+     "gross": 0.371
+    },
+    "2020": {
+     "n": 260,
+     "net_bps": -0.239,
+     "gross": 1.023
+    },
+    "2021": {
+     "n": 260,
+     "net_bps": -1.13,
+     "gross": 0.111
+    }
+   },
+   "n_pos_years": 0,
+   "n_years": 4
+  },
+  "filters": {
+   "vr5_high": {
+    "n": 612,
+    "gross_bps": 1.561,
+    "cost_bps": 1.257,
+    "net_bps": 0.304,
+    "net_stress2_bps": -0.954,
+    "t_net": 0.41,
+    "t_net2": -1.29,
+    "hit_net": 0.51,
+    "sharpe_ann": 0.21,
+    "maxdd_bps": -382.5,
+    "years": {
+     "2018": {
+      "n": 126,
+      "net_bps": 1.647,
+      "gross": 2.931
+     },
+     "2019": {
+      "n": 152,
+      "net_bps": -0.8,
+      "gross": 0.44
+     },
+     "2020": {
+      "n": 240,
+      "net_bps": 0.345,
+      "gross": 1.609
+     },
+     "2021": {
+      "n": 94,
+      "net_bps": 0.183,
+      "gross": 1.418
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.91445,
+     "2019": 0.91264,
+     "2020": 0.92329,
+     "2021": 0.94705
+    }
+   },
+   "vr5_low": {
+    "n": 426,
+    "gross_bps": -1.047,
+    "cost_bps": 1.25,
+    "net_bps": -2.297,
+    "net_stress2_bps": -3.547,
+    "t_net": -2.62,
+    "t_net2": -4.04,
+    "hit_net": 0.43,
+    "sharpe_ann": -1.33,
+    "maxdd_bps": -1147.7,
+    "years": {
+     "2018": {
+      "n": 133,
+      "net_bps": -3.147,
+      "gross": -1.887
+     },
+     "2019": {
+      "n": 107,
+      "net_bps": -0.973,
+      "gross": 0.274
+     },
+     "2020": {
+      "n": 20,
+      "net_bps": -7.242,
+      "gross": -6.009
+     },
+     "2021": {
+      "n": 166,
+      "net_bps": -1.874,
+      "gross": -0.628
+     }
+    },
+    "n_pos_years": 0,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.91445,
+     "2019": 0.91264,
+     "2020": 0.92329,
+     "2021": 0.94705
+    }
+   },
+   "pe4_high": {
+    "n": 361,
+    "gross_bps": 0.23,
+    "cost_bps": 1.263,
+    "net_bps": -1.033,
+    "net_stress2_bps": -2.297,
+    "t_net": -1.01,
+    "t_net2": -2.25,
+    "hit_net": 0.474,
+    "sharpe_ann": -0.52,
+    "maxdd_bps": -640.2,
+    "years": {
+     "2018": {
+      "n": 109,
+      "net_bps": -0.192,
+      "gross": 1.082
+     },
+     "2019": {
+      "n": 30,
+      "net_bps": 0.991,
+      "gross": 2.23
+     },
+     "2020": {
+      "n": 126,
+      "net_bps": -0.417,
+      "gross": 0.86
+     },
+     "2021": {
+      "n": 96,
+      "net_bps": -3.43,
+      "gross": -2.189
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.9408,
+     "2019": 0.93969,
+     "2020": 0.93546,
+     "2021": 0.93531
+    }
+   },
+   "pe4_low": {
+    "n": 677,
+    "gross_bps": 0.629,
+    "cost_bps": 1.249,
+    "net_bps": -0.62,
+    "net_stress2_bps": -1.869,
+    "t_net": -0.91,
+    "t_net2": -2.74,
+    "hit_net": 0.479,
+    "sharpe_ann": -0.46,
+    "maxdd_bps": -840.1,
+    "years": {
+     "2018": {
+      "n": 150,
+      "net_bps": -1.268,
+      "gross": 0.003
+     },
+     "2019": {
+      "n": 229,
+      "net_bps": -1.115,
+      "gross": 0.128
+     },
+     "2020": {
+      "n": 134,
+      "net_bps": -0.071,
+      "gross": 1.175
+     },
+     "2021": {
+      "n": 164,
+      "net_bps": 0.216,
+      "gross": 1.458
+     }
+    },
+    "n_pos_years": 1,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.9408,
+     "2019": 0.93969,
+     "2020": 0.93546,
+     "2021": 0.93531
+    }
+   },
+   "hurst_high": {
+    "n": 514,
+    "gross_bps": 0.679,
+    "cost_bps": 1.258,
+    "net_bps": -0.579,
+    "net_stress2_bps": -1.837,
+    "t_net": -0.72,
+    "t_net2": -2.27,
+    "hit_net": 0.477,
+    "sharpe_ann": -0.43,
+    "maxdd_bps": -602.4,
+    "years": {
+     "2018": {
+      "n": 82,
+      "net_bps": -2.386,
+      "gross": -1.129
+     },
+     "2020": {
+      "n": 218,
+      "net_bps": -0.179,
+      "gross": 1.093
+     },
+     "2021": {
+      "n": 214,
+      "net_bps": -0.294,
+      "gross": 0.951
+     }
+    },
+    "n_pos_years": 0,
+    "n_years": 3,
+    "thresholds_by_year": {
+     "2018": 0.46491,
+     "2019": 0.46195,
+     "2020": 0.45121,
+     "2021": 0.45905
+    }
+   },
+   "hurst_low": {
+    "n": 524,
+    "gross_bps": 0.306,
+    "cost_bps": 1.25,
+    "net_bps": -0.945,
+    "net_stress2_bps": -2.195,
+    "t_net": -1.2,
+    "t_net2": -2.78,
+    "hit_net": 0.477,
+    "sharpe_ann": -0.6,
+    "maxdd_bps": -771.5,
+    "years": {
+     "2018": {
+      "n": 177,
+      "net_bps": -0.087,
+      "gross": 1.191
+     },
+     "2019": {
+      "n": 259,
+      "net_bps": -0.871,
+      "gross": 0.371
+     },
+     "2020": {
+      "n": 42,
+      "net_bps": -0.548,
+      "gross": 0.659
+     },
+     "2021": {
+      "n": 46,
+      "net_bps": -5.018,
+      "gross": -3.793
+     }
+    },
+    "n_pos_years": 0,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.46491,
+     "2019": 0.46195,
+     "2020": 0.45121,
+     "2021": 0.45905
+    }
+   }
+  }
+ },
+ "spill_eurusd_0916": {
+  "n_total": 1697,
+  "unfiltered": {
+   "n": 984,
+   "gross_bps": 2.414,
+   "cost_bps": 1.284,
+   "net_bps": 1.13,
+   "net_stress2_bps": -0.154,
+   "t_net": 1.22,
+   "t_net2": -0.17,
+   "hit_net": 0.506,
+   "sharpe_ann": 0.61,
+   "maxdd_bps": -572.9,
+   "years": {
+    "2018": {
+     "n": 244,
+     "net_bps": 1.967,
+     "gross": 3.264
+    },
+    "2019": {
+     "n": 245,
+     "net_bps": 0.87,
+     "gross": 2.152
+    },
+    "2020": {
+     "n": 247,
+     "net_bps": 1.553,
+     "gross": 2.862
+    },
+    "2021": {
+     "n": 248,
+     "net_bps": 0.142,
+     "gross": 1.392
+    }
+   },
+   "n_pos_years": 4,
+   "n_years": 4
+  },
+  "filters": {
+   "vr5_high": {
+    "n": 460,
+    "gross_bps": 1.554,
+    "cost_bps": 1.284,
+    "net_bps": 0.271,
+    "net_stress2_bps": -1.013,
+    "t_net": 0.19,
+    "t_net2": -0.71,
+    "hit_net": 0.478,
+    "sharpe_ann": 0.1,
+    "maxdd_bps": -547.5,
+    "years": {
+     "2018": {
+      "n": 176,
+      "net_bps": 0.018,
+      "gross": 1.315
+     },
+     "2019": {
+      "n": 134,
+      "net_bps": 0.234,
+      "gross": 1.52
+     },
+     "2020": {
+      "n": 56,
+      "net_bps": 0.6,
+      "gross": 1.889
+     },
+     "2021": {
+      "n": 94,
+      "net_bps": 0.6,
+      "gross": 1.852
+     }
+    },
+    "n_pos_years": 4,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.82662,
+     "2019": 0.86646,
+     "2020": 0.87107,
+     "2021": 0.85658
+    }
+   },
+   "vr5_low": {
+    "n": 524,
+    "gross_bps": 3.169,
+    "cost_bps": 1.285,
+    "net_bps": 1.884,
+    "net_stress2_bps": 0.6,
+    "t_net": 1.56,
+    "t_net2": 0.5,
+    "hit_net": 0.531,
+    "sharpe_ann": 0.77,
+    "maxdd_bps": -383.3,
+    "years": {
+     "2018": {
+      "n": 68,
+      "net_bps": 7.013,
+      "gross": 8.31
+     },
+     "2019": {
+      "n": 111,
+      "net_bps": 1.638,
+      "gross": 2.914
+     },
+     "2020": {
+      "n": 191,
+      "net_bps": 1.832,
+      "gross": 3.147
+     },
+     "2021": {
+      "n": 154,
+      "net_bps": -0.138,
+      "gross": 1.11
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.82662,
+     "2019": 0.86646,
+     "2020": 0.87107,
+     "2021": 0.85658
+    }
+   },
+   "pe4_high": {
+    "n": 488,
+    "gross_bps": 2.77,
+    "cost_bps": 1.282,
+    "net_bps": 1.488,
+    "net_stress2_bps": 0.206,
+    "t_net": 1.15,
+    "t_net2": 0.16,
+    "hit_net": 0.525,
+    "sharpe_ann": 0.55,
+    "maxdd_bps": -379.3,
+    "years": {
+     "2018": {
+      "n": 45,
+      "net_bps": 4.271,
+      "gross": 5.573
+     },
+     "2019": {
+      "n": 127,
+      "net_bps": 1.373,
+      "gross": 2.65
+     },
+     "2020": {
+      "n": 212,
+      "net_bps": 1.673,
+      "gross": 2.976
+     },
+     "2021": {
+      "n": 104,
+      "net_bps": 0.047,
+      "gross": 1.286
+     }
+    },
+    "n_pos_years": 4,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.94012,
+     "2019": 0.93604,
+     "2020": 0.93604,
+     "2021": 0.93931
+    }
+   },
+   "pe4_low": {
+    "n": 496,
+    "gross_bps": 2.064,
+    "cost_bps": 1.286,
+    "net_bps": 0.778,
+    "net_stress2_bps": -0.508,
+    "t_net": 0.59,
+    "t_net2": -0.38,
+    "hit_net": 0.488,
+    "sharpe_ann": 0.31,
+    "maxdd_bps": -538.9,
+    "years": {
+     "2018": {
+      "n": 199,
+      "net_bps": 1.447,
+      "gross": 2.742
+     },
+     "2019": {
+      "n": 118,
+      "net_bps": 0.328,
+      "gross": 1.615
+     },
+     "2020": {
+      "n": 35,
+      "net_bps": 0.825,
+      "gross": 2.172
+     },
+     "2021": {
+      "n": 144,
+      "net_bps": 0.211,
+      "gross": 1.468
+     }
+    },
+    "n_pos_years": 4,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.94012,
+     "2019": 0.93604,
+     "2020": 0.93604,
+     "2021": 0.93931
+    }
+   },
+   "hurst_high": {
+    "n": 571,
+    "gross_bps": 2.764,
+    "cost_bps": 1.303,
+    "net_bps": 1.461,
+    "net_stress2_bps": 0.159,
+    "t_net": 1.12,
+    "t_net2": 0.12,
+    "hit_net": 0.515,
+    "sharpe_ann": 0.64,
+    "maxdd_bps": -525.2,
+    "years": {
+     "2018": {
+      "n": 179,
+      "net_bps": 0.423,
+      "gross": 1.72
+     },
+     "2019": {
+      "n": 190,
+      "net_bps": 1.548,
+      "gross": 2.843
+     },
+     "2020": {
+      "n": 202,
+      "net_bps": 2.3,
+      "gross": 3.615
+     }
+    },
+    "n_pos_years": 3,
+    "n_years": 3,
+    "thresholds_by_year": {
+     "2018": 0.4236,
+     "2019": 0.42674,
+     "2020": 0.43121,
+     "2021": 0.43647
+    }
+   },
+   "hurst_low": {
+    "n": 413,
+    "gross_bps": 1.931,
+    "cost_bps": 1.259,
+    "net_bps": 0.672,
+    "net_stress2_bps": -0.587,
+    "t_net": 0.53,
+    "t_net2": -0.46,
+    "hit_net": 0.494,
+    "sharpe_ann": 0.27,
+    "maxdd_bps": -572.9,
+    "years": {
+     "2018": {
+      "n": 65,
+      "net_bps": 6.221,
+      "gross": 7.518
+     },
+     "2019": {
+      "n": 55,
+      "net_bps": -1.472,
+      "gross": -0.236
+     },
+     "2020": {
+      "n": 45,
+      "net_bps": -1.803,
+      "gross": -0.518
+     },
+     "2021": {
+      "n": 248,
+      "net_bps": 0.142,
+      "gross": 1.392
+     }
+    },
+    "n_pos_years": 2,
+    "n_years": 4,
+    "thresholds_by_year": {
+     "2018": 0.4236,
+     "2019": 0.42674,
+     "2020": 0.43121,
+     "2021": 0.43647
+    }
+   }
+  },
+  "gate2_rule": {
+   "n": 524,
+   "gross_bps": 3.169,
+   "cost_bps": 1.285,
+   "net_bps": 1.884,
+   "net_stress2_bps": 0.6,
+   "t_net": 1.56,
+   "t_net2": 0.5,
+   "hit_net": 0.531,
+   "sharpe_ann": 0.77,
+   "maxdd_bps": -383.3,
+   "years": {
+    "2018": {
+     "n": 68,
+     "net_bps": 7.013,
+     "gross": 8.31
+    },
+    "2019": {
+     "n": 111,
+     "net_bps": 1.638,
+     "gross": 2.914
+    },
+    "2020": {
+     "n": 191,
+     "net_bps": 1.832,
+     "gross": 3.147
+    },
+    "2021": {
+     "n": 154,
+     "net_bps": -0.138,
+     "gross": 1.11
+    }
+   },
+   "n_pos_years": 3,
+   "n_years": 4,
+   "thresholds_by_year": {
+    "2018": 0.82662,
+    "2019": 0.86646,
+    "2020": 0.87107,
+    "2021": 0.85658
+   },
+   "rule": "vr5_low (r\u00e8gle Porte 2)"
+  }
+ }
+}
