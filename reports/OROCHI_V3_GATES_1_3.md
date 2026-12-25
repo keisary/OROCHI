@@ -11,7 +11,7 @@ Date : 2026-12-25 · Périmètre : **DEV 2015-01-01 → 2021-12-31 uniquement** 
 
 | # | Mécanisme | Statut | Chiffres clés (DEV, 2015–2021) |
 |---|---|---|---|
-| 1 | **CAD · TOM · London 16:00 fix · [fix → fix+4h]** | **RETENU** (réserve TOM) | n=252 · brut **+4,64 bps** (t 3,13) · net **+2,88 bps** (t 1,94) · stress ×2 −0,54 · 5/7 ans · conditionné régime PE4 bas : net +5,65 (t 2,45, 6/7) ; VR5 haut : net +6,90 (t 2,79, 4/7) |
+| 1 | **CAD · TOM · London 16:00 fix · [fix → fix+4h]** | **RETENU** (réserve TOM) | n=252 · brut **+4,64 bps** (t 3,13) · net **+2,88 bps** (t 1,94) · stress ×2 **+1,12** · 5/7 ans · conditionné régime PE4 bas : net +5,65 (t 2,45, 6/7) ; VR5 haut : net +6,90 (t 2,79, 4/7) |
 | 2 | **Spillover USA500 séance → open DEU J+1** | **CONDITIONNEL** | corr 0,161 (t 4,51, n 764, 3/4 ans) · brut +2,58 bps (t 1,55) · coût 3,89 bps → net −1,31 · conditionné VR5 bas : brut +6,81 (t 2,72, 4/4), net +2,82 (t 1,13) |
 | 3 | **CHF · Frankfurt 16:00 fix · [fix−2h → fix]** | **CONDITIONNEL** (coût) | brut +1,56 bps (t 2,95, 5/7 ans) · net −0,66 (t −1,25) |
 | 4 | **EUR · London 16:00 fix · [fix → fix+4h]** | **CONDITIONNEL** | brut +1,43 bps (t 2,81) · net +0,18 (t 0,36) · 2/7 ans |
@@ -20,6 +20,9 @@ Date : 2026-12-25 · Périmètre : **DEV 2015-01-01 → 2021-12-31 uniquement** 
 | 7 | Lead-lag horaire cross-asset (lags 1/2/4) | **REJETÉ** | \|corr\| ≤ 0,025 (économiquement nul, malgré t « significatifs » sur n≈40k) |
 | 8 | Fixings FX (tous les autres : 3 fixes × 8 devises × 5 fenêtres) | **REJETÉ** | aucun \|t net\| ≥ 2 ; seuls 4 cas \|t brut\| ∈ [2,1 ; 2,95] |
 | 9 | Fins de trimestre (QE) | **REJETÉ** (n=28) | trop peu d'événements pour conclure |
+
+
+> **Addendum Porte 4 (2026-12-25)** : le chiffre « stress ×2 = −0,54 » du tableau exécutif était une erreur de transcription ; la valeur exacte (parquet + JSON gate2_fixings net_stress2_bps=1,1182) est **+1,12 bps**.
 
 **Réponse franche** : un seul mécanisme est RETENU (CAD TOM post-fix), et il reste fragile (n=252, t_net 1,94, stress ×2 négatif). Trois autres sont CONDITIONNELS (spillover US→DEU, CHF pré-fix, EUR post-fix). **Aucun mécanisme ne justifie un essai officiel en l'état** au sens des portes v2 ; la Porte 4 (Modèles) peut tester ces 5 labels, pas plus.
 
@@ -174,12 +177,15 @@ Seul **EUR** montre une asymétrie significative (domestique négatif, hors sess
 | lag 1h | COPPER→GBPUSD | +0,0198 | 3,95 | ~40k | 7/7 |
 | lag 2h | USA500→GBPUSD | +0,0162 | 2,94 | ~40k | 4/7 |
 | lag 4h | LIGHT→DEU.IDX-EUR | −0,0210 | −3,65 | ~40k | 4/7 |
-| **US séance → open DEU J+1** | USA500 (NY 10→16) → DEU (Berlin 8→10 J+1) | **+0,1612** | **4,51** | 764 | 3/4 |
+| **US séance → open DEU J+1** | USA500 (NY 10→16) → DEU (Berlin 8→10 J+1) | **+0,1612** ⚠️ voir addendum | 4,51 | 764 | 3/4 |
 | US → open DEU même jour | (référence) | −0,0167 | −0,51 | 958 | 1/4 |
 | US → open JPN J+1 | — | −0,104 | −1,50 | 209 | 0/1 |
 
 Lecture : les corrélations horaires sont **économiquement nulles** (|r| ≤ 0,025) même si le t-stat est « significatif » par la taille d'échantillon → **REJETÉ**. En revanche, le **spillover séance US → open Europe le lendemain est fort (0,161)** ;
 estimation d'exploitabilité : brut 2,58 bps (t 1,55), **coût 3,89 bps** (spread DEU 8h et 10h + 1 bp) → **net −1,31 bps** ; conditionné VR5 bas : brut 6,81 (t 2,72) → **net 2,82 (t 1,13)**.
+
+
+> **Addendum Porte 4 — correction d'alignement** : la corrélation +0,1612 (n=764) provenait d'un `shift(-1)` sur un index union de jours calendaires, qui **excluait les paires vendredi US → lundi Europe**. Avec l'alignement propre (prochaine date de bourse berlinoise), corr = **+0,0738** (n=959) et forte dépendance au jour : lun +0,314 · mar +0,262 · mer +0,019 · jeu +0,019 · ven −0,250. Voir `reports/v3/OROCHI_V3_GATE4.md`.
 
 ## 2.5 Filtre d'entropie / prévisibilité locale (gating strictement causal)
 
